@@ -40,6 +40,7 @@ button.l{background:#FBF8F2;color:#4C5B3F;border-color:#B9C2A8}
 .crit li{font-family:Arial;font-size:13px;line-height:1.5}
 
 .where{font-size:13px;color:#596748;background:#EEF1E6;border-radius:10px;padding:5px 10px;margin:4px 0 6px;display:inline-block}
+.kit.klk details,.kit.klk .bs,.kit.klk .ok{display:none!important}.kit.klk{opacity:.7}.kmsg{margin:6px 0 0;font-size:14px;color:#6E6650}.kmsg:empty{display:none}
 </style><link rel="stylesheet" href="img/theme.css"><link rel="icon" href="icons/icon-192.png" type="image/png"><meta name="robots" content="noindex,nofollow"><style>:root{
  --base:#EFEDE6;--panel:#F7F6F1;--card:#FCFBF8;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
@@ -76,7 +77,7 @@ textarea,input,select{border-radius:18px!important;border:0!important;background
 <div class="bs"><button class="l" id="bk">Сохранить копию моих ответов</button><button class="l" id="rs">Восстановить ответы из копии</button><input type="file" id="rsf" accept=".json" style="display:none"></div><div class="ok" id="okb"></div></div>
 </div>
 
-<div class="remft"><img src="img/rem_graphite.png" alt="Rem"><span>· tajweedjazari4@icloud.com</span></div></div>
+<div class="remft"><img src="img/rem_graphite.png" alt="Rem"></div></div>
 <script>
 var TG='https://t.me/+zDj6L_XIXr84NDM0'; // группа учениц
 var BOT='https://t.me/dz_df2027_bot'; // бот домашних заданий
@@ -231,7 +232,7 @@ function PT(i){var k=K[i-1],df=k[2],kf=KF(i),dz=DF(),m=function(x){return '<mark
  ['Промпт 2 · План и текст слайдов','куда: поле сообщения в чате проекта','Открой файл «'+kf+'». Составь план '+LN[i]+' по слайдам шаблона из этого файла. Для каждого слайда: номер, заголовок, полный текст. Не больше '+(i<5?'20':'9')+' слайдов. Приёмы ставь туда, где они указаны в комплекте: '+m(EX[i])+'. Если в комплекте есть «Дополнения автора», поставь каждое строго на указанное место и перенумеруй слайды. PPTX пока не собирай — жди моей проверки.'],
  ['Промпт 3 · Дизайн','куда: поле сообщения в чате проекта','Открой картинку «'+dz+'» — это дизайн, который я выбрала.\nТребования к дизайну: '+design+'\nОпиши, как ты понял дизайн: фон, цвета, плашки, шрифт. PPTX пока не собирай.'],
  ['Промпт 4 · Сборка PPTX','куда: поле сообщения в чате проекта','План утверждаю с правками: '+m(FIX[i])+'. Открой файлы «'+kf+'» и «'+dz+'». Собери PPTX строго в этом дизайне. Основной текст 30–32 pt; при большом объёме уменьши размер, но не сокращай текст. Где нужна картинка — оставь рамку «Место для картинки».']]}
-var KH='';K.forEach(function(k){var i=k[0];KH+='<div class="kit"><b>'+k[1]+'</b><p>Проект в Kimi: <b>'+PN[i]+'</b> · пакет '+k[2]+'</p><details style="background:#fff8e6;border-color:#E3D2A6"><summary style="font-size:14px">Инструкция и 4 промпта для Kimi · по порядку</summary><div class="body">';
+var KH='';K.forEach(function(k){var i=k[0];KH+='<div class="kit" data-ki="'+i+'"><b>'+k[1]+'</b><p class="kmsg"></p><p>Проект в Kimi: <b>'+PN[i]+'</b> · пакет '+k[2]+'</p><details style="background:#fff8e6;border-color:#E3D2A6"><summary style="font-size:14px">Инструкция и 4 промпта для Kimi · по порядку</summary><div class="body">';
  PT(i).forEach(function(q,j){KH+='<div class="ph">'+q[0]+'</div><div class="where">📍 '+q[1]+(j===0?' · вставить текстом':' · вставить текстом, не файлом')+'</div><div class="pe" contenteditable="true" id="pe'+i+'_'+j+'"></div><div class="bs"><button class="l" data-pc="'+i+'_'+j+'">Скопировать</button></div>'});
  KH+='<div class="bs"><button class="l" data-reset="'+i+'">Вернуть образец</button></div></div></details><div class="bs"><button class="l" data-kit="'+i+'">Скопировать комплект</button><button data-dl="'+i+'">Скачать материалы для Kimi</button></div><div class="ok" id="okk'+i+'"></div></div>'});
 document.getElementById('kits').innerHTML+=KH;
@@ -247,8 +248,10 @@ function designPrompts(){
  return [p1,p2]}
 function noteprompt(){return 'СОСТАВЬ ПОЯСНИТЕЛЬНУЮ ЗАПИСКУ К МОЕМУ ДИПЛОМУ\nТы — редактор и методический помощник. На основании моих файлов и ответов ниже подготовь связный черновик пояснительной записки примерно на один лист A4. Это сопровождение диплома, не речь и не рекламный текст.\nАвтор: '+(document.getElementById('who').value||'[имя]')+'. Курс: '+(v(11,'cname')||'[название]')+'.\nПрикладываю четыре учебные презентации и защитную презентацию.\nСначала перечисли прочитанные файлы. Неизвестное обозначь [УТОЧНИТЬ У АВТОРА].\nПять подзаголовков: автор и работа; проблема и цель; архитектура и четыре работы; решения и источники; проверка и комплект.\nРазличай цель и доказанный результат, готовое и планируемое, содержание источника и мои решения. Не придумывай квалификацию, отзывы, факты практики, цитаты и арабский текст.\n\nМои ответы:\n'+['z1','z2','z3','z4','z5'].map(function(id,i){return ['Автор и работа','Проблема и цель','Архитектура и четыре работы','Решения и источники','Проверка и комплект'][i]+': '+(v(19,id)||'—')}).join('\n')}
 function isDone(l){return ST.get('sent'+l.n)=='1'||FF(l).every(function(f){return v(l.n,f[0])})}
-var OPEN=0;/* номер последнего открытого урока: 0 — все задания закрыты */
-function lockAll(){L.forEach(function(l,i){var d=document.getElementById('d'+l.n),s=document.getElementById('s'+l.n);if(!d)return;if(l.n>OPEN){d.classList.add('lk');d.open=false;s.textContent=l.n==1?'🔒 откроется 2 декабря':'🔒 откроется после урока '+l.n;s.className='st';return}if(i==0){d.classList.remove('lk');return}var p=L[i-1],ok=isDone(p);d.classList.toggle('lk',!ok);if(!ok){d.open=false;s.textContent='🔒 откроется после задания к уроку '+p.n;s.className='st'}})}
+var OPEN=0;var KOPEN={1:14,2:15,3:16,4:17,5:19};/* комплект → урок, на котором он открывается */
+function lockKits(){document.querySelectorAll('[data-ki]').forEach(function(d){var n=KOPEN[d.dataset.ki],lk=n>OPEN;d.classList.toggle('klk',lk);d.querySelector('.kmsg').textContent=lk?'🔒 откроется на уроке '+n:''});var f=document.getElementById('dfile');if(f)f.closest('p').style.display=OPEN<14?'none':''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-kit],[data-dl],[data-pc],[data-reset]');if(b&&b.closest('.klk')){e.preventDefault();e.stopImmediatePropagation()}},true);/* номер последнего открытого урока: 0 — все задания закрыты */
+function lockAll(){lockKits();L.forEach(function(l,i){var d=document.getElementById('d'+l.n),s=document.getElementById('s'+l.n);if(!d)return;if(l.n>OPEN){d.classList.add('lk');d.open=false;s.textContent=l.n==1?'🔒 откроется 2 декабря':'🔒 откроется после урока '+l.n;s.className='st';return}if(i==0){d.classList.remove('lk');return}var p=L[i-1],ok=isDone(p);d.classList.toggle('lk',!ok);if(!ok){d.open=false;s.textContent='🔒 откроется после задания к уроку '+p.n;s.className='st'}})}
 function refresh(){draw1();var d=designPrompts();document.getElementById('dp1').textContent=d[0];document.getElementById('dp2').textContent=d[1];document.getElementById('zp').textContent=noteprompt();
  L.forEach(function(l){var c=FF(l).filter(function(f){return v(l.n,f[0])}).length,s=document.getElementById('s'+l.n);s.textContent=c?c+' из '+FF(l).length:'';s.className='st'+(c==FF(l).length?' full':'')});lockAll()}
 document.querySelectorAll('textarea[data-n]').forEach(function(t){t.value=ST.get(key(t.dataset.n,t.dataset.id))||'';t.addEventListener('input',function(){ST.set(key(t.dataset.n,t.dataset.id),t.value);refresh()})});
