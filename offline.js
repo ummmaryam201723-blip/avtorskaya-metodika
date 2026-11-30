@@ -11,3 +11,11 @@ function cl(){o.classList.remove('on');vs.forEach(function(x){x.pause()})}
 c.querySelector('button').onclick=function(){o.classList.add('on')};o.querySelector('.imx').onclick=cl;o.onclick=function(e){if(e.target===o)cl()};
 o.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){o.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('ti').style.display=b.dataset.t=='i'?'':'none';document.getElementById('ta').style.display=b.dataset.t=='a'?'':'none';vs.forEach(function(x){x.pause()})}});
 })();
+
+/* Самообновление: если приложение было свёрнуто больше 10 минут, при возвращении страница перезагружается и берёт свежую версию */
+(function(){var h=0,LIM=10*60*1000;
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='hidden'){h=Date.now();return}
+ if(h&&Date.now()-h>LIM&&navigator.onLine!==false){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}location.reload()}
+ h=0});
+})();
