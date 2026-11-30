@@ -189,6 +189,7 @@ var SCH=[
 ['Одна ошибка','Назовите типичную ошибку учениц, объясните, откуда она, и как вы её решаете.','Самая частая ошибка моих учениц — [ошибка]. Она появляется, потому что [причина]. В курсе «[название]» я решаю это так: [ваше решение]. Меня зовут [имя].','Самая частая ошибка начинающих изучать таджвид — читать букву, не зная, где она образуется. Из-за этого близкие буквы путаются…']];
 function schHTML(){return '<div class="blk">ВЫБЕРИТЕ СВОЮ СХЕМУ</div><p class="hint">Шесть разных схем, чтобы на защите все звучали по-разному. Выберите одну, нажмите «Взять эту схему» и замените [скобки] своим.</p>'+SCH.map(function(x,i){return '<div class="kit" style="background:#fff"><b>'+(i+1)+'. '+x[0]+'</b><p>'+x[1]+'</p><p class="hint" style="color:#1D5FD1;font-style:italic">Пример: '+x[3]+'</p><div class="bs"><button class="l" data-sch="'+i+'">Взять эту схему</button></div></div>'}).join('')}
 var ST={get:function(k){try{return localStorage.getItem('dfk_'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('dfk_'+k,v)}catch(e){}},all:function(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('dfk_')==0)o[k]=localStorage.getItem(k)}}catch(e){}return o}};
+function FF(l){return l.f.filter(function(f){return f[0]!='#'})}
 function key(n,id){return 'l'+n+'_'+id}
 function v(n,id){return (ST.get(key(n,id))||'').trim()}
 function getAdds(n){try{return JSON.parse(ST.get('adds'+n)||'[]')}catch(e){return []}}
