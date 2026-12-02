@@ -733,7 +733,7 @@ function route(){var h=location.hash.replace('#','')||'home',target=null;
 window.addEventListener('hashchange',route);route();
 function slst(){document.querySelectorAll('.sl').forEach(function(x){var a=document.getElementById('z'+x.dataset.n);x.classList.remove('done','cur','lock');['done','cur','lock'].forEach(function(c){if(a.classList.contains(c))x.classList.add(c)})})}
 slst();document.querySelectorAll('.sts').forEach(function(s){s.addEventListener('change',slst)});
-var OPENL=0;var ODATE={1:'в среду, 2 декабря'};/* номер последнего открытого урока: 0 — уроки закрыты */
+var OPENL=1;var ODATE={1:'в среду, 2 декабря'};/* номер последнего открытого урока: 0 — уроки закрыты */
 var SKL={'skelet-1':5,'skelet-2':6,'skelet-3':7,'skelet-4':8,'skelet-5':19,'zapiska-obrazec-podrobnyj':19,'zapiska-shablon':19};
 function lnum(a){var v=a.dataset.view||'',m=v.match(/zanyatie-(\d+)/);if(m)return +m[1];var l=a.closest('.les');if(l)return +l.dataset.n;var h=a.getAttribute('href')||'',k=h.replace(/^.*\//,'').replace(/\.[a-z]+$/,'');return SKL[k]||0}
 document.querySelectorAll('.les').forEach(function(a){if(+a.dataset.n>OPENL){a.classList.add('closed');var d=document.createElement('div');d.className='cmsg';d.textContent='🔒 Урок '+pad(+a.dataset.n)+' откроется '+(ODATE[+a.dataset.n]||'в день урока')+'. Следите за объявлениями в группе «Авторская методика».';var b=a.querySelector('.lbody');if(b)b.parentNode.insertBefore(d,b);else a.appendChild(d)}});
