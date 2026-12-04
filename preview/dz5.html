@@ -67,8 +67,9 @@ textarea,input,select{border-radius:18px!important;border:0!important;background
 .mini .tg{position:absolute;top:8px;left:10px;font-size:9px;background:#6B8F55;color:#fff;border-radius:9px;padding:2px 8px;letter-spacing:.4px}
 .mini .zn{border:1.5px dashed #6B8F55;border-radius:8px;padding:6px 10px;text-align:center;color:#4C5B3F;font-size:13px;position:relative;background:rgba(255,255,255,.6)}
 .mini .zn b{position:absolute;left:-9px;top:-9px;background:#6B8F55;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;display:flex;align-items:center;justify-content:center}
-.sl textarea{min-height:170px}
-.sl .m4 textarea{min-height:80px}
+.sl textarea{min-height:320px}
+.sl .t3 textarea{min-height:150px}
+.sl .m4 textarea{min-height:130px}
 .slhint{font-size:14px;line-height:1.45;color:#3A4535;margin-top:10px}
 .slhint b{color:#4C5B3F}
 .sl label{display:block;font-weight:700;font-size:13px;color:#4C5B3F;margin:8px 0 4px}
@@ -222,7 +223,7 @@ function esc(s){return s.replace(/"/g,'&quot;')}
 
 function slHTML(l,f){var n=l.n;function ta(g){return '<label>'+g[1]+'</label><textarea data-n="'+n+'" data-id="'+g[0]+'" placeholder="'+esc(g[2]||'')+'"></textarea>'}
  if(f[3].t){var g2=l.f.filter(function(x){return x[0]=='s01b'})[0],g3=l.f.filter(function(x){return x[0]=='s01c'})[0];
-  return '<div class="serious"><b>Это настоящий курс.</b> Подберите точное название и точную аудиторию: дальше вы будете строить уроки именно на них.</div><div class="sl"><div class="slh"><span class="sln">1</span><b>Слайд 1 · Титульный</b></div><div class="slb"><div><div class="mini"><span class="tg">НАПРАВЛЕНИЕ</span><div class="zn"><b>1</b>Название курса</div><div class="zn"><b>2</b>Автор · преподаватель</div><div class="zn"><b>3</b>Направление или для кого</div></div><div class="slhint"><b>Как оформить:</b> титульный слайд — лицо курса. Три строки: название крупно, под ним автор, ниже направление. Без длинных объяснений: подробности будут на следующих слайдах.</div></div><div>'+ta(f)+ta(g2)+ta(g3)+'</div></div></div>'}
+  return '<div class="serious"><b>Это настоящий курс.</b> Подберите точное название и точную аудиторию: дальше вы будете строить уроки именно на них.</div><div class="sl"><div class="slh"><span class="sln">1</span><b>Слайд 1 · Титульный</b></div><div class="slb"><div><div class="mini"><span class="tg">НАПРАВЛЕНИЕ</span><div class="zn"><b>1</b>Название курса</div><div class="zn"><b>2</b>Автор · преподаватель</div><div class="zn"><b>3</b>Направление или для кого</div></div><div class="slhint"><b>Как оформить:</b> титульный слайд — лицо курса. Три строки: название крупно, под ним автор, ниже направление. Без длинных объяснений: подробности будут на следующих слайдах.</div></div><div class="t3">'+ta(f)+ta(g2)+ta(g3)+'</div></div></div>'}
  if(f[0]=='s05'){var m=['s05b','s05c','s05d'].map(function(i){return l.f.filter(function(x){return x[0]==i})[0]});
   return '<div class="sl"><div class="slh"><span class="sln">5</span><b>Модули и этапы</b></div><div class="slb"><div><div class="mini" style="padding-top:26px;gap:5px"><span class="tg">СЛАЙД 5</span><div class="zn"><b>1</b>Модуль 1</div><div class="zn"><b>2</b>Модуль 2</div><div class="zn"><b>3</b>Модуль 3</div><div class="zn"><b>4</b>Модуль 4</div></div><div class="slhint">'+f[3].h+'<br><span style="color:#6F6A57">'+f[3].s+'</span></div></div><div>'+'<div class="m4">'+ta(f)+m.map(ta).join('')+'</div></div></div></div>'}
  var t=f[1].replace(/^Слайд \d+ · /,''),k=f[0].slice(1);
