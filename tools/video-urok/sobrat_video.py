@@ -21,10 +21,12 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 SR=48000;FPS=30
 TD=0.6            # растворение между слайдами, с
 COVER=4.0;END=5.0 # обложка и финал, с
-TEMPO_VS_START=1.22  # единый темп = темп первых трёх слайдов ×1.22
+TEMPO_VS_START=1.28  # единый темп = темп первых трёх слайдов ×1.28
 TEMPO_MIN,TEMPO_MAX=1.12,1.6
 MAXPAUSE=1.3;LONGPAUSE=3.0  # паузы длиннее 1.3 с сокращаются; «пауза на задание» (>4 с) — до 3 с
 LUFS=-16
+# «бархатный» ровный голос: срез гула, тёплые низкие середины, мягче резкие верхи и шипящие, ровная громкость внутри фразы
+VOICE='highpass=f=75,equalizer=f=170:t=q:w=1.0:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-2.0,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-24dB:ratio=2.5:attack=15:release=250:makeup=2,'
 
 def sh(*a,**k): return subprocess.run(list(a),check=True,**k)
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
@@ -89,7 +91,7 @@ def main(cfg):
         y=squeeze(pcm(f,s,e));wv=os.path.join(W,f'p_{num}.wav')
         with wave.open(wv,'wb') as o: o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes())
         t=min(TEMPO_MAX,max(TEMPO_MIN,TARGET/r));q=os.path.join(W,f'q_{num}.wav')
-        sh('ffmpeg','-y','-v','error','-i',wv,'-af',f'atempo={t:.3f},loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.8,aresample={SR}','-ac','2',q)
+        sh('ffmpeg','-y','-v','error','-i',wv,'-af',f'{VOICE}atempo={t:.3f},loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.8,aresample={SR}','-ac','2',q)
         items.append((os.path.join(W,f'sl-{int(num):0{pad}d}.png'),q,dur(q)))
     # 4. видео: обложка → слайды с растворением → финал
     seq=[(os.path.join(W,'cover.png'),None,COVER)]+items+[(os.path.join(W,'end.png'),None,END)]
