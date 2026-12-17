@@ -22,3 +22,5 @@
  background:linear-gradient(150deg,#FFFFFF 0%,#D9DCE2 35%,#9FA5B1 70%,#E8EAEE 100%);box-shadow:none;color:#3F4756}
 .achb .ic svg,.achb.pr .ic svg{stroke:#3F4756;width:20px;height:20px;stroke-width:2}
 .achb:not(.on) .ic{background:linear-gradient(150deg,#F1F2F4,#D8DADF)}
+
+.achn i.on{color:#C2A261!important;font-size:22px;background:linear-gradient(160deg,#FFFFFF,#F3E8E4)!important;border:1px solid #fff!important;box-shadow:0 6px 12px -6px rgba(113,59,67,.35),inset 0 1px 0 #fff!important}

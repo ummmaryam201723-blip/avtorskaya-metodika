@@ -457,7 +457,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 .ann{margin:18px 0;padding:20px 22px;border-radius:22px;background:#fff;box-shadow:var(--emb,0 2px 10px rgba(0,0,0,.06));color:#2B2F2A;font-size:15.5px;line-height:1.5}.ann .k{font-size:12px;letter-spacing:.08em;color:#7F8E67;font-weight:700}.ann>b{display:block;font-size:20px;margin:4px 0 8px}.ann p{margin:8px 0}.ann ol{margin:6px 0 6px 20px;padding:0}.ann li{margin:4px 0}.ann a{color:#596748;font-weight:600}
 .les.closed .lbody{display:none!important}.les.closed .cmsg{display:block}.cmsg{display:none;margin-top:8px;font-size:14.5px;color:#6E6650}
 .lvid{margin:14px auto 8px;max-width:340px;position:relative;text-align:center}.lvid video{display:block;width:100%;border-radius:20px;background:#F2EDE3;box-shadow:6px 7px 14px rgba(160,145,115,.28),-5px -5px 12px #fff}.lvid figcaption{font-size:14.5px;line-height:1.5;color:#55594C;margin-top:10px}.lvs{position:absolute;right:10px;top:10px;border:0;border-radius:14px;padding:6px 10px;font:600 12.5px/1 inherit;background:rgba(248,245,238,.92);color:#2F3D2E;box-shadow:0 2px 6px rgba(80,90,70,.25);cursor:pointer}
-</style><link rel="stylesheet" href="glass2027.css?v=9"><link rel="stylesheet" href="dostizheniya.css?v=2"><link rel="stylesheet" href="offline.css?v=3"></head><body><a class="skip" href="#main">Перейти к содержимому</a>
+</style><link rel="stylesheet" href="glass2027.css?v=9"><link rel="stylesheet" href="dostizheniya.css?v=3"><link rel="stylesheet" href="offline.css?v=3"></head><body><a class="skip" href="#main">Перейти к содержимому</a>
 <aside class="sidebar" id="sidebar">
 <div class="label">Личный кабинет</div>
 <a class="nav" data-p="home" href="#home">⌂ Главная</a><a class="nav" data-p="about" href="#about">▤ О программе</a>
@@ -710,9 +710,9 @@ function upd(){var ok=0;cur=-1;
  document.querySelectorAll('.msec').forEach(function(m){var ls=[].slice.call(m.querySelectorAll('.les'));
   var st=ls.every(function(a){return a.classList.contains('done')})?'done':(ls.some(function(a){return a.classList.contains('cur')})?'cur':'lock');
   m.classList.remove('done','cur','lock');m.classList.add(st);var k=m.dataset.m;
-  var t=st=='done'?'★ Модуль пройден':(st=='cur'?'Вы здесь. Пока не выполнили этот модуль, не переходите к следующему.':'Следующий этап программы. Сначала выполните модуль '+pad(k-1)+'.');
+  var all=ls.every(function(a){return a.dataset.st=='Принято'});var t=st=='done'?(all?'★ Модуль пройден':'Задания отправлены. Звёздочки загорятся, когда куратор примет каждый урок.'):(st=='cur'?'Вы здесь. Пока не выполнили этот модуль, не переходите к следующему.':'Следующий этап программы. Сначала выполните модуль '+pad(k-1)+'.');
   m.querySelector('.mst').textContent=t;var sr=m.querySelector('.stars');if(!sr){sr=document.createElement('div');sr.className='stars';m.querySelector('.mst').insertAdjacentElement('afterend',sr)}sr.innerHTML=ls.map(function(x){return '<span class="'+(x.dataset.st=='Принято'?'on':'')+'">★</span>'}).join('');
-  document.querySelectorAll('[data-m="'+k+'"].modnav,[data-m="'+k+'"].mcard').forEach(function(e){e.classList.remove('done','cur','lock');e.classList.add(st);var x=e.querySelector('.mstx');if(x)x.textContent=st=='done'?'★ Пройден':(st=='cur'?'● Вы здесь':'Впереди')})});
+  document.querySelectorAll('[data-m="'+k+'"].modnav,[data-m="'+k+'"].mcard').forEach(function(e){e.classList.remove('done','cur','lock');e.classList.add(st);var x=e.querySelector('.mstx');if(x)x.textContent=st=='done'?(all?'★ Пройден':'Отправлено'):(st=='cur'?'● Вы здесь':'Впереди')})});
  document.getElementById('pr').textContent='Принято куратором: '+ok+' из 20 уроков';document.getElementById('bar').style.width=(ok*5)+'%';
  var nx=document.getElementById('nx'),na=document.getElementById('nxa'),nm=document.getElementById('nxm'),msg=document.getElementById('nmsg'),sg=document.getElementById('sgo');
  if(cur>=0){var a=les[cur],n=+a.dataset.n,k=a.closest('.msec').dataset.m;nm.textContent='МОДУЛЬ '+pad(k)+' · '+MN[k];nx.textContent='УРОК '+pad(n)+'. '+a.dataset.t;na.href=sg.href=document.getElementById('hgo').href='#z'+n;
@@ -761,7 +761,7 @@ ST.addEventListener('pointerup',pend);ST.addEventListener('pointercancel',functi
 document.getElementById('burger').onclick=function(){document.body.classList.add('navon')};
 document.getElementById('shade').onclick=function(){document.body.classList.remove('navon')};
 })();
-</script><script src="glass2027.js?v=6"></script><script src="dostizheniya.js?v=2"></script><script src="offline.js?v=4"></script><style>
+</script><script src="glass2027.js?v=6"></script><script src="dostizheniya.js?v=3"></script><script src="offline.js?v=4"></script><style>
 .vov{position:fixed;inset:0;z-index:9999;background:rgba(38,42,36,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
 .vbox{width:min(920px,100%);background:#F6F1E7;border-radius:20px;padding:12px 12px 14px;box-shadow:0 20px 50px rgba(30,35,28,.35)}
 .vhd{display:flex;align-items:center;gap:10px;margin:2px 4px 10px}
