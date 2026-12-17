@@ -456,6 +456,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 @media(max-width:900px){body:before{height:8px}}
 .ann{margin:18px 0;padding:20px 22px;border-radius:22px;background:#fff;box-shadow:var(--emb,0 2px 10px rgba(0,0,0,.06));color:#2B2F2A;font-size:15.5px;line-height:1.5}.ann .k{font-size:12px;letter-spacing:.08em;color:#7F8E67;font-weight:700}.ann>b{display:block;font-size:20px;margin:4px 0 8px}.ann p{margin:8px 0}.ann ol{margin:6px 0 6px 20px;padding:0}.ann li{margin:4px 0}.ann a{color:#596748;font-weight:600}
 .les.closed .lbody{display:none!important}.les.closed .cmsg{display:block}.cmsg{display:none;margin-top:8px;font-size:14.5px;color:#6E6650}
+.lvid{margin:14px auto 8px;max-width:340px;position:relative;text-align:center}.lvid video{display:block;width:100%;border-radius:20px;background:#F2EDE3;box-shadow:6px 7px 14px rgba(160,145,115,.28),-5px -5px 12px #fff}.lvid figcaption{font-size:14.5px;line-height:1.5;color:#55594C;margin-top:10px}.lvs{position:absolute;right:10px;top:10px;border:0;border-radius:14px;padding:6px 10px;font:600 12.5px/1 inherit;background:rgba(248,245,238,.92);color:#2F3D2E;box-shadow:0 2px 6px rgba(80,90,70,.25);cursor:pointer}
 </style><link rel="stylesheet" href="glass2027.css?v=9"><link rel="stylesheet" href="dostizheniya.css?v=2"><link rel="stylesheet" href="offline.css?v=3"></head><body><a class="skip" href="#main">Перейти к содержимому</a>
 <aside class="sidebar" id="sidebar">
 <div class="label">Личный кабинет</div>
@@ -479,6 +480,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 <div class="himg"><img src="img/hero_desk.jpg" alt=""></div></header>
 <div class="ann" id="ann"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Сегодня, 16 декабря, после 17:30 по Москве откроется урок 5 «Вводный урок»</b>
 <p>На уроке 5 всё упорядочится, и выстроится система вашей программы.</p>
+<figure class="lvid"><video id="lv5" src="video/urok-5-vvodnyj.mp4" autoplay muted loop playsinline preload="auto" aria-label="Как собирается вводный урок: семь слайдов"></video><button type="button" class="lvs" id="lv5s" aria-label="Включить звук">🔇 Включить звук</button><figcaption>На этом уроке собираем вводный урок вашего курса: из чего он состоит и с чего начать.<br>Тема урока: вводный урок, начало вашего курса.</figcaption></figure>
 <ol><li>Если задания к урокам 2–4 ещё не сданы, сдайте их.</li>
 <li>После урока откройте презентацию урока 5 на учебной платформе.</li>
 <li>Выполните задание к уроку 5 в разделе «Домашние задания».</li>
@@ -780,4 +782,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})(
 (function(){try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(!ios)return;var l=document.querySelectorAll('a[href$=".docx"]');for(var i=0;i<l.length;i++){var a=l[i],p=a.parentNode;(p&&p.tagName==='LI'&&p.children.length===1?p:a).style.display='none';}}catch(e){}})();
 </script>
+<script>(function(){var v=document.getElementById("lv5"),b=document.getElementById("lv5s");if(!v||!b)return;
+var set=false;function lab(){b.textContent=v.muted?"🔇 Включить звук":"🔊 Выключить звук"}
+function pl(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+try{var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)pl();else v.pause()})},{threshold:.35});io.observe(v)}catch(e){}
+/* звук включается при первом касании экрана (браузеры не разрешают звук без касания) */
+function first(ev){document.removeEventListener("pointerdown",first,true);document.removeEventListener("keydown",first,true);if(set||(ev.target&&ev.target.id==="lv5s"))return;v.muted=false;lab();pl()}
+document.addEventListener("pointerdown",first,true);document.addEventListener("keydown",first,true);
+b.addEventListener("click",function(){set=true;v.muted=!v.muted;lab();if(!v.muted)pl()})})();</script>
 </body></html>
