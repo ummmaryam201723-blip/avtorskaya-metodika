@@ -222,7 +222,7 @@ function x1(id){return v(1,id)||'…'}
 function chain1(){return [['Главная трудность',x1('main')],['Точка А',x1('pA')],['Точка Б',x1('pB')],['Замысел','что: '+x1('what')+'; для кого: '+x1('whom')+'; зачем: '+x1('why')],['Путь',x1('q5')],['Материалы',x1('q6')]]}
 function draw1(){var a=document.getElementById('chain1');if(a)a.innerHTML=chain1().map(function(r){return '<b>'+r[0]+':</b> '+r[1].replace(/</g,'&lt;')}).join('<br>↓<br>')}
 function lessonText(n){if(n==1)return lt0(1)+'\n\nЧТО СЛОЖИЛОСЬ\n'+chain1().map(function(r){return r[0]+': '+r[1]}).join('\n↓\n');return lt0(n)}
-function lt0(n){var l=L.filter(function(x){return x.n==n})[0];return FF(l).map(function(f){return f[1].replace(/<br>[\s\S]*$/,'').replace(/<[^>]+>/g,'')+': '+(v(n,f[0])||'—')}).join('\n')+(l.add?addsText(n):'')}
+function lt0(n){var l=L.filter(function(x){return x.n==n})[0];var pf=function(id){return n!=5?'':/^s01/.test(id)?'Слайд 1 · ':(/^s05[b-h]$/.test(id)?'Слайд 5 · ':'')};return FF(l).map(function(f){return pf(f[0])+f[1].replace(/<br>[\s\S]*$/,'').replace(/<[^>]+>/g,'')+': '+(v(n,f[0])||'—')}).join(n==5?'\n\n':'\n')+(l.add?addsText(n):'')}
 function makePdf(n){var l=L.filter(function(x){return x.n==n})[0],W=1600,H=900,FONT='Lato,Arial,sans-serif',pages=[];
  var head='Занятие '+n+' · '+l.t+(who.value?' · '+who.value:'');
  function wrap(c,t,w){var out=[];String(t).split('\n').forEach(function(p){if(!p.trim()){out.push('');return}var line='';p.split(' ').forEach(function(wd){var tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){out.push(line);line=wd}else line=tt});out.push(line)});return out}
@@ -353,12 +353,7 @@ function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain;charse
 document.addEventListener('click',function(e){var b=e.target;
  if(b.dataset.cp)copy(document.getElementById(b.dataset.cp).textContent,'ok'+b.closest('details').id.slice(1));
  if(b.dataset.send){var n=b.dataset.send,l=L.filter(function(x){return x.n==n})[0];ST.set('sent'+n,'1');refresh();var tx='Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n);copy(tx,'ok'+n);
-  var md='skip';try{md=makePdf(n)}catch(er){}
-  setTimeout(function(){
-   var okb=document.getElementById('ok'+n),bl=BOT+'?start=l'+n;
-   if(md=='share'){okb.innerHTML='Текст скопирован. Откроется окно «Поделиться»: выберите бота, чтобы отправить PDF. Потом <a href="'+bl+'" target="_blank">откройте бота</a>, вставьте текст и нажмите «✅ Готово».'}
-   else if(md=='skip'){okb.textContent='Текст скопирован. PDF на этом устройстве не создаётся. В боте вставьте текст и нажмите «✅ Готово».';setTimeout(function(){window.open(bl,'_blank')},700)}
-   else{okb.textContent='Текст скопирован, PDF скачан. В боте вставьте текст, прикрепите PDF (скрепка → «Файл») и нажмите «✅ Готово».';setTimeout(function(){window.open(bl,'_blank')},700)}},400)}
+  setTimeout(function(){document.getElementById('ok'+n).textContent='Текст скопирован. В боте вставьте его и нажмите «✅ Готово».'},500);setTimeout(function(){window.open(BOT+'?start=l'+n,'_blank')},700)}
  if(b.dataset.pdf){makePdf(b.dataset.pdf)}
  if(b.dataset.print){var n=b.dataset.print,l=L.filter(function(x){return x.n==n})[0],w=window.open('');if(w){w.document.write('<pre style="font:14px Arial;white-space:pre-wrap">Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n).replace(/</g,'&lt;')+'</pre>');w.print()}}
  if(b.dataset.sch){var t=document.querySelector('textarea[data-n="18"][data-id="self"]');if(!t.value.trim()||confirm('Заменить текст в поле самопрезентации на эту схему?')){t.value=SCH[+b.dataset.sch][2];ST.set(key(18,'self'),t.value);refresh();t.scrollIntoView({block:'center'});t.focus()}}
