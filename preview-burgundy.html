@@ -791,26 +791,16 @@ function first(ev){document.removeEventListener("pointerdown",first,true);docume
 document.addEventListener("pointerdown",first,true);document.addEventListener("keydown",first,true);
 b.addEventListener("click",function(){set=true;v.muted=!v.muted;lab();if(!v.muted)pl()})})();</script>
 <style id="burg">
-:root{--burg:#7A2F3F;--burg2:#8E3B4C;--gold:#B79A5E}
+:root{--burg:#713B43;--base:#F4EEE0}
 .k,.ann .k{color:var(--burg)!important}
-h1.ph::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--burg),var(--gold))}
-.ann{border-left:5px solid var(--burg)}
-.nav.active,.modnav.active{color:var(--burg)!important;box-shadow:inset 4px 0 0 var(--burg)!important}
-.les .nm{color:var(--burg)}
-.les[data-st="Принято"] .nm{background:radial-gradient(circle at 35% 30%,#B0586A,#6E2634)!important;color:#fff!important;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gold)}
-.les[data-st="Отправлено"] .sts{border-color:var(--burg2)!important}
+.ann{border-left:4px solid var(--burg)}
+.les{position:relative}.les:not(.lk)::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:4px;border-radius:0 4px 4px 0;background:var(--burg)}
+.ubig,.mbig{color:var(--burg)!important}.now{color:var(--burg)!important;border-color:var(--burg)!important}.okm{color:var(--burg)!important}
+.mgoal>div{border-left:3px solid var(--burg)}
 .mgoal b{color:var(--burg)}
-
-h1.ph::after{width:170px!important;height:16px!important;margin-top:8px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%2216%22 viewBox=%220 0 170 16%22%3E%3Cpath d=%22M0 8H66%22 stroke=%22%23B79A5E%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M94 8H170%22 stroke=%22%23B79A5E%22 stroke-width=%221.4%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%280 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%2890 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%28180 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%28270 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%221.4%22 fill=%22%237A2F3F%22/%3E%3Cpath d=%22M70 8l4-4M70 8l4 4M90 8l-4-4M90 8l-4 4%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22 fill=%22none%22/%3E%3C/svg%3E") no-repeat left center!important}
-.ann{position:relative;overflow:hidden}
-.ann::after{content:"";position:absolute;right:-18px;top:-18px;width:150px;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 1.5L38.5 20 20 38.5 1.5 20Z%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%280 20 20%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%2890 20 20%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%28180 20 20%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%28270 20 20%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.3%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222%22 fill=%22%237A2F3F%22/%3E%3C/svg%3E");background-size:40px;opacity:.16;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 20%,transparent 72%);mask-image:radial-gradient(circle at 100% 0,#000 20%,transparent 72%)}
-.hero2{position:relative}
-.hero2::before{content:"";position:absolute;left:24px;right:24px;top:0;height:14px;border-radius:0 0 10px 10px;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 1.5L38.5 20 20 38.5 1.5 20Z%22 fill=%22none%22 stroke=%22%23E9D9B8%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%280 20 20%29%22 fill=%22none%22 stroke=%22%23E9D9B8%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%2890 20 20%29%22 fill=%22none%22 stroke=%22%23E9D9B8%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%28180 20 20%29%22 fill=%22none%22 stroke=%22%23E9D9B8%22 stroke-width=%221.3%22/%3E%3Cellipse cx=%2220%22 cy=%2211.5%22 rx=%223.6%22 ry=%227.5%22 transform=%22rotate%28270 20 20%29%22 fill=%22none%22 stroke=%22%23E9D9B8%22 stroke-width=%221.3%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222%22 fill=%22%23E9D9B8%22/%3E%3C/svg%3E") center/14px 14px,linear-gradient(180deg,#8E3B4C,#6E2634);box-shadow:0 2px 0 var(--gold)}
-.box h2,.box .mt{position:relative}
-.les .nm{box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(122,47,63,.35),3px 4px 8px rgba(0,0,0,.12)}
-
-.mhero h1::after{content:"";display:block;width:170px;height:16px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%2216%22 viewBox=%220 0 170 16%22%3E%3Cpath d=%22M0 8H66%22 stroke=%22%23B79A5E%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M94 8H170%22 stroke=%22%23B79A5E%22 stroke-width=%221.4%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%280 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%2890 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%28180 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Cellipse cx=%2280%22 cy=%224.6%22 rx=%221.9%22 ry=%223.8%22 transform=%22rotate%28270 80 8%29%22 fill=%22none%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%221.4%22 fill=%22%237A2F3F%22/%3E%3Cpath d=%22M70 8l4-4M70 8l4 4M90 8l-4-4M90 8l-4 4%22 stroke=%22%237A2F3F%22 stroke-width=%221.1%22 fill=%22none%22/%3E%3C/svg%3E") no-repeat left center}
-.ann::after{opacity:.3!important}
-.hero2::before{left:18px!important;right:auto!important;width:120px!important}
+.mbig{color:var(--burg)!important}
+.les .nm{color:var(--burg)}
+.les[data-st="Принято"] .nm{background:radial-gradient(circle at 35% 30%,#9A5A64,#5E2A33)!important;color:#fff!important}
+.nav.active,.modnav.active{color:var(--burg)!important;box-shadow:inset 3px 0 0 var(--burg)!important}
 </style>
 </body></html>
