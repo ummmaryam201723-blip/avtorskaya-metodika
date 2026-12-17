@@ -775,4 +775,9 @@ o.querySelector('b').textContent=a.getAttribute('data-vt')||'Видео урок
 o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.vcl'))close()});document.body.appendChild(o);document.body.style.overflow='hidden';try{v.play()}catch(er){}},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();
 </script>
+<script>
+/* На iPhone и iPad файлы Word открываются в предпросмотре без кнопки «Закрыть»: прячем ссылки на Word, остаются PDF */
+(function(){try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!ios)return;var l=document.querySelectorAll('a[href$=".docx"]');for(var i=0;i<l.length;i++){var a=l[i],p=a.parentNode;(p&&p.tagName==='LI'&&p.children.length===1?p:a).style.display='none';}}catch(e){}})();
+</script>
 </body></html>
