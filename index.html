@@ -480,6 +480,8 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 <div class="himg"><img src="img/hero_desk.jpg" alt=""></div></header>
 <div class="ann" id="ann"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Урок 6 «Архитектура первого урока»: 18 декабря, в 15:00 по Москве</b>
 <p>На уроке 6 мы продумываем путь ученицы к результату, а потом показываем его на слайдах.</p>
+<figure class="lvid"><video id="lv6" src="video/urok-6-listanie.mp4" autoplay muted loop playsinline preload="auto" aria-label="Как листается урок: пять блоков"></video><button type="button" class="lvs" id="lv6s" aria-label="Включить звук">🔇 Включить звук</button><figcaption>На этом уроке изучаем архитектуру урока: то, на чём строится методика.<br>Тема урока: архитектура урока, основа методики.</figcaption></figure>
+
 <ol><li>Если задания к урокам 2–5 ещё не сданы, сдайте их.</li>
 <li>После урока откройте презентацию урока 6 на учебной платформе.</li>
 <li>Выполните задание к уроку 6 в разделе «Домашние задания».</li>
@@ -781,12 +783,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})(
 (function(){try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(!ios)return;var l=document.querySelectorAll('a[href$=".docx"]');for(var i=0;i<l.length;i++){var a=l[i],p=a.parentNode;(p&&p.tagName==='LI'&&p.children.length===1?p:a).style.display='none';}}catch(e){}})();
 </script>
-<script>(function(){var v=document.getElementById("lv5"),b=document.getElementById("lv5s");if(!v||!b)return;
+<script>(function(){var v=document.getElementById("lv6"),b=document.getElementById("lv6s");if(!v||!b)return;
 var set=false;function lab(){b.textContent=v.muted?"🔇 Включить звук":"🔊 Выключить звук"}
 function pl(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 try{var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)pl();else v.pause()})},{threshold:.35});io.observe(v)}catch(e){}
 /* звук включается при первом касании экрана (браузеры не разрешают звук без касания) */
-function first(ev){document.removeEventListener("pointerdown",first,true);document.removeEventListener("keydown",first,true);if(set||(ev.target&&ev.target.id==="lv5s"))return;v.muted=false;lab();pl()}
+function first(ev){document.removeEventListener("pointerdown",first,true);document.removeEventListener("keydown",first,true);if(set||(ev.target&&ev.target.id==="lv6s"))return;v.muted=false;lab();pl()}
 document.addEventListener("pointerdown",first,true);document.addEventListener("keydown",first,true);
 b.addEventListener("click",function(){set=true;v.muted=!v.muted;lab();if(!v.muted)pl()})})();</script>
 <style id="burg">
