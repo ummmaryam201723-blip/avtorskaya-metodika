@@ -78,7 +78,7 @@ button.addb{background:linear-gradient(180deg,#E2B64F,#C9962E 60%,#B98524)!impor
 .sl label:first-child{margin-top:0}
 .sl textarea::placeholder{color:#8F8A78!important;font-style:normal!important}
 .serious{background:#FFF3D6;border:1.5px solid #E3D2A6;border-radius:14px;padding:11px 14px;margin:12px 0;font-size:14px;color:#3A3320}
-</style></head><body><div class="pg"><nav class="topnav"><a href="index.html">Главная</a><a href="index.html#prog">Программа обучения</a><a href="konstruktor.html" class=on>Домашние задания и сборка курса</a><a href="https://t.me/+zDj6L_XIXr84NDM0" target="_blank" rel="noopener">Общая группа в Telegram</a></nav>
+</style><style>#dfprint{display:none}@media print{body>*:not(#dfprint){display:none!important}#dfprint{display:block!important;font:14px Arial;white-space:pre-wrap;margin:0;padding:12px}}</style></head><body><div class="pg"><nav class="topnav"><a href="index.html">Главная</a><a href="index.html#prog">Программа обучения</a><a href="konstruktor.html" class=on>Домашние задания и сборка курса</a><a href="https://t.me/+zDj6L_XIXr84NDM0" target="_blank" rel="noopener">Общая группа в Telegram</a></nav>
 
 
 
@@ -351,7 +351,7 @@ document.addEventListener('click',function(e){var b=e.target;
  if(b.dataset.send){var n=b.dataset.send,l=L.filter(function(x){return x.n==n})[0];ST.set('sent'+n,'1');refresh();var tx='Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n);copy(tx,'ok'+n);
   setTimeout(function(){document.getElementById('ok'+n).textContent='Текст скопирован. В боте вставьте его и нажмите «✅ Готово».'},500);setTimeout(function(){window.open(BOT+'?start=l'+n,'_blank')},700)}
  if(b.dataset.pdf){makePdf(b.dataset.pdf)}
- if(b.dataset.print){var n=b.dataset.print,l=L.filter(function(x){return x.n==n})[0],w=window.open('');if(w){w.document.write('<pre style="font:14px Arial;white-space:pre-wrap">Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n).replace(/</g,'&lt;')+'</pre>');w.print()}}
+ if(b.dataset.print){var n=b.dataset.print,l=L.filter(function(x){return x.n==n})[0],pd=document.getElementById('dfprint');if(pd)pd.remove();pd=document.createElement('pre');pd.id='dfprint';pd.textContent='Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n);document.body.appendChild(pd);var done=function(){var e=document.getElementById('dfprint');if(e)e.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(done,60000)}
  if(b.dataset.sch){var t=document.querySelector('textarea[data-n="18"][data-id="self"]');if(!t.value.trim()||confirm('Заменить текст в поле самопрезентации на эту схему?')){t.value=SCH[+b.dataset.sch][2];ST.set(key(18,'self'),t.value);refresh();t.scrollIntoView({block:'center'});t.focus()}}
  if(b.id=='addmod'){var c0=+(ST.get('xm5')||0);['s05e','s05f','s05g','s05h'].forEach(function(id,i){if(v(5,id)&&c0<i+1)c0=i+1});if(c0<4)ST.set('xm5',String(c0+1));showMods();var tx=document.querySelectorAll('.xmod textarea')[c0];if(tx)tx.focus()}
  if(b.dataset.addnew){var n=b.dataset.addnew,a=getAdds(n);a.push({w:'',p:''});ST.set('adds'+n,JSON.stringify(a));drawAdds(n)}
