@@ -235,6 +235,7 @@ function makePdf(n,cb){var l=L.filter(function(x){return x.n==n})[0],W=1600,H=90
  var m=document.createElement('canvas').getContext('2d');m.font='40px '+FONT;
  FF(l).forEach(function(f){var label=f[1].replace(/<br>[\s\S]*$/,'').replace(/<[^>]+>/g,''),val=v(n,f[0])||'—',lines=wrap(m,val,1420),per=11;
   for(var i=0,k=0;i<Math.max(lines.length,1);i+=per,k++)page(label,lines.slice(i,i+per),k>0)});
+ if(l.add){var ad=getAdds(n).filter(function(x){return x.w||x.p});if(ad.length){var al=wrap(m,ad.map(function(x,q){return (q+1)+'. '+(x.w||'')+(x.p?' (куда: '+x.p+')':'')}).join('\n'),1420);for(var i=0,k=0;i<al.length;i+=11,k++)page('Дополнения: свои слайды и приёмы',al.slice(i,i+11),k>0)}}
  var parts=[],off=[],pos=0;function add(x){if(typeof x=='string'){var u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i)&255;x=u}parts.push(x);pos+=x.length}
  function obj(id,body){off[id]=pos;add(id+' 0 obj\n');add(body);add('\nendobj\n')}
  var N=pages.length;add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
