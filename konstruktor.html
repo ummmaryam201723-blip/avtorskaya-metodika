@@ -223,15 +223,16 @@ function chain1(){return [['Главная трудность',x1('main')],['Т�
 function draw1(){var a=document.getElementById('chain1');if(a)a.innerHTML=chain1().map(function(r){return '<b>'+r[0]+':</b> '+r[1].replace(/</g,'&lt;')}).join('<br>↓<br>')}
 function lessonText(n){if(n==1)return lt0(1)+'\n\nЧТО СЛОЖИЛОСЬ\n'+chain1().map(function(r){return r[0]+': '+r[1]}).join('\n↓\n');return lt0(n)}
 function lt0(n){var l=L.filter(function(x){return x.n==n})[0];var pf=function(id){return n!=5?'':/^s01/.test(id)?'Слайд 1 · ':(/^s05[b-h]$/.test(id)?'Слайд 5 · ':'')};return FF(l).map(function(f){return pf(f[0])+f[1].replace(/<br>[\s\S]*$/,'').replace(/<[^>]+>/g,'')+': '+(v(n,f[0])||'—')}).join(n==5?'\n\n':'\n')+(l.add?addsText(n):'')}
-function makePdf(n){var l=L.filter(function(x){return x.n==n})[0],W=1600,H=900,FONT='Lato,Arial,sans-serif',pages=[];
+function makePdf(n,cb){var l=L.filter(function(x){return x.n==n})[0],W=1600,H=900,FONT='Lato,Arial,sans-serif',pages=[];
  var head='Занятие '+n+' · '+l.t+(who.value?' · '+who.value:'');
  function wrap(c,t,w){var out=[];String(t).split('\n').forEach(function(p){if(!p.trim()){out.push('');return}var line='';p.split(' ').forEach(function(wd){var tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){out.push(line);line=wd}else line=tt});out.push(line)});return out}
  function page(label,lines,cont){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');c.fillStyle='#F7F3E8';c.fillRect(0,0,W,H);c.fillStyle='#6F8A5C';c.fillRect(0,0,26,H);
-  c.fillStyle='#6F6A57';c.font='28px '+FONT;c.fillText(head,90,70);
-  c.fillStyle='#2F3D2E';c.font='bold 46px '+FONT;var ll=wrap(c,label+(cont?' (продолжение)':''),1420);ll.forEach(function(t,i){c.fillText(t,90,150+i*56)});
-  var y=150+ll.length*56+30;c.fillStyle='#2A2A28';c.font='36px '+FONT;lines.forEach(function(t){c.fillText(t,90,y);y+=50});
-  c.fillStyle='#8A8570';c.font='22px '+FONT;c.fillText('Домашнее задание · учебная платформа',90,H-40);pages.push(cv.toDataURL('image/jpeg',0.92))}
- var m=document.createElement('canvas').getContext('2d');m.font='36px '+FONT;
+  c.fillStyle='#2A2A28';c.font='40px '+FONT;var y=130;lines.forEach(function(t){c.fillText(t,90,y);y+=58});
+  c.fillStyle='#CDB98F';c.fillRect(90,H-118,1420,2);
+  c.fillStyle='#5A7A60';c.font='bold 26px '+FONT;var ll=wrap(c,label+(cont?' (продолжение)':''),1420);c.fillText(ll[0],90,H-80);
+  c.fillStyle='#8A8570';c.font='22px '+FONT;c.fillText(head,90,H-40);
+  pages.push(cv.toDataURL('image/jpeg',0.92))}
+ var m=document.createElement('canvas').getContext('2d');m.font='40px '+FONT;
  FF(l).forEach(function(f){var label=f[1].replace(/<br>[\s\S]*$/,'').replace(/<[^>]+>/g,''),val=v(n,f[0])||'—',lines=wrap(m,val,1420),per=11;
   for(var i=0,k=0;i<Math.max(lines.length,1);i+=per,k++)page(label,lines.slice(i,i+per),k>0)});
  var parts=[],off=[],pos=0;function add(x){if(typeof x=='string'){var u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i)&255;x=u}parts.push(x);pos+=x.length}
@@ -244,7 +245,7 @@ function makePdf(n){var l=L.filter(function(x){return x.n==n})[0],W=1600,H=900,F
   obj(5+3*i,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 474] /Resources << /XObject << /Im0 '+(3+3*i)+' 0 R >> >> /Contents '+(4+3*i)+' 0 R >>')});
  var xr=pos,tot=3*N+3;add('xref\n0 '+tot+'\n0000000000 65535 f \n');for(var i=1;i<tot;i++)add(('0000000000'+off[i]).slice(-10)+' 00000 n \n');
  add('trailer\n<< /Size '+tot+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
- var blob=new Blob(parts,{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Задание_'+n+(who.value?'_'+who.value.replace(/[^\wА-Яа-яЁё]+/g,'_'):'')+'.pdf';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
+ var blob=new Blob(parts,{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');var fname='Задание_'+n+(who.value?'_'+who.value.replace(/[^\wА-Яа-яЁё]+/g,'_'):'')+'.pdf';if(cb){URL.revokeObjectURL(u);cb(blob,fname);return}a.href=u;a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
 function drawAdds(n){var box=document.getElementById('adds'+n);if(!box)return;var a=getAdds(n);box.innerHTML=a.map(function(x,i){return '<div class="kit" style="background:#fff"><label>Что добавить</label><textarea data-an="'+n+'" data-ai="'+i+'" data-ak="w" placeholder="Приветствие: «Ассаляму алейкум! Как настроение?» / Дуа перед уроком / Приём «Выбор и объяснение»">'+(x.w||'').replace(/</g,'&lt;')+'</textarea><label>Куда поставить</label><input data-an="'+n+'" data-ai="'+i+'" data-ak="p" placeholder="после слайда 1" value="'+(x.p||'').replace(/"/g,'&quot;')+'"><div class="bs"><button class="l" data-adel="'+n+'_'+i+'">Удалить</button></div></div>'}).join('')}
 document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.an){var a=getAdds(t.dataset.an);a[+t.dataset.ai][t.dataset.ak]=t.value;ST.set('adds'+t.dataset.an,JSON.stringify(a))}});
 function esc(s){return s.replace(/"/g,'&quot;')}
@@ -265,7 +266,7 @@ L.forEach(function(l){
  if(l.design) H+='<h2>Промпт 1 · Три пробных дизайна</h2><div class="out" id="dp1"></div><div class="bs"><button data-cp="dp1">Скопировать</button></div><h2>Промпт 2 · Дизайн для сборки</h2><div class="out" id="dp2"></div><div class="bs"><button data-cp="dp2">Скопировать</button></div>';
  if(l.n==10) H+='<div class="bs"><button type="button" onclick="[5,6,7,8].forEach(function(n){var d=document.getElementById(\'d\'+n);if(d&&!d.classList.contains(\'lk\'))d.open=true});document.getElementById(\'d5\').scrollIntoView({behavior:\'smooth\'})">✏️ Корректировать презентации 5–8</button></div><p class="hint">После анализа на уроке 10 исправьте задания 5–8 и нажмите «Скопировать и отправить боту» ещё раз.</p>';
  if(l.n==19) H+='<h2>Промпт · Черновик записки</h2><div class="out" id="zp"></div><div class="bs"><button data-cp="zp">Скопировать</button></div>';
- H+='<p class="hint">📁 <b>Копилка:</b> перед отправкой нажмите «Распечатать» → «Сохранить как PDF» и скопируйте ответы в свой Google Docs «Копилка». Держите копилку открытой на следующем уроке: материалы понадобятся.</p>';H+='<div class="bs"><button data-send="'+l.n+'">Скопировать и отправить боту</button><button class="l" data-print="'+l.n+'">Распечатать</button></div><div class="ok" id="ok'+l.n+'"></div><div class="accb"><p class="hint">★ <b>Когда куратор примет работу</b> и в боте придёт «✅ ПРИНЯТО», нажмите кнопку ниже. На главной в «Моих достижениях» загорится звёздочка.</p><div class="bs"><button class="l" data-acc="'+l.n+'">Отметить «Принято» на платформе</button></div><div class="ok" id="acc'+l.n+'">'+(ST.get('st'+l.n)=='Принято'?'★ Отмечено: урок принят.':'')+'</div></div></div></details>';
+ H+='<p class="hint">📁 <b>Копилка:</b> перед отправкой нажмите «Распечатать» → «Сохранить как PDF» и скопируйте ответы в свой Google Docs «Копилка». Держите копилку открытой на следующем уроке: материалы понадобятся.</p>';H+='<div class="bs"><button data-send="'+l.n+'">Отправить боту (PDF)</button><button class="l" data-print="'+l.n+'">Распечатать</button></div><div class="ok" id="ok'+l.n+'"></div><div class="accb"><p class="hint">★ <b>Когда куратор примет работу</b> и в боте придёт «✅ ПРИНЯТО», нажмите кнопку ниже. На главной в «Моих достижениях» загорится звёздочка.</p><div class="bs"><button class="l" data-acc="'+l.n+'">Отметить «Принято» на платформе</button></div><div class="ok" id="acc'+l.n+'">'+(ST.get('st'+l.n)=='Принято'?'★ Отмечено: урок принят.':'')+'</div></div></div></details>';
 });
 
 document.getElementById('lessons').innerHTML=H;document.getElementById('lessons').addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary');if(s&&s.parentNode.classList.contains('lk')){e.preventDefault()}},true);
@@ -348,8 +349,10 @@ function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain;charse
 document.addEventListener('click',function(e){var b=e.target;
  if(b.dataset.cp)copy(document.getElementById(b.dataset.cp).textContent,'ok'+b.closest('details').id.slice(1));
  if(b.dataset.acc){var q=b.dataset.acc;ST.set('st'+q,'Принято');document.getElementById('acc'+q).textContent='★ Отмечено. Откройте главную страницу: в «Моих достижениях» загорелась звёздочка.';return}
- if(b.dataset.send){var n=b.dataset.send,l=L.filter(function(x){return x.n==n})[0];ST.set('sent'+n,'1');refresh();var tx='Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n);copy(tx,'ok'+n);
-  setTimeout(function(){document.getElementById('ok'+n).textContent='Текст скопирован. В боте вставьте его и нажмите «✅ Готово».'},500);setTimeout(function(){window.open(BOT+'?start=l'+n,'_blank')},700)}
+ if(b.dataset.send){var n=b.dataset.send,ok=document.getElementById('ok'+n);ok.textContent='Собираю PDF…';
+  setTimeout(function(){makePdf(n,function(blob,fname){var file=new File([blob],fname,{type:'application/pdf'});
+   function saved(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);ST.set('sent'+n,'1');refresh();ok.textContent='PDF сохранён на устройство. В боте нажмите скрепку и выберите файл «'+fname+'», затем «✅ Готово».';setTimeout(function(){window.open(BOT+'?start=l'+n,'_blank')},900)}
+   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:fname}).then(function(){ST.set('sent'+n,'1');refresh();ok.textContent='Готово. Если вы выбрали бота и отправили файл, нажмите в боте «✅ Готово».'}).catch(function(e){if(e&&e.name=='AbortError'){ok.textContent='Отправка отменена. Нажмите кнопку ещё раз.'}else{saved()}})}else{saved()}})},50)}
  if(b.dataset.pdf){makePdf(b.dataset.pdf)}
  if(b.dataset.print){var n=b.dataset.print,l=L.filter(function(x){return x.n==n})[0],pd=document.getElementById('dfprint');if(pd)pd.remove();pd=document.createElement('pre');pd.id='dfprint';pd.textContent='Занятие '+n+' · '+l.t+'\n'+(who.value||'')+'\n\n'+lessonText(n);document.body.appendChild(pd);var done=function(){var e=document.getElementById('dfprint');if(e)e.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(done,60000)}
  if(b.dataset.sch){var t=document.querySelector('textarea[data-n="18"][data-id="self"]');if(!t.value.trim()||confirm('Заменить текст в поле самопрезентации на эту схему?')){t.value=SCH[+b.dataset.sch][2];ST.set(key(18,'self'),t.value);refresh();t.scrollIntoView({block:'center'});t.focus()}}
