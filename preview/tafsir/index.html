@@ -181,7 +181,7 @@ function similar(panel,ref,text){
 }
 function view(name){
  if(!$('#msf').hidden&&name!=='msf'){color='#2f3b37';erase=false;$('.c').click()}
- $('#msf').hidden=name!=='msf';$('#msfb').setAttribute('aria-pressed',name==='msf');
+ $('#msf').hidden=name!=='msf';for(const q of ['#colors','#eraser','#trace','#finger','#undo'])$(q).style.display=name==='msf'?'none':'';$('#msfb').setAttribute('aria-pressed',name==='msf');
  $('#ear').hidden=name!=='ear';$('#earb').setAttribute('aria-pressed',name==='ear');
  $('#sim').hidden=name!=='sim';$('#simb').setAttribute('aria-pressed',name==='sim');
  memStop();$('#mem').hidden=name!=='mem';$('#memb').setAttribute('aria-pressed',name==='mem');
@@ -363,12 +363,12 @@ function ear(){
  B.append(el('h3','Определи суру на слух'),el('p','Муташабихаты 30-го джуза. Прослушайте аят и отметьте все суры, где он есть целиком: ответов может быть несколько. Подбор сделан программой по написанию слов.','note'),score,play,grid,check,res);
 }
 $('#earb').onclick=()=>{const on=$('#earb').getAttribute('aria-pressed')!=='true';view(on?'ear':'');if(on)ear()};
-let msfInk='#f3e6c8';
+let msfInk='#e2b84b';
 function mushaf(){
  const B=$('#msf');B.textContent='';last=[];
  const id=cur,ay=ALL[id-1];color=msfInk;erase=false;
  const bar=el('div',null,'mbar');
- const inks=[['#f3e6c8','Светлый'],['#e2b84b','Золотой'],['#e0605a','Красный'],['#7fc98f','Зелёный']].map(([c,n])=>{const b=el('button',null,'ink');b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'"></i>';b.setAttribute('aria-pressed',c===msfInk);b.onclick=()=>{color=msfInk=c;erase=false;mark(b)};bar.append(b);return b});
+ const inks=[['#e2b84b','Золотой']].map(([c,n])=>{const b=el('button',null,'ink');b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'"></i>';b.setAttribute('aria-pressed',c===msfInk);b.onclick=()=>{color=msfInk=c;erase=false;mark(b)};bar.append(b);return b});
  const er=el('button','Ластик');er.setAttribute('aria-pressed',false);er.onclick=()=>{erase=!erase;mark(erase?er:inks.find((b,i)=>b.dataset.on)||inks[0]);if(!erase)color=msfInk};
  function mark(b){[...inks,er].forEach(x=>x.setAttribute('aria-pressed',x===b));if(b!==er){inks.forEach(x=>delete x.dataset.on);b.dataset.on=1}}
  const un=el('button','Отменить');un.onclick=()=>$('#undo').click();
