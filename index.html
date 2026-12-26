@@ -518,7 +518,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 <a class="olb more" href="#z8">Открыть урок 8 ›</a></div>
 <div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Сроки до конца курса</b>
 <p>Сдать все 4 урока нужно до вторника, 29 декабря, 20:00 по Москве.</p>
-<p>В среду, 30 декабря, начинаем вместе собирать урок.<span class="more"> Никого не ждём: два урока в неделю мы уже слишком затянули.</span></p>
+<p>В среду, 30 декабря, начинаем готовить чистовой вариант четырёх уроков. На работу 2 дня.<span class="more"> Никого не ждём: два урока в неделю мы уже слишком затянули.</span></p>
 <p class="more">В субботу встретимся и обсудим, как собирать урок 8, итоговый урок вашего курса.</p></div>
 <!-- СТАТЬИ: новые добавлять сюда, старые не удалять -->
 <div class="nwc nwa"><img src="img/statya-zachet.jpg" alt=""><span class="k">СТАТЬЯ</span><b>Зачёт без страха</b><span class="nws">Шейха и исследователи: два взгляда, одна цель.</span><a class="olb more" href="statya-zachet.html">Читать статью ›</a></div>
@@ -731,7 +731,7 @@ function route(){var h=location.hash.replace('#','')||'home',target=null;
 window.addEventListener('hashchange',route);route();
 function slst(){document.querySelectorAll('.sl').forEach(function(x){var a=document.getElementById('z'+x.dataset.n);x.classList.remove('done','cur','lock');['done','cur','lock'].forEach(function(c){if(a.classList.contains(c))x.classList.add(c)})})}
 slst();document.querySelectorAll('.sts').forEach(function(s){s.addEventListener('change',slst)});
-var OPENL=8;/* урок 8 открыт 26.12.2026 */var OPENX=[];var ODATE={};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
+var OPENL=8;/* урок 8 открыт 26.12.2026 */var OPENX=[];var ODATE={9:'30 декабря'};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
 var SKL={'skelet-1':5,'skelet-2':6,'skelet-3':7,'skelet-5':14,'zapiska-obrazec-podrobnyj':14,'zapiska-shablon':14},VL={11:10,18:13,19:14};/* папка презентации → новый номер урока */
 function lnum(a){var v=a.dataset.view||'',m=v.match(/zanyatie-(\d+)/);if(m)return VL[+m[1]]||+m[1];var l=a.closest('.les');if(l)return +l.dataset.n;var h=a.getAttribute('href')||'',k=h.replace(/^.*\//,'').replace(/\.[a-z]+$/,'');return SKL[k]||0}
 document.querySelectorAll('.les').forEach(function(a){if(!isOp(+a.dataset.n)){a.classList.add('closed');var d=document.createElement('div');d.className='cmsg';d.textContent='🔒 Урок '+pad(+a.dataset.n)+' откроется '+(ODATE[+a.dataset.n]||'в день урока')+'. Следите за объявлениями в группе «Авторская методика».';var b=a.querySelector('.lbody');if(b)b.parentNode.insertBefore(d,b);else a.appendChild(d)}});
