@@ -9,18 +9,16 @@ var M=[
 ['Архитектура первого урока готова',6,'star',''],
 ['Архитектура комбинированного урока готова',7,'star',''],
 ['Архитектура итогового урока готова',8,'star',''],
-['Презентация архитектуры вводного урока сдана',14,'slides','pr'],
-['Презентация архитектуры первого урока сдана',15,'slides','pr'],
-['Презентация архитектуры комбинированного урока сдана',16,'slides','pr'],
-['Презентация архитектуры итогового урока сдана',17,'slides','pr'],
-['Пояснительная записка и защитная презентация сданы',19,'doc','pr'],
-['Итоговая защита',20,'flag','']];
+['Четыре презентации сданы',11,'slides','pr'],
+['Онлайн-урок проведён',12,'check','pr'],
+['Пояснительная записка и защитная презентация сданы',14,'doc','pr'],
+['Итоговая защита',15,'flag','']];
 var home=document.getElementById('page-home'),step=home&&home.querySelector('.step');if(!step)return;
 var box=document.createElement('section');box.className='ach';box.id='ach';
 step.parentNode.insertBefore(box,step.nextSibling);
-function draw(){var n=0,dots='';for(var i=1;i<=20;i++){var o=ok(i);if(o)n++;dots+='<i class="'+(o?'on':'')+'" title="Урок '+i+'">'+(o?'★':i)+'</i>'}
+function draw(){var n=0,dots='';for(var i=1;i<=15;i++){var o=ok(i);if(o)n++;dots+='<i class="'+(o?'on':'')+'" title="Урок '+i+'">'+(o?'★':i)+'</i>'}
 var g='';M.forEach(function(m){var o=ok(m[1]);g+='<div class="achb '+m[3]+(o?' on':'')+'"><span class="ic"><svg viewBox="0 0 24 24">'+I[m[2]]+'</svg></span><div><b>'+m[0]+'</b><small>'+(o?'Готово':'Урок '+('0'+m[1]).slice(-2))+'</small></div></div>'});
 var all=M.filter(function(m){return ok(m[1])}).length;
-box.innerHTML='<h2>Мои достижения</h2><p class="sub">Домашних заданий принято: <b>'+n+' из 20</b>. Звёздочка загорается, когда у урока стоит статус «Принято».</p><div class="achn">'+dots+'</div><div class="achg">'+g+'</div>'+(n==20?'<div class="achc"><span>Все задания выполнены. Сертификат о прохождении выдаёт куратор после защиты.</span></div>':'')}
+box.innerHTML='<h2>Мои достижения</h2><p class="sub">Домашних заданий принято: <b>'+n+' из 15</b>. Звёздочка загорается, когда у урока стоит статус «Принято».</p><div class="achn">'+dots+'</div><div class="achg">'+g+'</div>'+(n==15?'<div class="achc"><span>Все задания выполнены. Сертификат о прохождении выдаёт куратор после защиты.</span></div>':'')}
 draw();document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('sts'))setTimeout(draw,0)});
 })();
