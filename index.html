@@ -481,13 +481,15 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 <div class="news" id="ann"><div class="nwh"><h2>Объявления и статьи</h2><span>листайте вправо ›</span></div>
 <div class="nwr" tabindex="0" role="region" aria-label="Объявления и статьи">
 <!-- НОВОЕ ОБЪЯВЛЕНИЕ: добавить карточку nwc первой -->
+<div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Урок 8 открыт</b>
+<p>«Итоговый урок и проверка знаний» — четвёртый, завершающий урок вашего курса.</p>
+<p>Наполняйте слайды смыслом, картинки пока не нужны. Почему так, читайте в статье «Почему дизайн — в конце», она в этом же ряду.</p>
+<p><b style="font-size:16px;margin:0">Срок сдачи: вторник, 29 декабря, 20:00 по Москве.</b></p>
+<a class="olb" href="#z8">Открыть урок 8 ›</a></div>
 <div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Сроки до конца курса</b>
 <p>Сдать все 4 урока нужно до вторника, 29 декабря, 20:00 по Москве.</p>
 <p>В среду, 30 декабря, начинаем вместе собирать урок. Никого не ждём: два урока в неделю мы уже слишком затянули.</p>
 <p>В субботу встретимся и обсудим, как собирать урок 8, итоговый урок вашего курса.</p></div>
-<div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Сегодня откроется урок 8</b>
-<p>«Итоговый урок и проверка знаний» — четвёртый, завершающий урок вашего курса.</p>
-<p>Пока урок не открыт, прочитайте статью «Почему дизайн — в конце». Она на следующей карточке.</p></div>
 <!-- СТАТЬИ: новые добавлять сюда, старые не удалять -->
 <a class="nwc nwa" href="statya-dizajn.html"><img src="img/statya-dizajn.jpg" alt=""><span class="k">СТАТЬЯ</span><b>Почему дизайн — в конце</b><span class="nws">Почему сначала наполняем слайды смыслом и только потом оформляем.</span><span class="go">Читать полностью ›</span></a>
 </div></div>
@@ -738,7 +740,7 @@ function route(){var h=location.hash.replace('#','')||'home',target=null;
 window.addEventListener('hashchange',route);route();
 function slst(){document.querySelectorAll('.sl').forEach(function(x){var a=document.getElementById('z'+x.dataset.n);x.classList.remove('done','cur','lock');['done','cur','lock'].forEach(function(c){if(a.classList.contains(c))x.classList.add(c)})})}
 slst();document.querySelectorAll('.sts').forEach(function(s){s.addEventListener('change',slst)});
-var OPENL=(Date.now()>=Date.UTC(2026,11,23,22,0,0))?7:6;/* урок 6 открывается 18.12.2026 в 15:00 МСК */var OPENX=[];var ODATE={};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
+var OPENL=8;/* урок 8 открыт 26.12.2026 */var OPENX=[];var ODATE={};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
 var SKL={'skelet-1':5,'skelet-2':6,'skelet-3':7,'skelet-4':8,'skelet-5':19,'zapiska-obrazec-podrobnyj':19,'zapiska-shablon':19};
 function lnum(a){var v=a.dataset.view||'',m=v.match(/zanyatie-(\d+)/);if(m)return +m[1];var l=a.closest('.les');if(l)return +l.dataset.n;var h=a.getAttribute('href')||'',k=h.replace(/^.*\//,'').replace(/\.[a-z]+$/,'');return SKL[k]||0}
 document.querySelectorAll('.les').forEach(function(a){if(!isOp(+a.dataset.n)){a.classList.add('closed');var d=document.createElement('div');d.className='cmsg';d.textContent='🔒 Урок '+pad(+a.dataset.n)+' откроется '+(ODATE[+a.dataset.n]||'в день урока')+'. Следите за объявлениями в группе «Авторская методика».';var b=a.querySelector('.lbody');if(b)b.parentNode.insertBefore(d,b);else a.appendChild(d)}});
