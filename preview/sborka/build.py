@@ -21,3 +21,16 @@ k=s.index('<body'); k=s.index('>',k)+1
 s=s[:k]+'<p style="background:#F6E7C1;margin:0;padding:12px 16px;font-weight:600">Черновик для проверки: сборка с полным промптом. Комплекты здесь открыты только для просмотра.</p>'+s[k:]
 s=s.replace("document.getElementById(h","document.getElementById(h")
 open('preview/sborka/index.html','w').write(s)
+
+# шрифт кладём прямо в папку
+t=open('preview/sborka/index.html').read()
+t=sub(t,"data=enc.encode(f[1])","data=typeof f[1]=='string'?enc.encode(f[1]):f[1]")
+t=sub(t,"[KF(i),kit(i)]],","[KF(i),kit(i)]].concat(FONT_AR?[['KFGQPC_Uthmanic_Script_HAFS.otf',FONT_AR]]:[]),")
+t=sub(t,"function folder(i){","var FONT_AR=null;fetch('preview/sborka/KFGQPC_Uthmanic_Script_HAFS.otf').then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){if(b)FONT_AR=new Uint8Array(b)}).catch(function(){});\nfunction folder(i){")
+t=sub(t,"2. Прикрепите файл «","2. Распакуйте архив и добавьте в эту папку свои картинки: картинку с дизайном «Образец 1», свою схему «Моя 1», разрешённую картинку «Можно 1».\\n3. Прикрепите в нейросеть всё из этой папки, кроме инструкции и промпта: файл «")
+a=t.index("», файл арабского шрифта и картинки.");b=t.index("'+(i==5?",a)
+t=t[:a]+"», шрифт и картинки."+t[b:]
+for x,y in (('\\n3. Откройте файл «01_','\\n4. Откройте файл «01_'),('\\n4. Отвечайте','\\n5. Отвечайте'),('\\n5. Каждое','\\n6. Каждое'),('\\n6. Откройте готовый','\\n7. Откройте готовый')):
+    t=sub(t,x,y)
+t=sub(t,'Прикрепите файл урока, картинку с дизайном и файл шрифта.','Скачайте материалы, добавьте в папку свои картинки и прикрепите в нейросеть урок, шрифт и картинки.')
+open('preview/sborka/index.html','w').write(t)
