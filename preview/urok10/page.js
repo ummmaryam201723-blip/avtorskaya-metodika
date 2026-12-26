@@ -33,5 +33,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-cp],
  if(!w){m.textContent='Подождите несколько секунд и нажмите ещё раз.';return}
  var pages=pagesOf(w,i);
  if(!pages.length){m.textContent='Этот урок пока пустой. Сначала наполните его в домашнем задании.';return}
- var name=NAMES[i]+'.pdf',a=document.createElement('a');a.href=URL.createObjectURL(makeSlidesPdf(pages));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+ var name=NAMES[i]+'.pdf',blob=makeSlidesPdf(pages),file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(x){}
+ if(file&&navigator.canShare&&navigator.maxTouchPoints>1&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(function(){m.textContent='PDF готов: '+name+', слайдов: '+pages.length}).catch(function(){m.textContent='PDF не сохранён. Нажмите ещё раз и выберите «Сохранить в Файлы».'});m.textContent='Выберите «Сохранить в Файлы».';drawSlides(i);return}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
  m.textContent='PDF скачан: '+name+', слайдов: '+pages.length;drawSlides(i)});
+
+(function(){var a=document.createElement('a');a.href='konstruktor.html';a.textContent='← Назад в домашние задания';a.style.cssText='display:block;text-align:center;margin:28px 16px;font:600 17px/1.4 sans-serif;color:#2F3D2E';document.body.appendChild(a)})();
