@@ -39,7 +39,7 @@ body=f'''<div class="wrap"><div class="drf">Черновик для просмо
 {card('2. Скачайте арабский шрифт','<div class="lnk"><a class="go2" href="preview/sborka/KFGQPC_Uthmanic_Script_HAFS.otf" download>Скачать шрифт</a></div>')}
 {card('3. Прикрепите всё в тот же чат','<ol class="pl"><li>PDF урока.</li><li>Арабский шрифт.</li><li>Свои картинки, если они есть. Назовите их по списку: «Картинка 1», «Картинка 2».</li></ol>')}
 {card('4. Скопируйте промпт, вставьте и отправьте','<p>Впишите номер своего варианта в первой строке.</p><details><summary>Посмотреть промпт</summary><div class="prm" id="p3">'+RULES+'</div></details><button class="go2 copy" data-cp="p3">Скопировать промпт</button><div class="ok" id="okp3" aria-live="polite"></div>')}
-{card('5. Проверьте и отправьте куратору',f'<p>Откройте PPTX в Canva, прочитайте каждый слайд, поправьте. Отправьте куратору только готовую презентацию.</p><div class="lnk">{link("https://www.canva.com/","Открыть Canva")}</div>')}
+{card('5. Проверьте и отправьте в группу',f'<p>Откройте PPTX в Canva, прочитайте каждый слайд, поправьте. Затем откройте группу в Telegram, выберите тему своего урока и отправьте туда готовую презентацию.</p><div class="lnk">{link("https://www.canva.com/","Открыть Canva")}{link("https://t.me/+A8v4YKrSgnRmODFk","Группа для готовых работ")}</div>')}
 </div></section>
 <div class="key" style="margin-bottom:22px">Результат: ваш дизайн и готовая презентация урока.</div>
 <img class="sig" src="img/rem_podpis_grafit.png" alt="Rem">
