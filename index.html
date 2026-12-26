@@ -783,7 +783,7 @@ var VPH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/
 function vload(im,u,k){if(!k)im.src=VPH;var t=new Image(),done=0,w=setTimeout(bad,20000);
  function bad(){if(done)return;done=1;clearTimeout(w);if(k<4&&im.isConnected)setTimeout(function(){vload(im,u,k+1)},600*(k+1));else delete im.dataset.l}
  t.onload=function(){(t.decode?t.decode():Promise.resolve()).then(function(){if(done)return;done=1;clearTimeout(w);im.src=t.src},bad)};
- t.onerror=bad;t.src=u+'?v=157'+(k?'-'+k:'')}
+ t.onerror=bad;t.src=u+'?v=162'+(k?'-'+k:'')}
 function vsize(){if(V.hidden)return;var W=ST.clientWidth,m=W<660,k=m?.86:.84,h=innerHeight-(innerHeight<480?144:m?200:215),w=Math.min(W*k,h*16/9);ST.style.setProperty('--sw',w+'px');ST.style.setProperty('--vh',(w*9/16+34)+'px')}
 addEventListener('resize',vsize);
 function vdrag(x){imgs.forEach(function(im,k){im.style.setProperty('--d',k+1-vi+x)})}
