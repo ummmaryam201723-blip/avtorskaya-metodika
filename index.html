@@ -753,7 +753,7 @@ var VPH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/
 function vload(im,u,k){if(!k)im.src=VPH;var t=new Image(),done=0,w=setTimeout(bad,20000);
  function bad(){if(done)return;done=1;clearTimeout(w);if(k<4&&im.isConnected)setTimeout(function(){vload(im,u,k+1)},600*(k+1));else delete im.dataset.l}
  t.onload=function(){(t.decode?t.decode():Promise.resolve()).then(function(){if(done)return;done=1;clearTimeout(w);im.src=t.src},bad)};
- t.onerror=bad;t.src=u+'?v=156'+(k?'-'+k:'')}
+ t.onerror=bad;t.src=u+'?v=157'+(k?'-'+k:'')}
 function vshow(){imgs.forEach(function(im,k){var j=k+1,d=j-vi,a=Math.abs(d);
  if(a<=3&&!im.dataset.l){im.dataset.l=1;vload(im,(window.SLP||'')+'slides/'+vn+'/p-'+pad(j)+'.jpg',0)}
  im.style.setProperty('--d',d);im.style.zIndex=10-a;im.style.opacity=a==0?1:a==1?.85:a==2?.4:0;im.style.pointerEvents=a<=2?'auto':'none';
