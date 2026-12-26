@@ -34,3 +34,13 @@ for x,y in (('\\n3. Откройте файл «01_','\\n4. Откройте ф�
     t=sub(t,x,y)
 t=sub(t,'Прикрепите файл урока, картинку с дизайном и файл шрифта.','Скачайте материалы, добавьте в папку свои картинки и прикрепите в нейросеть урок, шрифт и картинки.')
 open('preview/sborka/index.html','w').write(t)
+
+# без архива: урок и шрифт скачиваются отдельно, шаги написаны на карточке
+t=open('preview/sborka/index.html').read()
+t=sub(t,'<button data-dl="\'+i+\'">Скачать материалы</button>','<button data-lf="\'+i+\'">Скачать урок</button>')
+t=sub(t,'[data-kit],[data-dl],','[data-kit],[data-dl],[data-lf],')
+t=sub(t,"if(b.dataset.dl){","if(b.dataset.lf){dl(KF(+b.dataset.lf),kit(+b.dataset.lf));document.getElementById('okk'+b.dataset.lf).textContent='Файл урока скачан'}\n if(b.dataset.dl){")
+steps="""<ol style="padding-left:20px;margin:10px 0"><li>Нажмите «Скачать урок» и «Скачать арабский шрифт».</li><li>Приготовьте картинку с дизайном («Образец 1») и свои картинки («Моя 1»).</li><li>Прикрепите в нейросеть урок, шрифт и картинки.</li><li>Нажмите «Скопировать промпт», вставьте, впишите слова в скобках и отправьте.</li><li>Посмотрите 3 пробных слайда. Не нравятся: прикрепите другой образец и попросите ещё 3.</li><li>Всё подходит: напишите «Дизайн утверждаю».</li><li>Откройте готовый PPTX в Canva, проверьте, поправьте и отправьте куратору.</li></ol>"""
+t=sub(t,'<details style="background:#fff8e6;border-color:#E3D2A6"><summary style="font-size:14px">Промпт',steps+'<details style="background:#fff8e6;border-color:#E3D2A6"><summary style="font-size:14px">Промпт')
+t=sub(t,'Скачайте материалы, добавьте в папку свои картинки и прикрепите в нейросеть урок, шрифт и картинки.','Прикрепите в нейросеть урок, шрифт и картинки.')
+open('preview/sborka/index.html','w').write(t)
