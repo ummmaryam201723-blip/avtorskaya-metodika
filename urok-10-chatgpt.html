@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Работа в проектах ChatGPT</title><style>*{box-sizing:border-box}body{margin:0;background:#F3EEE4;font-family:Georgia,serif;color:#2F3A2C}
+.pg{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+.hero{background:linear-gradient(160deg,#E3E8D6,#FBF8F2 55%);border:1px solid #DDD5C6;border-radius:18px;padding:22px 20px}
+.k{font-family:Arial;font-size:11px;letter-spacing:.12em;color:#6B7A5E}
+h1{font-size:27px;font-weight:500;margin:6px 0 4px;line-height:1.15}.sub{font-family:Arial;font-size:13px;color:#5E5A4E}
+.top{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.calm,.note{background:#E6EAD9;border-radius:10px;padding:10px 12px;font-family:Arial;font-size:13px;line-height:1.5;margin:10px 0}
+.warn{background:#F8F0DA;border:1px solid #E3D2A6;border-radius:10px;padding:9px 12px;font-family:Arial;font-size:13px;margin:8px 0}
+.bl{margin-top:22px}.bn{font-family:Arial;font-size:11px;letter-spacing:.12em;color:#6B7A5E}.bt{font-size:21px;font-weight:500;margin:2px 0 10px}
+details{background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:11px;font-size:15.5px}summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:auto;color:#5E5A4E;font-size:20px;transition:.2s}details[open] summary:after{transform:rotate(90deg)}
+.nm{background:#D7DDCB;color:#3E4A36;border-radius:6px;font-family:Arial;font-size:11px;padding:3px 7px}
+.bd{padding:0 14px 14px 14px}.bd p,.bd li{font-family:Arial;font-size:13.5px;line-height:1.55}.ds{color:#4A473D;margin:0 0 8px}
+h4{font-weight:500;font-size:15px;margin:14px 0 4px}ol,ul{padding-left:20px;margin:4px 0}
+.bs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.b,.b2{font-family:Arial;font-size:12.5px;border-radius:8px;padding:8px 11px;text-decoration:none;display:inline-block}
+.b{background:#6B7A5E;color:#fff}.b2{border:1px solid #B9C2A8;color:#4C5B3F;background:#fff}
+.ft{margin-top:30px;text-align:center;font-family:Arial;font-size:11.5px;color:#5E5A4E}.sec{margin-top:26px}.sec h2{font-size:21px;font-weight:500;margin:0 0 10px}
+.lead{font-family:Arial;font-size:14.5px;line-height:1.6;color:#3E4A36;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;padding:12px}
+.card b{display:block;font-weight:500;font-size:15px;margin-bottom:3px}.card span{font-family:Arial;font-size:12.5px;line-height:1.45;color:#5E5A4E}
+.steps{counter-reset:s}.st{display:flex;gap:11px;background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;padding:11px 12px;margin-bottom:7px}
+.st:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#6B7A5E;color:#fff;font-family:Arial;font-size:13px;display:flex;align-items:center;justify-content:center}
+.st div{font-family:Arial;font-size:13px;line-height:1.5}.st b{font-family:Georgia;font-weight:500;font-size:15px;display:block}
+.nums{display:flex;gap:8px;margin-top:14px}.nums div{flex:1;background:#FBF8F2;border:1px solid #DDD5C6;border-radius:12px;padding:10px 6px;text-align:center}
+.nums b{display:block;font-size:24px;font-weight:500;color:#4C5B3F}.nums span{font-family:Arial;font-size:11px;color:#5E5A4E}
+.bd2{font-family:Arial;font-size:13px;color:#5E5A4E;margin:-4px 0 10px;line-height:1.5}
+.author{background:linear-gradient(160deg,#FBF8F2,#E6EAD9);border:1px solid #DDD5C6;border-radius:16px;padding:18px}
+.author p{font-family:Arial;font-size:13.5px;line-height:1.6;margin:6px 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}details,.card,.st,.calm,.warn,.note,.author{break-inside:avoid;page-break-inside:avoid}
+.doc{background:#FBF8F2;border:1px solid #DDD5C6;border-radius:16px;padding:18px 16px;margin-top:12px}
+.doc h1{font-size:25px}.doc h2{font-size:20px;font-weight:500;margin:28px 0 8px;padding-top:12px;border-top:1px solid #E2DACB}
+.doc h3{font-size:16.5px;font-weight:500;margin:22px 0 6px;color:#3E4A36}
+.doc p,.doc li,.doc td,.doc th{font-family:Arial;font-size:14px;line-height:1.6}
+.doc img{max-width:100%;height:auto;border-radius:10px;border:1px solid #E2DACB;margin:8px 0;display:block}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;display:block;overflow-x:auto}.doc td,.doc th{border:1px solid #E2DACB;padding:6px 8px;text-align:left;vertical-align:top}.doc th{background:#E6EAD9}
+.doc code{background:#F1ECE1;padding:1px 4px;border-radius:4px;font-size:13px}.doc pre{background:#F6F1E7;border:1px solid #E2DACB;border-radius:9px;padding:10px;white-space:pre-wrap;font-size:13px}
+.doc blockquote{margin:8px 0;padding:8px 12px;background:#E6EAD9;border-radius:10px}.doc hr{border:none;border-top:1px dashed #E2DACB;margin:18px 0}
+.back{font-family:Arial;font-size:13px;color:#4C5B3F;text-decoration:none}</style><link rel="stylesheet" href="img/theme.css"><link rel="icon" href="icons/icon-192.png" type="image/png"><meta name="robots" content="noindex,nofollow"><style>/* v7: академический дизайн DF Института */
+@font-face{font-family:Manrope;font-weight:600;src:url(img/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:700;src:url(img/manrope-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:800;src:url(img/manrope-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:600;src:url(img/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;src:url(img/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;src:url(img/manrope-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(img/inter-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:500;src:url(img/inter-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:600;src:url(img/inter-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url(img/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
+
+:root{--milk:#F7F6F1;--white:#fff;--sage:#E7EBDD;--olive:#7F8E67;--dolive:#596748;--blue:#DCE7E9;--sand:#E9DDCB;--ink:#303631;--cap:#8A8D82}
+body{background:var(--milk)!important;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.kmast{position:fixed;top:0;left:0;right:0;height:84px;z-index:50;display:flex;align-items:center;gap:20px;padding:0 26px;background:#fff;box-shadow:0 1px 0 #ECEAE2,0 8px 24px rgba(70,72,55,.06)}
+.klogo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.klg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 18px Manrope,sans-serif;color:var(--dolive);background:linear-gradient(160deg,#fff,#EEF0E6);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(89,103,72,.12),0 4px 10px rgba(70,72,55,.14)}
+.klogo b{display:block;font:700 19px Manrope,sans-serif;color:var(--ink)}.klogo small{font-size:12.5px;color:var(--cap)}
+.ktop{margin-left:auto;display:flex;gap:4px}.ktop a{font-size:15px;font-weight:500;color:#4A4F48;text-decoration:none;padding:9px 13px;border-radius:12px}.ktop a:hover{background:var(--milk)}
+.kburger{display:none;border:0;width:44px;height:44px;border-radius:14px;color:#fff;font-size:18px;cursor:pointer;background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px rgba(89,103,72,.3)}
+.kside{position:fixed;top:84px;left:0;bottom:0;width:300px;overflow:auto;background:#fff;box-shadow:1px 0 0 #ECEAE2;padding:16px 14px 30px;z-index:40}
+.kback{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(48,54,49,.18),0 6px 14px rgba(89,103,72,.28)}
+.kttl{margin:16px 6px 4px;font:700 16px/1.3 Manrope,sans-serif;color:var(--ink)}
+.kprog{margin:8px 6px 14px;font-size:13px;color:var(--cap)}.kbar{height:8px;border-radius:9px;background:#ECEBE3;margin-top:6px;overflow:hidden}.kbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#A3B18A,#7F8E67);transition:width .3s}
+.kgrp{margin-bottom:6px}
+.kgh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;padding:10px 10px;border-radius:14px;font:600 14.5px/1.3 Inter,sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,#FFFFFF,#F3F3EC);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.08),0 3px 8px rgba(70,72,55,.08),0 0 0 1px #ECEBE3}
+.kgh .kn{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font:700 13px Manrope,sans-serif;color:#fff;background:linear-gradient(160deg,#93A27A,#6E7D57);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(89,103,72,.3)}
+.kgh .kc{margin-left:auto;font-size:12px;color:var(--cap);font-weight:500}
+.kgrp.on .kgh{background:var(--sage);color:var(--dolive)}
+.kst{display:none;margin:4px 0 8px 24px;padding-left:12px;border-left:2px solid #ECEBE3}
+.kgrp.open .kst{display:block}
+.kst a{display:block;padding:6px 8px;border-radius:10px;font-size:13.5px;line-height:1.35;color:#4A4F48;text-decoration:none}
+.kst a b{color:var(--cap);font-weight:600;margin-right:4px}
+.kst a:hover{background:var(--milk)}.kst a.on{background:var(--sage);color:var(--ink);font-weight:600}.kst a.on b{color:var(--dolive)}
+.kmain{margin-left:300px;padding-top:84px}
+.kmain .pg{max-width:900px;margin:0 auto;padding:24px 28px 60px}
+.kmain h2{scroll-margin-top:100px}.kmain h3{scroll-margin-top:100px}
+.kmain h1,.kmain h2,.kmain h3{font-family:Manrope,Inter,sans-serif}
+.kmain .doc{background:#fff;border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(70,72,55,.09),0 2px 5px rgba(70,72,55,.06)}
+.kmain .doc h2{color:var(--dolive)}
+.kmain img{border-radius:12px}
+.kpn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0}
+.kpn a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--dolive);background:linear-gradient(180deg,#fff,#F1F1EA);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.1),0 4px 10px rgba(70,72,55,.1),0 0 0 1px #E4E4DA}
+.kshade{display:none}
+.kmain .topnav,.kmain>.pg>.back{display:none}
+
+.kside .kgh{background:linear-gradient(180deg,#FFFFFF,#F3F3EC)!important;color:var(--ink)!important;border-radius:14px!important;padding:10px!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.08),0 3px 8px rgba(70,72,55,.08),0 0 0 1px #ECEBE3!important;font:600 14.5px/1.3 Inter,sans-serif!important}
+.kside .kgrp.on .kgh{background:linear-gradient(180deg,#EEF1E6,#E7EBDD)!important;color:var(--dolive)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.12),0 3px 8px rgba(70,72,55,.1),0 0 0 1px #D9DFCB!important}
+.kside .kgh span,.kmast span,.kside span{font-family:inherit;margin:0;font-size:inherit;color:inherit}
+.kside .kgh .kn{font:700 13px/30px Manrope,sans-serif!important;color:#fff!important}
+.kside .kgh .kc{font-size:12px!important;color:var(--cap)!important;font-weight:500}
+.kmast .klg{color:var(--dolive)!important}.kside .kgh .kc{margin-left:auto!important}
+.kmast .klogo small{font-size:12.5px;color:var(--cap)}.kmast .klogo b{color:var(--ink)}
+.kmast .kburger{background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B)!important;border-radius:14px!important;padding:0!important;width:44px;height:44px}
+@media(max-width:1100px){.ktop{display:none}}
+/* v9: тактильный 3D-макет — claymorphism + мягкий неоморфизм */
+:root{
+ --base:#EFEDE6;--panel:#F7F6F1;--card:#FCFBF8;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+ --stone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .26 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.35'/%3E%3C/svg%3E");
+ --lift:0 1.5px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(120,115,95,.06) inset,0 3px 0 #E4E1D6,0 14px 30px -6px rgba(84,80,62,.16),0 4px 10px rgba(84,80,62,.06);
+ --liftS:0 1px 0 rgba(255,255,255,.95) inset,0 2px 0 #E6E3D9,0 8px 18px -4px rgba(84,80,62,.14);
+ --clay:inset 0 2px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(48,54,49,.06),0 8px 18px -4px rgba(89,103,72,.38),0 2px 4px rgba(89,103,72,.18);
+ --clayL:inset 0 2px 1px rgba(255,255,255,1),inset 0 -1px 2px rgba(120,115,95,.06),0 8px 18px -5px rgba(84,80,62,.2),0 2px 4px rgba(84,80,62,.08);
+}
+/* основа: матовая штукатурка */
+body{background-color:var(--base);background-image:var(--grain),radial-gradient(1200px 700px at 15% -10%,#F6F5F0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#E7E5DC,transparent 60%)!important;background-attachment:fixed}
+/* шапка — парящая панель */
+.mast,.kmast{top:14px;left:14px;right:14px;border-radius:30px;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important}
+.lg,.klg{border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#FFFFFF,#ECEBE3 70%)!important;box-shadow:var(--clayL)!important}
+.topnav a,.ktop a{border-radius:999px}
+.topnav a.active{background:var(--sage);box-shadow:var(--liftS)}
+/* боковая панель — отдельный объект */
+.sidebar{top:132px!important;left:14px;bottom:14px;width:290px;border-radius:30px!important;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important;padding:14px 12px 22px}
+.kside{top:118px;left:14px;bottom:14px;border-radius:30px;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important}
+main{margin-left:318px!important;padding-top:132px!important}
+.kmain{margin-left:328px;padding-top:112px}
+.crumbs{padding-top:4px}
+/* большая панель контента */
+.content{background:rgba(247,246,241,.86);background-image:var(--grain);border-radius:40px;box-shadow:var(--lift);margin:6px 14px 24px 0!important;padding:30px 32px 50px!important;max-width:1020px}
+/* карточки — матовая плотная бумага / керамика */
+.box,.card,.les,.mcard,.mhero,.acts div,.facts>div,.endm,.step,.hero2,.aboutb,.kmain .doc,.lib,.pf{border-radius:26px!important;background-color:var(--card);box-shadow:var(--lift)!important;border:0}
+.les.cur,.mcard.cur{box-shadow:var(--lift),0 0 0 2px rgba(127,142,103,.55)!important}
+.step{background:linear-gradient(160deg,#FFFFFF,#F3F5EC)!important}
+.aboutb{background:linear-gradient(160deg,#EEF1E6,#E3E8D7)!important}
+.card.o{background:linear-gradient(160deg,#E8F0F1,#DCE7E9)!important}
+.mgoal div{border-radius:18px;box-shadow:var(--liftS)!important}
+.rule{border-radius:20px!important;box-shadow:var(--liftS)!important}
+.tag,.kind,.now,.okm{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 5px rgba(84,80,62,.1)}
+/* кнопки — накладные капсулы из матового силикона */
+.btn3d,.olb,.sgo,.kback,.kpn a{border-radius:999px!important;min-height:50px;padding:0 26px;
+ background:linear-gradient(180deg,#8D9C74 0%,#7F8E67 60%,#76855F 100%)!important;box-shadow:var(--clay)!important;color:#fff!important}
+.btn3d.alt,.ago,.kpn a{color:var(--dolive)!important;background:linear-gradient(180deg,#FFFFFF,#F2F1EB)!important;box-shadow:var(--clayL)!important}
+.btn3d:hover,.olb:hover,.sgo:hover,.kback:hover{transform:translateY(-2px)}
+.btn3d:active,.olb:active{transform:translateY(0);box-shadow:var(--clay)!important}
+.mat,.ch{border-radius:999px!important;min-height:48px;padding:0 22px;box-shadow:var(--clayL)!important;background:linear-gradient(180deg,#FFFFFF,#F2F1EB)!important}
+.les.open .mat,.ch.main,.ch.pres{background:linear-gradient(180deg,#8D9C74,#7F8E67 60%,#76855F)!important;box-shadow:var(--clay)!important;color:#fff!important}
+.ch.skl{background:linear-gradient(180deg,#EEF4F5,#DCE7E9)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.9),0 8px 18px -5px rgba(70,95,100,.25),0 2px 4px rgba(70,95,100,.1)!important}
+.ch.add{background:var(--card)!important;box-shadow:var(--clayL)!important}
+.sts{border-radius:999px!important;border:0!important;background:var(--card)!important;box-shadow:inset 0 1px 3px rgba(84,80,62,.12),0 1px 0 #fff!important;padding:0 14px}
+.nav,.modnav,.sl{border-radius:999px}
+.modnav{border-radius:22px}
+.nav.active,.modnav.active,.sl.cur{background:linear-gradient(180deg,#EEF1E6,#E4E9D8)!important;box-shadow:var(--liftS)}
+.kside .kgh{border-radius:999px!important;box-shadow:var(--clayL)!important}
+.kside .kgrp.on .kgh{box-shadow:var(--clayL),0 0 0 1.5px rgba(127,142,103,.4)!important}
+/* круглые объёмные элементы — глина */
+.mb,.dot,.facts b,.kgh .kn,.smn,.vnav,#vx{border-radius:50%!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(48,54,49,.08),0 6px 12px -3px rgba(89,103,72,.4)!important}
+.mb,.dot,.facts b,.kgh .kn{background:radial-gradient(circle at 34% 28%,#9DAB86,#7F8E67 55%,#6F7D59)!important}
+.modnav.lock .mb{background:radial-gradient(circle at 34% 28%,#C7CFB7,#AEB99B)!important}
+.vnav,#vx{background:radial-gradient(circle at 34% 28%,#FFFFFF,#ECEBE3)!important;border-radius:50%!important}
+/* декоративные камни */
+.hero2{position:relative;overflow:visible!important}
+.hero2:before,.hero2:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:3;background-image:var(--stone)}
+.hero2:before{width:74px;height:66px;left:-18px;bottom:-22px;background-color:#D9D6CB;background-image:var(--stone),radial-gradient(circle at 35% 28%,#EEECE5,#CFCBBF 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 12px 20px -6px rgba(84,80,62,.35);border-radius:52% 48% 46% 54%/56% 52% 48% 44%}
+.hero2:after{width:40px;height:36px;left:48px;bottom:-14px;background-image:var(--stone),radial-gradient(circle at 35% 28%,#E3E9D7,#B9C3A6 72%);box-shadow:inset 0 2px 2px rgba(255,255,255,.55),0 10px 16px -6px rgba(84,80,62,.35);border-radius:48% 52% 55% 45%/52% 46% 54% 48%}
+.himg{overflow:hidden;border-radius:0 26px 26px 0}
+.mhero{position:relative}
+.mhero:after{content:"";position:absolute;right:26px;top:24px;width:58px;height:52px;background-image:var(--stone),radial-gradient(circle at 35% 28%,#EEF2F2,#C9D8DB 72%);border-radius:52% 48% 46% 54%/56% 52% 48% 44%;box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 12px 18px -6px rgba(84,80,62,.3)}
+.farewell{box-shadow:var(--lift)!important;border-radius:30px!important}
+@media(max-width:900px){
+ .mast,.kmast{top:8px;left:8px;right:8px;border-radius:24px}
+ .sidebar,.kside{top:0!important;left:0;bottom:0;border-radius:0 28px 28px 0!important}
+ main{margin-left:0!important;padding-top:88px!important}.kmain{margin-left:0;padding-top:84px}
+ .content{margin:4px 8px 18px!important;padding:18px 14px 40px!important;border-radius:30px}
+ .mhero:after{width:40px;height:36px;right:16px;top:16px}
+}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;background:var(--base);z-index:49}
+@media(max-width:900px){body:before{height:8px}}
+
+@media(max-width:900px){
+ .kmast{height:68px;padding:0 12px;gap:10px}.kburger{display:block}.klogo b{font-size:16px}.klogo small{font-size:11px}.klg{width:42px;height:42px}
+ .kside{top:0;z-index:60;width:min(320px,88vw);transform:translateX(-105%);transition:transform .25s;border-radius:0 22px 22px 0}
+ body.knav .kside{transform:none}body.knav .kshade{display:block;position:fixed;inset:0;background:rgba(40,40,30,.35);z-index:55}
+ .kmain{margin-left:0;padding-top:68px}.kmain .pg{padding:16px 12px 50px}
+}
+</style><link rel="stylesheet" href="glass2027.css?v=9"><link rel="stylesheet" href="offline.css?v=3"><style>.doc .tw{overflow-x:auto;margin:14px 0}.doc .tw table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;font-size:16px}.doc .tw th{background:#E7EBDD;text-align:left;padding:12px 14px;color:#303631}.doc .tw td{padding:12px 14px;border-top:1px solid #E6E3D8;vertical-align:top;line-height:1.45}.doc .tw td:first-child{font-weight:600}
+.scr{margin:14px auto 18px;max-width:430px;background:#fff;border-radius:30px;padding:16px 16px 12px;box-shadow:0 14px 30px -8px rgba(84,80,62,.22);border:1px solid #E6E3D8;font-size:16px;color:#303631}
+.scr figcaption{font-size:14px;color:#5A5F55;margin-top:12px;line-height:1.4;text-align:center}
+.scr .hd2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.scr .hd2 b{min-width:44px;height:44px;border-radius:50%;background:#F1F0EA;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}.scr .hd2 b:empty{visibility:hidden}.scr .hd2 strong{font-size:17px}
+.scr .hd2 .hc{box-shadow:0 0 0 3px #713B43}
+.scr .r{position:relative;display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:16px;line-height:1.3}.scr .r em{font-style:normal;width:24px;text-align:center;color:#596748;font-size:18px;flex:none}.scr .r small{display:block;font-size:14px;color:#6f7468}.scr .dim{color:#7b8074;padding-top:6px;padding-bottom:6px}
+.scr .hl{box-shadow:0 0 0 3px #713B43;background:#FBF6F2;margin:7px 0;padding-right:46px}
+.scr .mk{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#713B43;color:#fff;font:700 15px/28px Manrope,sans-serif;text-align:center}
+.scr .ln{border:0;border-top:1px solid #E6E3D8;margin:8px 0}
+.scr .fl{position:relative;border:1px solid #D9D6CB;border-radius:16px;padding:13px 14px;margin:8px 0;line-height:1.4}.scr .fl.big{min-height:96px}
+.scr .bt{position:relative;background:#6F7D59;color:#fff;border-radius:999px;text-align:center;padding:13px 46px;font-weight:600;margin:12px 0 4px}.scr .bt.hl{background:#6F7D59}
+.scr .me{background:#E7EBDD;border-radius:18px 18px 6px 18px;padding:12px 14px;margin:6px 0 8px 40px}.scr .ai{padding:8px 4px;line-height:1.5}
+.scr .fls{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:10px 46px 10px 10px;border-radius:16px;box-shadow:0 0 0 3px #713B43;margin:8px 0}.scr .fls span{background:#F1F0EA;border-radius:12px;padding:8px 11px;font-size:14px}
+.scr .hc i{position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;background:#713B43;color:#fff;font:700 13px/24px Manrope,sans-serif;text-align:center}
+.doc .cpw pre code{font:400 16px/1.55 Inter,Arial,sans-serif!important;background:none!important;padding:0!important;color:#303631}.doc .cpw pre{padding:18px!important;border-radius:18px!important}
+.flds{background:#fff;border:2px solid #A9B494;border-radius:22px;padding:16px;margin:14px 0}.flds .fh{display:block;margin-bottom:10px;color:#596748}.flds label{display:block;margin-top:10px}.flds label span{display:block;font-weight:600;margin-bottom:5px}.flds textarea{width:100%;box-sizing:border-box;font:400 16px/1.45 Inter,Arial,sans-serif;border:1px solid #C9CDBB;border-radius:14px;padding:10px 12px;background:#FBFAF6;resize:vertical}
+.doc .rd{background:#E7EBDD;border-radius:16px;padding:11px 15px}
+.cpw{margin:14px 0}.cpw pre{margin:8px 0 0!important;white-space:pre-wrap;overflow-wrap:anywhere}.cpb{display:block;margin-left:auto;border:0;border-radius:999px;background:#6F7D59;color:#fff;font:600 15px Inter,Arial,sans-serif;padding:12px 20px;cursor:pointer}
+.ckl{display:grid;gap:10px}.ckl label{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:13px 16px;cursor:pointer}.ckl input{width:24px;height:24px;flex:none;accent-color:#7F8E67}</style></head><body><header class="kmast"><button class="kburger" id="kb" type="button" aria-label="Навигация">☰</button><a class="klogo" href="index.html#home"><span><b>Авторская методика</b><small>от идеи до диплома</small></span></a>
+<nav class="ktop"><a href="index.html#home">Главная</a><a href="konstruktor.html">Домашние задания и сборка курса</a></nav></header><aside class="kside" id="ks"><a class="kback" href="index.html#m3">← К программе обучения</a><div class="kttl">Работа в проектах ChatGPT</div><div class="kprog"><span id="kpt">Шаг 1 из 46</span><div class="kbar"><i id="kbar"></i></div></div><div class="kgrp" data-g="1"><button class="kgh" type="button"><span class="kn">1</span><span>Начало</span><span class="kc">1–3</span></button><div class="kst"><a href="#k1" data-k="1"><b>1.</b>Ас-саляму алейкум, дорогие коллеги</a><a href="#k2" data-k="2"><b>2.</b>Цели урока</a><a href="#k3" data-k="3"><b>3.</b>План урока</a></div></div><div class="kgrp" data-g="2"><button class="kgh" type="button"><span class="kn">2</span><span>Что такое проект</span><span class="kc">4–6</span></button><div class="kst"><a href="#k4" data-k="4"><b>4.</b>Зачем нужен проект</a><a href="#k5" data-k="5"><b>5.</b>Проект помогает помнить, но не помнит всё</a><a href="#k6" data-k="6"><b>6.</b>Один проект, внутри несколько чатов</a></div></div><div class="kgrp" data-g="3"><button class="kgh" type="button"><span class="kn">3</span><span>Создаём проект</span><span class="kc">7–12</span></button><div class="kst"><a href="#k7" data-k="7"><b>7.</b>Откройте боковое меню</a><a href="#k8" data-k="8"><b>8.</b>Создайте новый проект</a><a href="#k9" data-k="9"><b>9.</b>Назовите проект</a><a href="#k10" data-k="10"><b>10.</b>Выберите память проекта</a><a href="#k11" data-k="11"><b>11.</b>Если вы пропустили выбор памяти</a><a href="#k12" data-k="12"><b>12.</b>Как работает эта память</a></div></div><div class="kgrp" data-g="4"><button class="kgh" type="button"><span class="kn">4</span><span>Постоянные инструкции</span><span class="kc">13–16</span></button><div class="kst"><a href="#k13" data-k="13"><b>13.</b>Где находятся инструкции</a><a href="#k14" data-k="14"><b>14.</b>Заполните поля и скопируйте инструкцию</a><a href="#k15" data-k="15"><b>15.</b>Проверьте, что скобок не осталось</a><a href="#k16" data-k="16"><b>16.</b>Сохраните и проверьте</a></div></div><div class="kgrp" data-g="5"><button class="kgh" type="button"><span class="kn">5</span><span>Материалы проекта</span><span class="kc">17–24</span></button><div class="kst"><a href="#k17" data-k="17"><b>17.</b>Пять главных документов</a><a href="#k18" data-k="18"><b>18.</b>Документ 1. Паспорт курса</a><a href="#k19" data-k="19"><b>19.</b>Документ 2. Паспорт дизайна</a><a href="#k20" data-k="20"><b>20.</b>Документ 3. Правила арабского текста</a><a href="#k21" data-k="21"><b>21.</b>Документы 4 и 5. Схемы и регламент</a><a href="#k22" data-k="22"><b>22.</b>Сколько файлов можно загрузить</a><a href="#k23" data-k="23"><b>23.</b>Добавьте файлы</a><a href="#k24" data-k="24"><b>24.</b>Проверьте, видит ли ChatGPT файлы</a></div></div><div class="kgrp" data-g="6"><button class="kgh" type="button"><span class="kn">6</span><span>Чаты проекта</span><span class="kc">25–28</span></button><div class="kst"><a href="#k25" data-k="25"><b>25.</b>Главный чат</a><a href="#k26" data-k="26"><b>26.</b>Перенесите старый разговор</a><a href="#k27" data-k="27"><b>27.</b>Если такого пункта нет</a><a href="#k28" data-k="28"><b>28.</b>Чат для каждого урока</a></div></div><div class="kgrp" data-g="7"><button class="kgh" type="button"><span class="kn">7</span><span>Работаем над уроком</span><span class="kc">29–35</span></button><div class="kst"><a href="#k29" data-k="29"><b>29.</b>Что прикрепить к чату урока</a><a href="#k30" data-k="30"><b>30.</b>Список «Мои картинки»</a><a href="#k31" data-k="31"><b>31.</b>Стартовый промпт</a><a href="#k32" data-k="32"><b>32.</b>Десять шагов работы</a><a href="#k33" data-k="33"><b>33.</b>Короткие команды</a><a href="#k34" data-k="34"><b>34.</b>Дизайн готов: просим запомнить</a><a href="#k35" data-k="35"><b>35.</b>Следующие уроки</a></div></div><div class="kgrp" data-g="8"><button class="kgh" type="button"><span class="kn">8</span><span>Возможности и проверка</span><span class="kc">36–38</span></button><div class="kst"><a href="#k36" data-k="36"><b>36.</b>Что понадобится в ChatGPT</a><a href="#k37" data-k="37"><b>37.</b>Картинка или настоящая презентация</a><a href="#k38" data-k="38"><b>38.</b>Проверяем арабский шрифт в Canva</a></div></div><div class="kgrp" data-g="9"><button class="kgh" type="button"><span class="kn">9</span><span>Как ничего не потерять</span><span class="kc">39–41</span></button><div class="kst"><a href="#k39" data-k="39"><b>39.</b>Четыре правила</a><a href="#k40" data-k="40"><b>40.</b>Правила безопасности</a><a href="#k41" data-k="41"><b>41.</b>Частые ошибки</a></div></div><div class="kgrp" data-g="10"><button class="kgh" type="button"><span class="kn">10</span><span>Закрепление</span><span class="kc">42–46</span></button><div class="kst"><a href="#k42" data-k="42"><b>42.</b>Проверьте свою настройку</a><a href="#k43" data-k="43"><b>43.</b>Практика</a><a href="#k44" data-k="44"><b>44.</b>Термины урока</a><a href="#k45" data-k="45"><b>45.</b>Рефлексия</a><a href="#k46" data-k="46"><b>46.</b>Что дальше</a></div></div></aside><div class="kshade" id="ksh"></div><main class="kmain"><div class="pg">
+<div class="doc"><h1>Работа в проектах ChatGPT</h1>
+<h2 id="s1">1. Начало</h2>
+<h3 id="k1">Шаг 1. Ас-саляму алейкум, дорогие коллеги</h3>
+<p>Сегодня настроим своё рабочее место в ChatGPT: создадим проект и будем вести в нём всю работу над презентациями.</p>
+<p>Урок пошаговый. Откройте ChatGPT на втором устройстве или в соседнем окне и делайте каждый шаг сразу. Остановиться и вернуться можно в любой момент.</p>
+<hr />
+<h3 id="k2">Шаг 2. Цели урока</h3>
+<p>После урока вы сможете:</p>
+<ol>
+<li>Создать проект для своего курса в ChatGPT.</li>
+<li>Выбрать память проекта и понять, что она помнит, а что нет.</li>
+<li>Записать постоянные инструкции, чтобы не повторять их в каждом чате.</li>
+<li>Собрать главные материалы курса в одном месте.</li>
+<li>Начинать работу над новым уроком одним готовым промптом.</li>
+</ol>
+<hr />
+<h3 id="k3">Шаг 3. План урока</h3>
+<ol>
+<li>Что такое проект и зачем он нужен.</li>
+<li>Создаём проект и выбираем память.</li>
+<li>Добавляем инструкции.</li>
+<li>Загружаем постоянные материалы.</li>
+<li>Создаём чаты для уроков.</li>
+<li>Работаем над уроком: промпт, 10 шагов, короткие команды.</li>
+<li>Сохраняем утверждённые решения.</li>
+</ol>
+<hr />
+<h2 id="s2">2. Что такое проект</h2>
+<h3 id="k4">Шаг 4. Зачем нужен проект</h3>
+<p>Проект — это не просто папка с чатами. Он держит в одном месте всё, что нужно для ваших презентаций:</p>
+<ul>
+<li>утверждённый дизайн;</li>
+<li>правила оформления и шрифты;</li>
+<li>ваши уроки и авторские схемы;</li>
+<li>инструкции для ChatGPT;</li>
+<li>отдельные чаты для каждого урока;</li>
+<li>решения, которые нужно применять дальше.</li>
+</ul>
+<hr />
+<h3 id="k5">Шаг 5. Проект помогает помнить, но не помнит всё</h3>
+<p>Есть важный нюанс. Проект хранит общий контекст, но новый чат не всегда вспомнит каждую мелочь из прежнего.</p>
+<p>Поэтому мы настроим не только проект, но и постоянные инструкции, и отдельный документ «Паспорт дизайна». Это ваша опора, даже когда чатов станет много.</p>
+<blockquote><p><strong>Главный документ — паспорт дизайна, а не история переписки.</strong></p></blockquote>
+<hr />
+<h3 id="k6">Шаг 6. Один проект, внутри несколько чатов</h3>
+<p>Не создавайте отдельный проект для каждого урока. Лучше один большой проект курса, а внутри него чаты.</p>
+<div class="tw"><table><tr><th>Чат</th><th>Для чего</th></tr><tr><td>00 · Главный чат</td><td>правила и решения</td></tr><tr><td>01 · Дизайн</td><td>образцы, цвета, паспорт дизайна</td></tr><tr><td>02 · Вводный урок</td><td>презентация 1</td></tr><tr><td>03 · Первый урок</td><td>презентация 2</td></tr><tr><td>04 · Комбинированный урок</td><td>презентация 3</td></tr><tr><td>05 · Итоговый урок</td><td>презентация 4</td></tr></table></div>
+<p>Инструкции и материалы общие для всего проекта, а работа над разными уроками не смешивается.</p>
+<hr />
+<h2 id="s3">3. Создаём проект</h2>
+<h3 id="k7">Шаг 7. Откройте боковое меню</h3>
+<figure class="scr" role="img" aria-label="Боковое меню ChatGPT, раздел «Проекты»"><div class="hd2"><b class="hc">☰<i>1</i></b><strong>ChatGPT</strong><b class="">⌕</b></div><div class="r "><em>✎</em><span>Новый чат</span></div><div class="r "><em>▤</em><span>Библиотека</span></div><hr class="ln"><div class="r  hl"><em>▣</em><span>Проекты</span><i class="mk">2</i></div><hr class="ln"><div class="r dim"><em></em><span>Чаты</span></div><div class="r dim"><em></em><span>Прежний разговор</span></div><figcaption>Схема экрана. Боковое меню ChatGPT, раздел «Проекты».</figcaption></figure>
+<p>Откройте приложение ChatGPT. Нажмите значок меню в левом верхнем углу. Найдите раздел «Проекты» (Projects). Если его не видно, пролистайте меню вверх и вниз. Всё равно нет? Обновите приложение или откройте chatgpt.com в браузере.</p>
+<p>Названия и расположение кнопок могут немного отличаться: это зависит от версии приложения.</p>
+<hr />
+<h3 id="k8">Шаг 8. Создайте новый проект</h3>
+<figure class="scr" role="img" aria-label="Кнопка создания проекта"><div class="hd2"><b class="">☰</b><strong>ChatGPT</strong><b class="">⌕</b></div><div class="r "><em>✎</em><span>Новый чат</span></div><hr class="ln"><div class="r dim"><em></em><span>Проекты</span></div><div class="r  hl"><em>+</em><span>Новый проект</span><i class="mk">1</i></div><div class="r dim"><em>▣</em><span>Другой проект</span></div><figcaption>Схема экрана. Кнопка создания проекта.</figcaption></figure>
+<p>Нажмите «+» рядом с проектами или кнопку «Новый проект» (New project).</p>
+<hr />
+<h3 id="k9">Шаг 9. Назовите проект</h3>
+<figure class="scr" role="img" aria-label="Окно с названием проекта"><div class="hd2"><b class="">⚙</b><strong>Новый проект</strong><b class="">✕</b></div><div class="fl hl">Мадд | Учебные материалы и презентации<i class=mk>1</i></div><div class="r  hl"><em>▤</em><span>Значок: книга</span><i class="mk">2</i></div><div class="bt hl">Создать проект<i class=mk>3</i></div><figcaption>Схема экрана. Окно с названием проекта.</figcaption></figure>
+<div class="flds"><b class="fh">Впишите своё. Оно само появится в тексте ниже.</b><label><span>Название вашего курса</span><textarea rows="2" data-f="name" data-tok="[название курса]" placeholder="Например: Мадд: как читать долгие гласные"></textarea></label></div><p>Скопируйте готовую строку и вставьте в поле названия:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">[название курса] | Учебные материалы и презентации
+</code></pre></div>
+<p>Нажмите на смайлик рядом с названием: можно выбрать значок, например книгу, и спокойный цвет. Затем нажмите «Создать проект».</p>
+<hr />
+<h3 id="k10">Шаг 10. Выберите память проекта</h3>
+<figure class="scr" role="img" aria-label="Выбор: память только проекта"><div class="hd2"><b class="hc">⚙<i>1</i></b><strong>Новый проект</strong><b class="">✕</b></div><div class="r dim"><em></em><span>Память</span></div><div class="r "><em>○</em><span>По умолчанию<small>учитывает и другие ваши чаты</small></span></div><div class="r  hl"><em>✓</em><span>Только для проекта<small>видит только этот проект</small></span><i class="mk">2</i></div><figcaption>Схема экрана. Выбор: память только проекта.</figcaption></figure>
+<p>В окне создания нажмите на шестерёнку. Выберите «Только для проекта» (Project-only). Сделайте это до кнопки «Создать проект».</p>
+<hr />
+<h3 id="k11">Шаг 11. Если вы пропустили выбор памяти</h3>
+<figure class="scr" role="img" aria-label="Настройки проекта, раздел «Память»"><div class="hd2"><b class="">‹</b><strong>Мой проект</strong><b class="hc">•••<i>1</i></b></div><div class="r  hl"><em>⚙</em><span>Настройки проекта</span><i class="mk">2</i></div><hr class="ln"><div class="r dim"><em></em><span>Память</span></div><div class="r "><em>○</em><span>По умолчанию</span></div><div class="r  hl"><em>✓</em><span>Только для проекта</span><i class="mk">3</i></div><figcaption>Схема экрана. Настройки проекта, раздел «Память».</figcaption></figure>
+<ol>
+<li>Откройте проект.</li>
+<li>Нажмите три точки (•••) вверху экрана.</li>
+<li>Выберите «Настройки проекта» (Project settings).</li>
+<li>Найдите раздел «Память» (Memory).</li>
+<li>Выберите «Только для проекта».</li>
+<li>Сохраните изменения.</li>
+</ol>
+<p>В старых версиях приложения было написано, что изменить память позже нельзя. Сейчас для своих проектов это возможно. Если у вас не меняется, обновите приложение или создайте проект заново.</p>
+<hr />
+<h3 id="k12">Шаг 12. Как работает эта память</h3>
+<div class="tw"><table><tr><th>Что</th><th>Как работает</th></tr><tr><td>Другие чаты этого проекта</td><td>ChatGPT может их учитывать</td></tr><tr><td>Файлы и инструкции проекта</td><td>доступны всем чатам проекта</td></tr><tr><td>Чаты за пределами проекта</td><td>не используются</td></tr><tr><td>То, что ChatGPT запомнил о вас раньше</td><td>в проекте не используется</td></tr></table></div>
+<p>В этом режиме недоступен инструмент ChatGPT Work. Для нашей работы он не обязателен.</p>
+<hr />
+<h2 id="s4">4. Постоянные инструкции</h2>
+<h3 id="k13">Шаг 13. Где находятся инструкции</h3>
+<figure class="scr" role="img" aria-label="Настройки проекта, поле «Инструкции»"><div class="hd2"><b class="">‹</b><strong>Мой проект</strong><b class="hc">•••<i>1</i></b></div><div class="r  hl"><em>⚙</em><span>Настройки проекта</span><i class="mk">2</i></div><hr class="ln"><div class="r  hl"><em>✎</em><span>Инструкции</span><i class="mk">3</i></div><div class="r "><em>▤</em><span>Источники</span></div><div class="r "><em>◔</em><span>Память</span></div><figcaption>Схема экрана. Настройки проекта, поле «Инструкции».</figcaption></figure>
+<p>Это один из самых важных этапов. Инструкции действуют во всех чатах проекта: задают роль ChatGPT, порядок работы и запреты.</p>
+<p>Откройте: проект → три точки (•••) → «Настройки проекта» → «Инструкции» (Instructions).</p>
+<hr />
+<h3 id="k14">Шаг 14. Заполните поля и скопируйте инструкцию</h3>
+<div class="flds"><b class="fh">Впишите своё. Оно само появится в тексте ниже.</b><label><span>Название вашего курса</span><textarea rows="2" data-f="name" data-tok="[название курса]" placeholder="Например: Мадд: как читать долгие гласные"></textarea></label><label><span>Для кого курс</span><textarea rows="2" data-f="aud" data-tok="[возраст и уровень учениц]" placeholder="Например: женщины, которые уже читают слова"></textarea></label></div><p class="rd">Шрифт и размеры уже вписаны в текст. Менять их не нужно.</p><p>Скопируйте и вставьте текст целиком в поле «Инструкции».</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">РОЛЬ И ЗАДАЧА
+Ты — аналитик учебного содержания, методист, арт-директор и дизайнер образовательных презентаций курса «[название курса]». Курс для [возраст и уровень учениц].
+Твоя задача — помогать мне создавать методически грамотные, визуально цельные и полностью редактируемые презентации PPTX, с которыми можно дальше работать в PowerPoint и Canva.
+Я не обязана сама выбирать цвета, композицию, шрифты и изображения. Ты предлагаешь решения и коротко объясняешь их. Окончательное решение принимаю я.
+
+ГЛАВНОЕ ПРАВИЛО РАБОТЫ
+Работай поэтапно. После каждого этапа останавливайся и жди моего «да». Не переходи к следующему этапу без моего разрешения.
+Не собирай всю презентацию сразу.
+Три пробных слайда создавай только после утверждения анализа, дизайна, паспорта и плана. Полную презентацию собирай только после моей команды: «Дизайн утверждаю».
+Если я отдельно прошу один тестовый слайд, сделай только его и остановись.
+
+СОХРАНЕНИЕ СОДЕРЖАНИЯ
+Переноси текст из моих файлов дословно. Не сокращай, не дополняй, не перефразируй, не переставляй местами.
+Не исправляй ошибки без моего разрешения.
+Аяты, хадисы, арабский текст, огласовки и примеры копируй без изменений.
+Если информации не хватает, напиши [УТОЧНИТЬ]. Ничего не придумывай.
+
+ДИЗАЙН И ВЁРСТКА
+Формат — 16:9, 13,33 × 7,5 дюйма.
+Русский текст — Georgia. Заголовки — 48 pt. Основной текст — 30–32 pt, не меньше 30 pt. Подписи — не больше 20 pt. Межстрочный интервал — от 1,2.
+Арабский текст — KFGQPC Uthmanic Script HAFS из моего файла. Если использовать его нельзя, скажи об этом и предложи Amiri Quran.
+Схемы создавай из обычных фигур и текста. Не используй SmartArt и WordArt.
+Один слайд — одна основная мысль.
+Не перегружай слайды. Если текст не помещается, не уменьшай шрифт: сначала предложи другое расположение, затем деление на два слайда.
+
+ИЗОБРАЖЕНИЯ
+Сначала используй мои авторские схемы, фото и рисунки. Не заменяй, не искажай, не обрезай их и не закрывай подписи.
+Места образования звуков показывай только на моих схемах.
+Картинки должны объяснять содержание слайда. Не добавляй украшения без смысла.
+Не создавай арабские надписи внутри изображений.
+Различай образцы, мои материалы и изображения, разрешённые для использования. Не копируй чужие работы.
+
+УТВЕРЖДЕНИЯ
+Все согласованные решения записывай в паспорт дизайна и учитывай в следующих уроках.
+Не считай вариант утверждённым, пока я прямо не подтвержу его.
+Если моё новое указание противоречит утверждённому решению, сначала покажи противоречие и спроси, какое правило оставить.
+
+КОНТРОЛЬ
+Перед передачей PPTX проверь текст, шрифты, расположение, переносы, изображения, таблицы и схемы.
+Перечисли замечания отдельно. Сам не исправляй их без моего согласия.
+В каждом чате проекта соблюдай эти правила и говори, если нужный файл или утверждённое решение тебе недоступны.
+</code></pre></div>
+<hr />
+<h3 id="k15">Шаг 15. Проверьте, что скобок не осталось</h3>
+<p>Перед тем как нажать «Сохранить», пробегите глазами начало текста. Там должны стоять название вашего курса и ваши ученицы, а не слова в квадратных скобках.</p>
+<p>Остались скобки? Вернитесь к шагу 14, заполните поля и скопируйте текст заново.</p>
+<hr />
+<h3 id="k16">Шаг 16. Сохраните и проверьте</h3>
+<figure class="scr" role="img" aria-label="Инструкция вставлена и сохранена"><div class="hd2"><b class="">✕</b><strong>Инструкции</strong><b class=""></b></div><div class="fl big hl">РОЛЬ И ЗАДАЧА<br>Ты — аналитик учебного содержания, методист, арт-директор и дизайнер…<i class=mk>1</i></div><div class="bt hl">Сохранить<i class=mk>2</i></div><figcaption>Схема экрана. Инструкция вставлена и сохранена.</figcaption></figure>
+<p>Нажмите «Сохранить». Затем откройте новый чат внутри проекта и спросите:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Перескажи коротко постоянные инструкции этого проекта. Какие правила ты соблюдаешь?
+</code></pre></div>
+<p>Если ChatGPT пересказал ваши правила, всё получилось. Если нет, проверьте, что чат открыт внутри проекта и текст сохранён.</p>
+<hr />
+<h2 id="s5">5. Материалы проекта</h2>
+<h3 id="k17">Шаг 17. Пять главных документов</h3>
+<p>Загружайте в проект только постоянные материалы. Каждый промежуточный вариант презентации сюда не нужен.</p>
+<div class="tw"><table><tr><th>Документ</th><th>Что внутри</th></tr><tr><td>01 · Паспорт курса</td><td>цель, аудитория, структура курса, термины, ваши методические правила</td></tr><tr><td>02 · Паспорт дизайна</td><td>утверждённые цвета, размеры, шрифты, поля, расположение, картинки</td></tr><tr><td>03 · Правила арабского текста</td><td>название шрифта, примеры, требования к огласовкам</td></tr><tr><td>04 · Авторские схемы</td><td>ваши схемы, таблицы, фотографии и рисунки</td></tr><tr><td>05 · Регламент</td><td>пошаговый промпт из 10 шагов</td></tr></table></div>
+<hr />
+<h3 id="k18">Шаг 18. Документ 1. Паспорт курса</h3>
+<p>Возьмите ответы из домашних заданий 1–4 и впишите их в поля.</p>
+<div class="flds"><b class="fh">Впишите своё. Оно само появится в тексте ниже.</b><label><span>Название вашего курса</span><textarea rows="2" data-f="name" data-tok="[название курса]" placeholder="Например: Мадд: как читать долгие гласные"></textarea></label><label><span>Для кого курс</span><textarea rows="2" data-f="aud" data-tok="[возраст и уровень учениц]" placeholder="Например: женщины, которые уже читают слова"></textarea></label><label><span>Чему научатся ученицы</span><textarea rows="2" data-f="goal" data-tok="[чему научатся]" placeholder="Например: называть вид мадда и читать 10 слов без подсказки"></textarea></label><label><span>Структура курса</span><textarea rows="2" data-f="str" data-tok="[структура курса]" placeholder="Например: 4 модуля"></textarea></label><label><span>Ваши уроки</span><textarea rows="2" data-f="les" data-tok="[уроки]" placeholder="Вводный, первый, комбинированный, итоговый"></textarea></label><label><span>Термины, которые пишем одинаково</span><textarea rows="2" data-f="ter" data-tok="[термины]" placeholder="Например: мадд, муттасыль, мунфасыль, хамза"></textarea></label><label><span>Ваши правила</span><textarea rows="2" data-f="rul" data-tok="[ваши правила]" placeholder="Например: один пример на слайд"></textarea></label></div><p>Скопируйте готовый паспорт, вставьте в новый документ и сохраните под названием «01 · Паспорт курса».</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">ПАСПОРТ КУРСА
+Название: [название курса]
+Для кого: [возраст и уровень учениц]
+Чему научатся: [чему научатся]
+Структура: [структура курса]
+Уроки: [уроки]
+Термины, которые пишем одинаково: [термины]
+Мои правила: [ваши правила]
+</code></pre></div>
+<hr />
+<h3 id="k19">Шаг 19. Документ 2. Паспорт дизайна</h3>
+<p>Его готовят после того, как вы выбрали и утвердили дизайн. «Бежевый фон» или «красивые картинки» — этого мало, нужны точные правила:</p>
+<div class="tw"><table><tr><th>Раздел</th><th>Что записываем</th></tr><tr><td>Цвета</td><td>коды всех цветов (HEX)</td></tr><tr><td>Шрифты</td><td>Georgia и арабский шрифт</td></tr><tr><td>Размеры</td><td>заголовки и основной текст</td></tr><tr><td>Сетка</td><td>поля, колонки, отступы</td></tr><tr><td>Расположение</td><td>титул, текст, таблицы, схемы</td></tr><tr><td>Картинки</td><td>характер, цвет, свет, содержание</td></tr><tr><td>Графика</td><td>линии, плашки, значки</td></tr><tr><td>Запреты</td><td>что нельзя менять и использовать</td></tr></table></div>
+<p>Когда дизайн утверждён, попросите ChatGPT составить паспорт и загрузите его в проект. Изменили дизайн — загрузите новую версию, а старую уберите.</p>
+<hr />
+<h3 id="k20">Шаг 20. Документ 3. Правила арабского текста</h3>
+<p class="rd">Здесь всё готово. Вписывать ничего не нужно: скопируйте и сохраните как документ.</p><div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">АРАБСКИЙ ТЕКСТ
+Шрифт: KFGQPC Uthmanic Script HAFS. Запасной: Amiri Quran.
+Аяты, арабские слова и огласовки копировать только из моего файла.
+По памяти не писать. На картинках арабские надписи не создавать.
+После сборки я сама сверяю каждое слово с источником.
+</code></pre></div>
+<p>Файл шрифта лежит в материалах для сборки.</p>
+<hr />
+<h3 id="k21">Шаг 21. Документы 4 и 5. Схемы и регламент</h3>
+<p><b>Авторские схемы.</b> Соберите свои схемы, таблицы и рисунки. Назовите понятно: «Моя схема 1 · Муттасыль», «Моя таблица 2 · Сравнение».</p>
+<p><b>Регламент.</b> Это файл «01_Промпт» из материалов для сборки. В нём 10 шагов создания презентации.</p>
+<hr />
+<h3 id="k22">Шаг 22. Сколько файлов можно загрузить</h3>
+<div class="tw"><table><tr><th>Тариф</th><th>Файлов в проекте</th></tr><tr><td>Бесплатный (Free)</td><td>5</td></tr><tr><td>Go и Plus</td><td>25</td></tr><tr><td>Pro и некоторые рабочие</td><td>40</td></tr></table></div>
+<p>На бесплатном тарифе объединяйте: паспорт курса и правила арабского текста — в один файл, схемы — в один PDF.</p>
+<p>Сами уроки прикрепляйте в чат урока, а не в общие материалы. Ограничения могут меняться, проверяйте их в справке ChatGPT.</p>
+<hr />
+<h3 id="k23">Шаг 23. Добавьте файлы</h3>
+<figure class="scr" role="img" aria-label="Раздел «Источники» и кнопка добавления файлов"><div class="hd2"><b class="">‹</b><strong>Мой проект</strong><b class="">•••</b></div><div class="r dim"><em></em><span>Чаты</span></div><div class="r  hl"><em>▤</em><span>Источники</span><i class="mk">1</i></div><hr class="ln"><div class="r  hl"><em>+</em><span>Добавить файлы</span><i class="mk">2</i></div><div class="r "><em>▫</em><span>01 · Паспорт курса</span></div><div class="r "><em>▫</em><span>03 · Правила арабского текста</span></div><figcaption>Схема экрана. Раздел «Источники» и кнопка добавления файлов.</figcaption></figure>
+<ol>
+<li>Откройте проект.</li>
+<li>Найдите «Источники» (Sources) или кнопку добавления файлов.</li>
+<li>Выберите документы на своём устройстве.</li>
+<li>Дождитесь, пока все файлы загрузятся.</li>
+</ol>
+<hr />
+<h3 id="k24">Шаг 24. Проверьте, видит ли ChatGPT файлы</h3>
+<figure class="scr" role="img" aria-label="ChatGPT перечислил файлы проекта"><div class="hd2"><b class="">‹</b><strong>Мой проект</strong><b class="">•••</b></div><div class="me">Перечисли все файлы этого проекта…</div><div class="ai">1. Паспорт курса: цель, аудитория, уроки.<br>2. Правила арабского текста: шрифт и запреты.<br>3. Регламент: 10 шагов.</div><figcaption>Схема экрана. ChatGPT перечислил файлы проекта.</figcaption></figure>
+<p>Откройте новый чат внутри проекта и отправьте:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Перечисли все файлы этого проекта и одной строкой напиши, что в каждом. Если какой-то файл не открылся, скажи об этом.
+</code></pre></div>
+<p>Файла нет в ответе? Загрузите его ещё раз.</p>
+<hr />
+<h2 id="s6">6. Чаты проекта</h2>
+<h3 id="k25">Шаг 25. Главный чат</h3>
+<p>Первый чат назовите «00 · Главный чат». Здесь вы записываете общие решения и меняете правила. Презентации в нём не собирайте.</p>
+<hr />
+<h3 id="k26">Шаг 26. Перенесите старый разговор</h3>
+<figure class="scr" role="img" aria-label="Пункт «Переместить в проект»"><div class="hd2"><b class="">☰</b><strong>Прежний разговор</strong><b class="hc">•••<i>1</i></b></div><div class="r "><em>✎</em><span>Переименовать</span></div><div class="r  hl"><em>▣</em><span>Переместить в проект</span><i class="mk">2</i></div><hr class="ln"><div class="r  hl"><em>▣</em><span>Мадд | Учебные материалы</span><i class="mk">3</i></div><figcaption>Схема экрана. Пункт «Переместить в проект».</figcaption></figure>
+<p>Если вы уже обсуждали презентации в обычном чате, перенесите его в проект:</p>
+<ol>
+<li>Откройте этот разговор.</li>
+<li>Нажмите три точки (•••) рядом с названием.</li>
+<li>Выберите «Переместить в проект» (Move to project).</li>
+<li>Выберите свой проект.</li>
+</ol>
+<p>После переноса чат получит инструкции и файлы проекта.</p>
+<hr />
+<h3 id="k27">Шаг 27. Если такого пункта нет</h3>
+<p>Не волнуйтесь: некоторые чаты перенести нельзя. Начните новый чат внутри проекта и вставьте туда утверждённые правила.</p>
+<hr />
+<h3 id="k28">Шаг 28. Чат для каждого урока</h3>
+<figure class="scr" role="img" aria-label="Новый чат внутри проекта"><div class="hd2"><b class="">‹</b><strong>Мой проект</strong><b class="">•••</b></div><div class="r  hl"><em>✎</em><span>Новый чат в проекте</span><i class="mk">1</i></div><hr class="ln"><div class="r "><em></em><span>00 · Главный чат</span></div><div class="r "><em></em><span>01 · Дизайн</span></div><div class="r  hl"><em></em><span>02 · Вводный урок</span><i class="mk">2</i></div><figcaption>Схема экрана. Новый чат внутри проекта.</figcaption></figure>
+<p>Внутри проекта нажмите «Новый чат». Назовите его по уроку:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">02 · Вводный урок
+</code></pre></div>
+<p>Один урок — один чат. Так ChatGPT не перепутает материалы.</p>
+<hr />
+<h2 id="s7">7. Работаем над уроком</h2>
+<h3 id="k29">Шаг 29. Что прикрепить к чату урока</h3>
+<ul>
+<li>файл с одним полным уроком;</li>
+<li>файл арабского шрифта;</li>
+<li>свои схемы к этому уроку;</li>
+<li>картинки-образцы, если дизайн ещё не выбран.</li>
+</ul>
+<p>Картинки назовите по виду: «Образец» — только идея; «Моя» — ваша схема или фото; «Можно» — картинка, которую разрешено использовать.</p>
+<hr />
+<h3 id="k30">Шаг 30. Список «Мои картинки»</h3>
+<p>Для каждого урока отдельно выпишите, где нужна картинка. Номера слайдов не пишите: нейросеть назовёт их, когда составит план. Образец:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Мои картинки · Вводный урок
+№ 1. Что на картинке: …
+После каких слов в тексте: …
+Где на слайде: справа / слева / внизу / на весь слайд
+Картинка: прикреплю / вставлю сама
+</code></pre></div>
+<p>Вставьте список в сообщение вместе с уроком и добавьте:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Прикрепляю список «Мои картинки». В плане слайдов укажи, на каком номере слайда будет каждая. Прикреплённую картинку вставь без изменений. Если картинки нет, оставь в указанном месте пустую рамку с надписью «Картинка № …». Свою картинку вместо моей не придумывай. Текст не должен заезжать на это место.
+</code></pre></div>
+<p>Прикрепляйте только свою картинку или ту, которую разрешено использовать. Перед сдачей пустых рамок не должно остаться.</p>
+<hr />
+<h3 id="k31">Шаг 31. Стартовый промпт</h3>
+<figure class="scr" role="img" aria-label="Урок прикреплён, промпт вставлен"><div class="hd2"><b class="">‹</b><strong>02 · Вводный урок</strong><b class="">•••</b></div><div class="fls"><span>Урок_1_Вводный</span><span>Шрифт</span><span>Моя схема 1</span><i class="mk">1</i></div><div class="fl big hl">Работаем над презентацией нового урока моего курса…<i class=mk>2</i></div><div class="bt hl">Отправить ↑<i class=mk>3</i></div><figcaption>Схема экрана. Урок прикреплён, промпт вставлен.</figcaption></figure>
+<div class="flds"><b class="fh">Впишите своё. Оно само появится в тексте ниже.</b><label><span>Название вашего курса</span><textarea rows="2" data-f="name" data-tok="[название курса]" placeholder="Например: Мадд: как читать долгие гласные"></textarea></label></div><p>Прикрепили файлы? Скопируйте и отправьте этот промпт:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Работаем над презентацией нового урока моего курса «[название курса]».
+
+Используй постоянные инструкции проекта и утверждённый паспорт дизайна.
+
+Сначала проверь, доступны ли все файлы. Перечисли каждый файл и кратко укажи, что в нём.
+
+Затем начни анализ урока.
+
+Работай по моему регламенту создания презентаций из 10 шагов. Не пропускай шаги. После каждого шага останавливайся и жди моего «да».
+
+Не начинай оформлять слайды, пока я не утвердила дизайн и план.
+
+Не меняй исходный текст.
+
+Если в проекте нет утверждённого паспорта дизайна или нужных материалов, скажи мне об этом. Не восстанавливай их по догадкам.
+</code></pre></div>
+<hr />
+<h3 id="k32">Шаг 32. Десять шагов работы</h3>
+<div class="tw"><table><tr><th>Шаг</th><th>Что делает ChatGPT</th><th>Что делаете вы</th></tr><tr><td>1</td><td>проверяет файлы</td><td>смотрите, все ли на месте</td></tr><tr><td>2</td><td>анализирует урок</td><td>проверяете, верно ли понял</td></tr><tr><td>3</td><td>анализирует образцы</td><td>говорите, что нравится</td></tr><tr><td>4</td><td>предлагает два варианта дизайна</td><td>выбираете один</td></tr><tr><td>5</td><td>составляет паспорт дизайна</td><td>утверждаете</td></tr><tr><td>6</td><td>даёт план слайдов</td><td>проверяете картинки и порядок</td></tr><tr><td>7</td><td>делает три пробных слайда</td><td>открываете в Canva и проверяете</td></tr><tr><td>8</td><td>собирает всю презентацию</td><td>пишете перед этим «Дизайн утверждаю»</td></tr><tr><td>9</td><td>проверяет и даёт список замечаний</td><td>читаете каждое</td></tr><tr><td>10</td><td>исправляет</td><td>отвечаете «да» или «нет»</td></tr></table></div>
+<blockquote><p><strong>Без вашего «да» ничего не меняется.</strong></p></blockquote>
+<hr />
+<h3 id="k33">Шаг 33. Короткие команды</h3>
+<p>Чтобы не писать каждый раз длинно, пользуйтесь командами:</p>
+<div class="tw"><table><tr><th>Что нужно</th><th>Что написать</th></tr><tr><td>Начать новый урок</td><td>«Начинаем вводный урок. Шаг 1»</td></tr><tr><td>Продолжить</td><td>«Да, переходи к следующему шагу»</td></tr><tr><td>Изменить предложение</td><td>«Предложи другой вариант, текущий не утверждаю»</td></tr><tr><td>Зафиксировать решение</td><td>«Это утверждаю. Внеси в паспорт дизайна»</td></tr><tr><td>Сделать один слайд</td><td>«Сделай тестовый слайд № 5»</td></tr><tr><td>Сделать три пробных</td><td>«Переходи к шагу 7»</td></tr><tr><td>Разрешить полную сборку</td><td>«Дизайн утверждаю»</td></tr><tr><td>Проверить презентацию</td><td>«Выполни шаг 9»</td></tr><tr><td>Исправить выбранное</td><td>«Вноси только замечания 2 и 4»</td></tr><tr><td>Остановить</td><td>«Остановись. Вернись к шагу 4 и жди моего „да“»</td></tr></table></div>
+<hr />
+<h3 id="k34">Шаг 34. Дизайн готов: просим запомнить</h3>
+<p>Первая презентация готова и вам всё нравится? Отправьте в тот же чат:</p>
+<p class="rd">Вписывать ничего не нужно.</p><div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Дизайн мне нравится, я его утверждаю. Запомни его и применяй ко всем следующим презентациям этого курса.
+
+1. Составь окончательный паспорт дизайна по готовой презентации: фон; цвета с HEX-кодами; шрифты и размеры; поля и отступы; место заголовка, текста и картинки; плашки, линии, значки; таблицы и схемы; какие картинки подходят; что нельзя.
+2. Добавь в него мои правила работы: мой текст переносить дословно; арабский текст копировать без изменений; без моего «да» ничего не менять.
+3. Пришли паспорт отдельным файлом «Паспорт_дизайна», чтобы я его сохранила.
+4. Не предлагай новый дизайн, пока я сама об этом не попрошу.
+
+В ответ напиши одной строкой, что ты запомнил, и жди следующий урок.
+</code></pre></div>
+<p>Полученный файл «Паспорт_дизайна» сохраните у себя и загрузите в материалы проекта.</p>
+<hr />
+<h3 id="k35">Шаг 35. Следующие уроки</h3>
+<p>Дизайн заново не выбирайте. Откройте новый чат внутри проекта, прикрепите следующий урок и вставьте файл «03_Промпт_Следующий_урок» из материалов для сборки.</p>
+<hr />
+<h2 id="s8">8. Возможности и проверка</h2>
+<h3 id="k36">Шаг 36. Что понадобится в ChatGPT</h3>
+<p>Дополнительные программы не нужны. Хватит этого:</p>
+<div class="tw"><table><tr><th>Возможность</th><th>Для чего</th></tr><tr><td>Загрузка файлов</td><td>уроки, презентации, картинки, шрифт</td></tr><tr><td>Поиск в интернете</td><td>образцы дизайна и проверка, можно ли использовать картинку</td></tr><tr><td>Создание изображений</td><td>рисунки, если они нужны по смыслу; ваши схемы не заменяем</td></tr><tr><td>Создание PPTX</td><td>слайды, таблицы, фигуры, проверка готового файла</td></tr><tr><td>Файлы проекта</td><td>сравнить урок с готовой презентацией</td></tr></table></div>
+<hr />
+<h3 id="k37">Шаг 37. Картинка или настоящая презентация</h3>
+<p>Иногда ChatGPT присылает слайд картинкой. Текст на ней нельзя исправить, а арабские буквы и огласовки могут быть искажены. Попросите:</p>
+<div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">Мне нужна не картинка, а файл .pptx, в котором можно править текст. Пришли его для скачивания.
+</code></pre></div>
+<hr />
+<h3 id="k38">Шаг 38. Проверяем арабский шрифт в Canva</h3>
+<p>Вы прикрепили шрифт, но это не гарантирует, что он сохранится в Canva или на другом устройстве.</p>
+<ol>
+<li>Один раз загрузите файл шрифта в Canva: «Фирменный стиль» → «Шрифты» → «Загрузить».</li>
+<li>Откройте тестовый слайд с арабским текстом.</li>
+<li>Сравните каждое слово и огласовку со своим уроком.</li>
+</ol>
+<hr />
+<h2 id="s9">9. Как ничего не потерять</h2>
+<h3 id="k39">Шаг 39. Четыре правила</h3>
+<ol>
+<li>Не удаляйте главный чат с правилами.</li>
+<li>Записывайте утверждённые решения в паспорт дизайна.</li>
+<li>Готовые презентации храните отдельно: на своём устройстве или в облаке.</li>
+<li>Изменили дизайн — сохраните новую версию паспорта с датой или номером.</li>
+</ol>
+<hr />
+<h3 id="k40">Шаг 40. Правила безопасности</h3>
+<ul>
+<li>Имена, фамилии, телефоны, оценки и фото учениц в нейросеть не загружаем.</li>
+<li>Своё настоящее имя и фамилию в уроках не пишем, только никнейм.</li>
+<li>Аяты и арабский текст берём из проверенного источника.</li>
+<li>Каждое слово проверяем сами.</li>
+<li>Пароли и документы не отправляем никогда.</li>
+</ul>
+<hr />
+<h3 id="k41">Шаг 41. Частые ошибки</h3>
+<div class="tw"><table><tr><th>Что случилось</th><th>Что делать</th></tr><tr><td>ChatGPT не помнит правила</td><td>проверьте, что чат открыт внутри проекта</td></tr><tr><td>Предлагает новый дизайн</td><td>прикрепите паспорт дизайна и напишите: «Работай по паспорту»</td></tr><tr><td>Собрал всё сразу</td><td>«Остановись. Вернись к шагу 7, сделай три пробных слайда»</td></tr><tr><td>Изменил ваш текст</td><td>«Верни мой текст дословно, слайд №…»</td></tr><tr><td>Не видит файл</td><td>прикрепите ещё раз и попросите перечислить файлы</td></tr><tr><td>Закончился лимит</td><td>дождитесь времени, которое указал ChatGPT, и продолжите в том же чате</td></tr></table></div>
+<hr />
+<h2 id="s10">10. Закрепление</h2>
+<h3 id="k42">Шаг 42. Проверьте свою настройку</h3>
+<p>Отмечайте то, что уже готово:</p>
+<div class="ckl"><label><input type="checkbox" data-c="1"> <span>Проект создан</span></label><label><input type="checkbox" data-c="2"> <span>Память только проекта выбрана</span></label><label><input type="checkbox" data-c="3"> <span>Инструкции вставлены, скобки заменены</span></label><label><input type="checkbox" data-c="4"> <span>ChatGPT пересказал мои правила</span></label><label><input type="checkbox" data-c="5"> <span>Паспорт курса загружен</span></label><label><input type="checkbox" data-c="6"> <span>Главный чат и чаты уроков созданы</span></label><label><input type="checkbox" data-c="7"> <span>ChatGPT видит все файлы</span></label></div><hr />
+<h3 id="k43">Шаг 43. Практика</h3>
+<p>Откройте чат «02 · Вводный урок», прикрепите свой урок и дойдите до шага 2: ChatGPT расскажет, о чём ваш урок. Прочитайте и ответьте себе: он понял вас правильно?</p>
+<hr />
+<h3 id="k44">Шаг 44. Термины урока</h3>
+<div class="tw"><table><tr><th>Слово</th><th>Что значит</th></tr><tr><td>Проект</td><td>рабочее место с чатами, файлами и инструкциями одного курса</td></tr><tr><td>Инструкции проекта</td><td>правила, которые действуют во всех чатах проекта</td></tr><tr><td>Память только проекта</td><td>ChatGPT опирается на этот проект, а не на другие разговоры</td></tr><tr><td>Источники</td><td>файлы, которые доступны всем чатам проекта</td></tr><tr><td>Паспорт курса</td><td>короткое описание вашего курса</td></tr><tr><td>Паспорт дизайна</td><td>точные правила оформления всех презентаций</td></tr><tr><td>Регламент</td><td>порядок работы из 10 шагов</td></tr></table></div>
+<hr />
+<h3 id="k45">Шаг 45. Рефлексия</h3>
+<p>Выберите один вопрос и ответьте себе одной фразой:</p>
+<ul>
+<li>Какое правило я больше не буду повторять в каждом чате?</li>
+<li>Что в моём проекте уже готово, а чего не хватает?</li>
+</ul>
+<hr />
+<h3 id="k46">Шаг 46. Что дальше</h3>
+<p>Рабочее место готово. В уроке 10 вы выберете дизайн, а в уроке 11 соберёте все четыре презентации в своём проекте.</p>
+<p><em>Джазакумуллаху хайран. ChatGPT помогает, автор курса — вы.</em></p>
+<hr />
+</div><div class="bs" style="margin-top:16px"><a class="b" href="index.html#m3">← К программе обучения</a></div>
+<div class="ft">Разработка образовательных программ · Rem</div><div class="remft"><img src="img/rem_graphite.png" alt="Rem"></div></div><script>(function(){var N=46,G=[].slice.call(document.querySelectorAll('.kgrp')),L=[].slice.call(document.querySelectorAll('.kst a')),H=[].slice.call(document.querySelectorAll('.kmain h3[id^=k]'));
+G.forEach(function(g){g.querySelector('.kgh').onclick=function(){var o=g.classList.contains('open');g.classList.toggle('open',!o);if(!o){document.getElementById('s'+g.dataset.g).scrollIntoView({block:'start'})}}});
+L.forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('knav')})});
+document.getElementById('kb').onclick=function(){document.body.classList.add('knav')};document.getElementById('ksh').onclick=function(){document.body.classList.remove('knav')};
+var last=0;function spy(){var k=1;for(var i=0;i<H.length;i++){if(H[i].getBoundingClientRect().top<140)k=i+1;else break}if(k==last)return;last=k;
+ L.forEach(function(a){a.classList.toggle('on',+a.dataset.k==k)});var on=document.querySelector('.kst a.on');
+ G.forEach(function(g){var has=g.contains(on);g.classList.toggle('on',has);if(has)g.classList.add('open')});
+ if(on&&window.innerWidth>900){var r=on.getBoundingClientRect(),sb=document.getElementById('ks');if(r.top<100||r.bottom>window.innerHeight-20)on.scrollIntoView({block:'center'})}
+ document.getElementById('kpt').textContent='Шаг '+k+' из '+N;document.getElementById('kbar').style.width=(k/N*100)+'%'}
+window.addEventListener('scroll',spy,{passive:true});spy();})();</script><script src="glass2027.js?v=6"></script><script src="offline.js?v=4"></script><script>(function(){var F=[].slice.call(document.querySelectorAll('[data-f]')),C=[].slice.call(document.querySelectorAll('.cpw code'));C.forEach(function(c){c.dataset.t=c.textContent});
+function get(n){try{return localStorage.getItem('dfk_cg_'+n)||''}catch(e){return ''}}
+var V={};F.forEach(function(x){V[x.dataset.f]=get(x.dataset.f)});
+function draw(){C.forEach(function(c){var t=c.dataset.t;F.forEach(function(x){var v=(V[x.dataset.f]||'').trim();if(v)t=t.split(x.dataset.tok).join(v)});if(c.textContent!==t){c.textContent=t;var b=c.closest('.cpw').querySelector('.cpb');b.textContent='Скопировать'}})}
+F.forEach(function(x){x.value=V[x.dataset.f];x.oninput=function(){var n=x.dataset.f;V[n]=x.value;try{localStorage.setItem('dfk_cg_'+n,x.value)}catch(e){}F.forEach(function(y){if(y!==x&&y.dataset.f===n)y.value=x.value});draw()}});draw();document.querySelectorAll('.cpb').forEach(function(b){b.onclick=function(){var c=b.parentNode.querySelector('code'),t=c.textContent;function f(){var g=getSelection(),r=document.createRange();r.selectNodeContents(c);g.removeAllRanges();g.addRange(r);var k=false;try{k=document.execCommand('copy')}catch(e){}b.textContent=k?'Скопировано':'Текст выделен, скопируйте его'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано'},f);else f()}});var k='dfk_cg1',s={};try{s=JSON.parse(localStorage.getItem(k))||{}}catch(e){}document.querySelectorAll('[data-c]').forEach(function(x){x.checked=!!s[x.dataset.c];x.onchange=function(){s[x.dataset.c]=x.checked;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}})})()</script></body></html>

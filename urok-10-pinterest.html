@@ -1,0 +1,921 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дизайн презентации: Pinterest и ChatGPT</title><style>*{box-sizing:border-box}body{margin:0;background:#F3EEE4;font-family:Georgia,serif;color:#2F3A2C}
+.pg{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+.hero{background:linear-gradient(160deg,#E3E8D6,#FBF8F2 55%);border:1px solid #DDD5C6;border-radius:18px;padding:22px 20px}
+.k{font-family:Arial;font-size:11px;letter-spacing:.12em;color:#6B7A5E}
+h1{font-size:27px;font-weight:500;margin:6px 0 4px;line-height:1.15}.sub{font-family:Arial;font-size:13px;color:#5E5A4E}
+.top{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.calm,.note{background:#E6EAD9;border-radius:10px;padding:10px 12px;font-family:Arial;font-size:13px;line-height:1.5;margin:10px 0}
+.warn{background:#F8F0DA;border:1px solid #E3D2A6;border-radius:10px;padding:9px 12px;font-family:Arial;font-size:13px;margin:8px 0}
+.bl{margin-top:22px}.bn{font-family:Arial;font-size:11px;letter-spacing:.12em;color:#6B7A5E}.bt{font-size:21px;font-weight:500;margin:2px 0 10px}
+details{background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:11px;font-size:15.5px}summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:auto;color:#5E5A4E;font-size:20px;transition:.2s}details[open] summary:after{transform:rotate(90deg)}
+.nm{background:#D7DDCB;color:#3E4A36;border-radius:6px;font-family:Arial;font-size:11px;padding:3px 7px}
+.bd{padding:0 14px 14px 14px}.bd p,.bd li{font-family:Arial;font-size:13.5px;line-height:1.55}.ds{color:#4A473D;margin:0 0 8px}
+h4{font-weight:500;font-size:15px;margin:14px 0 4px}ol,ul{padding-left:20px;margin:4px 0}
+.bs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.b,.b2{font-family:Arial;font-size:12.5px;border-radius:8px;padding:8px 11px;text-decoration:none;display:inline-block}
+.b{background:#6B7A5E;color:#fff}.b2{border:1px solid #B9C2A8;color:#4C5B3F;background:#fff}
+.ft{margin-top:30px;text-align:center;font-family:Arial;font-size:11.5px;color:#5E5A4E}.sec{margin-top:26px}.sec h2{font-size:21px;font-weight:500;margin:0 0 10px}
+.lead{font-family:Arial;font-size:14.5px;line-height:1.6;color:#3E4A36;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;padding:12px}
+.card b{display:block;font-weight:500;font-size:15px;margin-bottom:3px}.card span{font-family:Arial;font-size:12.5px;line-height:1.45;color:#5E5A4E}
+.steps{counter-reset:s}.st{display:flex;gap:11px;background:#FBF8F2;border:1px solid #E2DACB;border-radius:12px;padding:11px 12px;margin-bottom:7px}
+.st:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#6B7A5E;color:#fff;font-family:Arial;font-size:13px;display:flex;align-items:center;justify-content:center}
+.st div{font-family:Arial;font-size:13px;line-height:1.5}.st b{font-family:Georgia;font-weight:500;font-size:15px;display:block}
+.nums{display:flex;gap:8px;margin-top:14px}.nums div{flex:1;background:#FBF8F2;border:1px solid #DDD5C6;border-radius:12px;padding:10px 6px;text-align:center}
+.nums b{display:block;font-size:24px;font-weight:500;color:#4C5B3F}.nums span{font-family:Arial;font-size:11px;color:#5E5A4E}
+.bd2{font-family:Arial;font-size:13px;color:#5E5A4E;margin:-4px 0 10px;line-height:1.5}
+.author{background:linear-gradient(160deg,#FBF8F2,#E6EAD9);border:1px solid #DDD5C6;border-radius:16px;padding:18px}
+.author p{font-family:Arial;font-size:13.5px;line-height:1.6;margin:6px 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}details,.card,.st,.calm,.warn,.note,.author{break-inside:avoid;page-break-inside:avoid}
+.doc{background:#FBF8F2;border:1px solid #DDD5C6;border-radius:16px;padding:18px 16px;margin-top:12px}
+.doc h1{font-size:25px}.doc h2{font-size:20px;font-weight:500;margin:28px 0 8px;padding-top:12px;border-top:1px solid #E2DACB}
+.doc h3{font-size:16.5px;font-weight:500;margin:22px 0 6px;color:#3E4A36}
+.doc p,.doc li,.doc td,.doc th{font-family:Arial;font-size:14px;line-height:1.6}
+.doc img{max-width:100%;height:auto;border-radius:10px;border:1px solid #E2DACB;margin:8px 0;display:block}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;display:block;overflow-x:auto}.doc td,.doc th{border:1px solid #E2DACB;padding:6px 8px;text-align:left;vertical-align:top}.doc th{background:#E6EAD9}
+.doc code{background:#F1ECE1;padding:1px 4px;border-radius:4px;font-size:13px}.doc pre{background:#F6F1E7;border:1px solid #E2DACB;border-radius:9px;padding:10px;white-space:pre-wrap;font-size:13px}
+.doc blockquote{margin:8px 0;padding:8px 12px;background:#E6EAD9;border-radius:10px}.doc hr{border:none;border-top:1px dashed #E2DACB;margin:18px 0}
+.back{font-family:Arial;font-size:13px;color:#4C5B3F;text-decoration:none}</style><link rel="stylesheet" href="img/theme.css"><link rel="icon" href="icons/icon-192.png" type="image/png"><meta name="robots" content="noindex,nofollow"><style>/* v7: академический дизайн DF Института */
+@font-face{font-family:Manrope;font-weight:600;src:url(img/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:700;src:url(img/manrope-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:800;src:url(img/manrope-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:600;src:url(img/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;src:url(img/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;src:url(img/manrope-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(img/inter-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:500;src:url(img/inter-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:600;src:url(img/inter-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url(img/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
+
+:root{--milk:#F7F6F1;--white:#fff;--sage:#E7EBDD;--olive:#7F8E67;--dolive:#596748;--blue:#DCE7E9;--sand:#E9DDCB;--ink:#303631;--cap:#8A8D82}
+body{background:var(--milk)!important;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.kmast{position:fixed;top:0;left:0;right:0;height:84px;z-index:50;display:flex;align-items:center;gap:20px;padding:0 26px;background:#fff;box-shadow:0 1px 0 #ECEAE2,0 8px 24px rgba(70,72,55,.06)}
+.klogo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.klg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 18px Manrope,sans-serif;color:var(--dolive);background:linear-gradient(160deg,#fff,#EEF0E6);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(89,103,72,.12),0 4px 10px rgba(70,72,55,.14)}
+.klogo b{display:block;font:700 19px Manrope,sans-serif;color:var(--ink)}.klogo small{font-size:12.5px;color:var(--cap)}
+.ktop{margin-left:auto;display:flex;gap:4px}.ktop a{font-size:15px;font-weight:500;color:#4A4F48;text-decoration:none;padding:9px 13px;border-radius:12px}.ktop a:hover{background:var(--milk)}
+.kburger{display:none;border:0;width:44px;height:44px;border-radius:14px;color:#fff;font-size:18px;cursor:pointer;background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px rgba(89,103,72,.3)}
+.kside{position:fixed;top:84px;left:0;bottom:0;width:300px;overflow:auto;background:#fff;box-shadow:1px 0 0 #ECEAE2;padding:16px 14px 30px;z-index:40}
+.kback{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(48,54,49,.18),0 6px 14px rgba(89,103,72,.28)}
+.kttl{margin:16px 6px 4px;font:700 16px/1.3 Manrope,sans-serif;color:var(--ink)}
+.kprog{margin:8px 6px 14px;font-size:13px;color:var(--cap)}.kbar{height:8px;border-radius:9px;background:#ECEBE3;margin-top:6px;overflow:hidden}.kbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#A3B18A,#7F8E67);transition:width .3s}
+.kgrp{margin-bottom:6px}
+.kgh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;padding:10px 10px;border-radius:14px;font:600 14.5px/1.3 Inter,sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,#FFFFFF,#F3F3EC);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.08),0 3px 8px rgba(70,72,55,.08),0 0 0 1px #ECEBE3}
+.kgh .kn{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font:700 13px Manrope,sans-serif;color:#fff;background:linear-gradient(160deg,#93A27A,#6E7D57);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(89,103,72,.3)}
+.kgh .kc{margin-left:auto;font-size:12px;color:var(--cap);font-weight:500}
+.kgrp.on .kgh{background:var(--sage);color:var(--dolive)}
+.kst{display:none;margin:4px 0 8px 24px;padding-left:12px;border-left:2px solid #ECEBE3}
+.kgrp.open .kst{display:block}
+.kst a{display:block;padding:6px 8px;border-radius:10px;font-size:13.5px;line-height:1.35;color:#4A4F48;text-decoration:none}
+.kst a b{color:var(--cap);font-weight:600;margin-right:4px}
+.kst a:hover{background:var(--milk)}.kst a.on{background:var(--sage);color:var(--ink);font-weight:600}.kst a.on b{color:var(--dolive)}
+.kmain{margin-left:300px;padding-top:84px}
+.kmain .pg{max-width:900px;margin:0 auto;padding:24px 28px 60px}
+.kmain h2{scroll-margin-top:100px}.kmain h3{scroll-margin-top:100px}
+.kmain h1,.kmain h2,.kmain h3{font-family:Manrope,Inter,sans-serif}
+.kmain .doc{background:#fff;border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(70,72,55,.09),0 2px 5px rgba(70,72,55,.06)}
+.kmain .doc h2{color:var(--dolive)}
+.kmain img{border-radius:12px}
+.kpn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0}
+.kpn a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--dolive);background:linear-gradient(180deg,#fff,#F1F1EA);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.1),0 4px 10px rgba(70,72,55,.1),0 0 0 1px #E4E4DA}
+.kshade{display:none}
+.kmain .topnav,.kmain>.pg>.back{display:none}
+
+.kside .kgh{background:linear-gradient(180deg,#FFFFFF,#F3F3EC)!important;color:var(--ink)!important;border-radius:14px!important;padding:10px!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.08),0 3px 8px rgba(70,72,55,.08),0 0 0 1px #ECEBE3!important;font:600 14.5px/1.3 Inter,sans-serif!important}
+.kside .kgrp.on .kgh{background:linear-gradient(180deg,#EEF1E6,#E7EBDD)!important;color:var(--dolive)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(89,103,72,.12),0 3px 8px rgba(70,72,55,.1),0 0 0 1px #D9DFCB!important}
+.kside .kgh span,.kmast span,.kside span{font-family:inherit;margin:0;font-size:inherit;color:inherit}
+.kside .kgh .kn{font:700 13px/30px Manrope,sans-serif!important;color:#fff!important}
+.kside .kgh .kc{font-size:12px!important;color:var(--cap)!important;font-weight:500}
+.kmast .klg{color:var(--dolive)!important}.kside .kgh .kc{margin-left:auto!important}
+.kmast .klogo small{font-size:12.5px;color:var(--cap)}.kmast .klogo b{color:var(--ink)}
+.kmast .kburger{background:linear-gradient(180deg,#93A27A,#7F8E67 55%,#717F5B)!important;border-radius:14px!important;padding:0!important;width:44px;height:44px}
+@media(max-width:1100px){.ktop{display:none}}
+/* v9: тактильный 3D-макет — claymorphism + мягкий неоморфизм */
+:root{
+ --base:#EFEDE6;--panel:#F7F6F1;--card:#FCFBF8;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+ --stone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .26 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.35'/%3E%3C/svg%3E");
+ --lift:0 1.5px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(120,115,95,.06) inset,0 3px 0 #E4E1D6,0 14px 30px -6px rgba(84,80,62,.16),0 4px 10px rgba(84,80,62,.06);
+ --liftS:0 1px 0 rgba(255,255,255,.95) inset,0 2px 0 #E6E3D9,0 8px 18px -4px rgba(84,80,62,.14);
+ --clay:inset 0 2px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(48,54,49,.06),0 8px 18px -4px rgba(89,103,72,.38),0 2px 4px rgba(89,103,72,.18);
+ --clayL:inset 0 2px 1px rgba(255,255,255,1),inset 0 -1px 2px rgba(120,115,95,.06),0 8px 18px -5px rgba(84,80,62,.2),0 2px 4px rgba(84,80,62,.08);
+}
+/* основа: матовая штукатурка */
+body{background-color:var(--base);background-image:var(--grain),radial-gradient(1200px 700px at 15% -10%,#F6F5F0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#E7E5DC,transparent 60%)!important;background-attachment:fixed}
+/* шапка — парящая панель */
+.mast,.kmast{top:14px;left:14px;right:14px;border-radius:30px;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important}
+.lg,.klg{border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#FFFFFF,#ECEBE3 70%)!important;box-shadow:var(--clayL)!important}
+.topnav a,.ktop a{border-radius:999px}
+.topnav a.active{background:var(--sage);box-shadow:var(--liftS)}
+/* боковая панель — отдельный объект */
+.sidebar{top:132px!important;left:14px;bottom:14px;width:290px;border-radius:30px!important;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important;padding:14px 12px 22px}
+.kside{top:118px;left:14px;bottom:14px;border-radius:30px;background:var(--panel)!important;background-image:var(--grain)!important;box-shadow:var(--lift)!important}
+main{margin-left:318px!important;padding-top:132px!important}
+.kmain{margin-left:328px;padding-top:112px}
+.crumbs{padding-top:4px}
+/* большая панель контента */
+.content{background:rgba(247,246,241,.86);background-image:var(--grain);border-radius:40px;box-shadow:var(--lift);margin:6px 14px 24px 0!important;padding:30px 32px 50px!important;max-width:1020px}
+/* карточки — матовая плотная бумага / керамика */
+.box,.card,.les,.mcard,.mhero,.acts div,.facts>div,.endm,.step,.hero2,.aboutb,.kmain .doc,.lib,.pf{border-radius:26px!important;background-color:var(--card);box-shadow:var(--lift)!important;border:0}
+.les.cur,.mcard.cur{box-shadow:var(--lift),0 0 0 2px rgba(127,142,103,.55)!important}
+.step{background:linear-gradient(160deg,#FFFFFF,#F3F5EC)!important}
+.aboutb{background:linear-gradient(160deg,#EEF1E6,#E3E8D7)!important}
+.card.o{background:linear-gradient(160deg,#E8F0F1,#DCE7E9)!important}
+.mgoal div{border-radius:18px;box-shadow:var(--liftS)!important}
+.rule{border-radius:20px!important;box-shadow:var(--liftS)!important}
+.tag,.kind,.now,.okm{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 5px rgba(84,80,62,.1)}
+/* кнопки — накладные капсулы из матового силикона */
+.btn3d,.olb,.sgo,.kback,.kpn a{border-radius:999px!important;min-height:50px;padding:0 26px;
+ background:linear-gradient(180deg,#8D9C74 0%,#7F8E67 60%,#76855F 100%)!important;box-shadow:var(--clay)!important;color:#fff!important}
+.btn3d.alt,.ago,.kpn a{color:var(--dolive)!important;background:linear-gradient(180deg,#FFFFFF,#F2F1EB)!important;box-shadow:var(--clayL)!important}
+.btn3d:hover,.olb:hover,.sgo:hover,.kback:hover{transform:translateY(-2px)}
+.btn3d:active,.olb:active{transform:translateY(0);box-shadow:var(--clay)!important}
+.mat,.ch{border-radius:999px!important;min-height:48px;padding:0 22px;box-shadow:var(--clayL)!important;background:linear-gradient(180deg,#FFFFFF,#F2F1EB)!important}
+.les.open .mat,.ch.main,.ch.pres{background:linear-gradient(180deg,#8D9C74,#7F8E67 60%,#76855F)!important;box-shadow:var(--clay)!important;color:#fff!important}
+.ch.skl{background:linear-gradient(180deg,#EEF4F5,#DCE7E9)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.9),0 8px 18px -5px rgba(70,95,100,.25),0 2px 4px rgba(70,95,100,.1)!important}
+.ch.add{background:var(--card)!important;box-shadow:var(--clayL)!important}
+.sts{border-radius:999px!important;border:0!important;background:var(--card)!important;box-shadow:inset 0 1px 3px rgba(84,80,62,.12),0 1px 0 #fff!important;padding:0 14px}
+.nav,.modnav,.sl{border-radius:999px}
+.modnav{border-radius:22px}
+.nav.active,.modnav.active,.sl.cur{background:linear-gradient(180deg,#EEF1E6,#E4E9D8)!important;box-shadow:var(--liftS)}
+.kside .kgh{border-radius:999px!important;box-shadow:var(--clayL)!important}
+.kside .kgrp.on .kgh{box-shadow:var(--clayL),0 0 0 1.5px rgba(127,142,103,.4)!important}
+/* круглые объёмные элементы — глина */
+.mb,.dot,.facts b,.kgh .kn,.smn,.vnav,#vx{border-radius:50%!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(48,54,49,.08),0 6px 12px -3px rgba(89,103,72,.4)!important}
+.mb,.dot,.facts b,.kgh .kn{background:radial-gradient(circle at 34% 28%,#9DAB86,#7F8E67 55%,#6F7D59)!important}
+.modnav.lock .mb{background:radial-gradient(circle at 34% 28%,#C7CFB7,#AEB99B)!important}
+.vnav,#vx{background:radial-gradient(circle at 34% 28%,#FFFFFF,#ECEBE3)!important;border-radius:50%!important}
+/* декоративные камни */
+.hero2{position:relative;overflow:visible!important}
+.hero2:before,.hero2:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:3;background-image:var(--stone)}
+.hero2:before{width:74px;height:66px;left:-18px;bottom:-22px;background-color:#D9D6CB;background-image:var(--stone),radial-gradient(circle at 35% 28%,#EEECE5,#CFCBBF 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 12px 20px -6px rgba(84,80,62,.35);border-radius:52% 48% 46% 54%/56% 52% 48% 44%}
+.hero2:after{width:40px;height:36px;left:48px;bottom:-14px;background-image:var(--stone),radial-gradient(circle at 35% 28%,#E3E9D7,#B9C3A6 72%);box-shadow:inset 0 2px 2px rgba(255,255,255,.55),0 10px 16px -6px rgba(84,80,62,.35);border-radius:48% 52% 55% 45%/52% 46% 54% 48%}
+.himg{overflow:hidden;border-radius:0 26px 26px 0}
+.mhero{position:relative}
+.mhero:after{content:"";position:absolute;right:26px;top:24px;width:58px;height:52px;background-image:var(--stone),radial-gradient(circle at 35% 28%,#EEF2F2,#C9D8DB 72%);border-radius:52% 48% 46% 54%/56% 52% 48% 44%;box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 12px 18px -6px rgba(84,80,62,.3)}
+.farewell{box-shadow:var(--lift)!important;border-radius:30px!important}
+@media(max-width:900px){
+ .mast,.kmast{top:8px;left:8px;right:8px;border-radius:24px}
+ .sidebar,.kside{top:0!important;left:0;bottom:0;border-radius:0 28px 28px 0!important}
+ main{margin-left:0!important;padding-top:88px!important}.kmain{margin-left:0;padding-top:84px}
+ .content{margin:4px 8px 18px!important;padding:18px 14px 40px!important;border-radius:30px}
+ .mhero:after{width:40px;height:36px;right:16px;top:16px}
+}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;background:var(--base);z-index:49}
+@media(max-width:900px){body:before{height:8px}}
+
+@media(max-width:900px){
+ .kmast{height:68px;padding:0 12px;gap:10px}.kburger{display:block}.klogo b{font-size:16px}.klogo small{font-size:11px}.klg{width:42px;height:42px}
+ .kside{top:0;z-index:60;width:min(320px,88vw);transform:translateX(-105%);transition:transform .25s;border-radius:0 22px 22px 0}
+ body.knav .kside{transform:none}body.knav .kshade{display:block;position:fixed;inset:0;background:rgba(40,40,30,.35);z-index:55}
+ .kmain{margin-left:0;padding-top:68px}.kmain .pg{padding:16px 12px 50px}
+}
+</style><link rel="stylesheet" href="glass2027.css?v=9"><link rel="stylesheet" href="offline.css?v=3"><style>.doc .tw{overflow-x:auto;margin:14px 0}.doc .tw table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;font-size:16px}.doc .tw th{background:#E7EBDD;text-align:left;padding:12px 14px;color:#303631}.doc .tw td{padding:12px 14px;border-top:1px solid #E6E3D8;vertical-align:top;line-height:1.45}.doc .tw td:first-child{font-weight:600}
+.scr{margin:14px auto 18px;max-width:430px;background:#fff;border-radius:30px;padding:16px 16px 12px;box-shadow:0 14px 30px -8px rgba(84,80,62,.22);border:1px solid #E6E3D8;font-size:16px;color:#303631}
+.scr figcaption{font-size:14px;color:#5A5F55;margin-top:12px;line-height:1.4;text-align:center}
+.scr .hd2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.scr .hd2 b{min-width:44px;height:44px;border-radius:50%;background:#F1F0EA;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}.scr .hd2 b:empty{visibility:hidden}.scr .hd2 strong{font-size:17px}
+.scr .hd2 .hc{box-shadow:0 0 0 3px #713B43}
+.scr .r{position:relative;display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:16px;line-height:1.3}.scr .r em{font-style:normal;width:24px;text-align:center;color:#596748;font-size:18px;flex:none}.scr .r small{display:block;font-size:14px;color:#6f7468}.scr .dim{color:#7b8074;padding-top:6px;padding-bottom:6px}
+.scr .hl{box-shadow:0 0 0 3px #713B43;background:#FBF6F2;margin:7px 0;padding-right:46px}
+.scr .mk{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#713B43;color:#fff;font:700 15px/28px Manrope,sans-serif;text-align:center}
+.scr .ln{border:0;border-top:1px solid #E6E3D8;margin:8px 0}
+.scr .fl{position:relative;border:1px solid #D9D6CB;border-radius:16px;padding:13px 14px;margin:8px 0;line-height:1.4}.scr .fl.big{min-height:96px}
+.scr .bt{position:relative;background:#6F7D59;color:#fff;border-radius:999px;text-align:center;padding:13px 46px;font-weight:600;margin:12px 0 4px}.scr .bt.hl{background:#6F7D59}
+.scr .me{background:#E7EBDD;border-radius:18px 18px 6px 18px;padding:12px 14px;margin:6px 0 8px 40px}.scr .ai{padding:8px 4px;line-height:1.5}
+.scr .fls{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:10px 46px 10px 10px;border-radius:16px;box-shadow:0 0 0 3px #713B43;margin:8px 0}.scr .fls span{background:#F1F0EA;border-radius:12px;padding:8px 11px;font-size:14px}
+.scr .hc i{position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;background:#713B43;color:#fff;font:700 13px/24px Manrope,sans-serif;text-align:center}
+.doc .cpw pre code{font:400 16px/1.55 Inter,Arial,sans-serif!important;background:none!important;padding:0!important;color:#303631}.doc .cpw pre{padding:18px!important;border-radius:18px!important}
+.flds{background:#fff;border:2px solid #A9B494;border-radius:22px;padding:16px;margin:14px 0}.flds .fh{display:block;margin-bottom:10px;color:#596748}.flds label{display:block;margin-top:10px}.flds label span{display:block;font-weight:600;margin-bottom:5px}.flds textarea{width:100%;box-sizing:border-box;font:400 16px/1.45 Inter,Arial,sans-serif;border:1px solid #C9CDBB;border-radius:14px;padding:10px 12px;background:#FBFAF6;resize:vertical}
+.doc .rd{background:#E7EBDD;border-radius:16px;padding:11px 15px}
+.cpw{margin:14px 0}.cpw pre{margin:8px 0 0!important;white-space:pre-wrap;overflow-wrap:anywhere}.cpb{display:block;margin-left:auto;border:0;border-radius:999px;background:#6F7D59;color:#fff;font:600 15px Inter,Arial,sans-serif;padding:12px 20px;cursor:pointer}
+.ckl{display:grid;gap:10px}.ckl label{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:13px 16px;cursor:pointer}.ckl input{width:24px;height:24px;flex:none;accent-color:#7F8E67}</style></head><body><header class="kmast"><button class="kburger" id="kb" type="button" aria-label="Навигация">☰</button><a class="klogo" href="index.html#home"><span><b>Авторская методика</b><small>от идеи до диплома</small></span></a>
+<nav class="ktop"><a href="index.html#home">Главная</a><a href="konstruktor.html">Домашние задания и сборка курса</a></nav></header><aside class="kside" id="ks"><a class="kback" href="index.html#m3">← К программе обучения</a><div class="kttl">Дизайн презентации: Pinterest и ChatGPT</div><div class="kprog"><span id="kpt">Шаг 1 из 35</span><div class="kbar"><i id="kbar"></i></div></div><div class="kgrp" data-g="1"><button class="kgh" type="button"><span class="kn">1</span><span>Начало</span><span class="kc">1–2</span></button><div class="kst"><a href="#k1" data-k="1"><b>1.</b>Ас-саляму алейкум, дорогие коллеги</a><a href="#k2" data-k="2"><b>2.</b>Цель и результат</a></div></div><div class="kgrp" data-g="2"><button class="kgh" type="button"><span class="kn">2</span><span>Поиск референсов</span><span class="kc">3–6</span></button><div class="kst"><a href="#k3" data-k="3"><b>3.</b>Что такое визуальный референс?</a><a href="#k4" data-k="4"><b>4.</b>Как правильно искать дизайн</a><a href="#k5" data-k="5"><b>5.</b>Создание библиотеки референсов</a><a href="#k6" data-k="6"><b>6.</b>Как выбрать подходящий референс</a></div></div><div class="kgrp" data-g="3"><button class="kgh" type="button"><span class="kn">3</span><span>Анализ в ChatGPT</span><span class="kc">7–9</span></button><div class="kst"><a href="#k7" data-k="7"><b>7.</b>Что необходимо передать ChatGPT</a><a href="#k8" data-k="8"><b>8.</b>Что должен определить ChatGPT</a><a href="#k9" data-k="9"><b>9.</b>Важный принцип: дизайнерские решения принимает ChatGPT</a></div></div><div class="kgrp" data-g="4"><button class="kgh" type="button"><span class="kn">4</span><span>Дизайн-паспорт</span><span class="kc">10–14</span></button><div class="kst"><a href="#k10" data-k="10"><b>10.</b>Что такое дизайн-паспорт: палитра</a><a href="#k11" data-k="11"><b>11.</b>Типографика</a><a href="#k12" data-k="12"><b>12.</b>Композиция</a><a href="#k13" data-k="13"><b>13.</b>Графические элементы</a><a href="#k14" data-k="14"><b>14.</b>Фотографии и иллюстрации</a></div></div><div class="kgrp" data-g="5"><button class="kgh" type="button"><span class="kn">5</span><span>Подбор изображений</span><span class="kc">15–18</span></button><div class="kst"><a href="#k15" data-k="15"><b>15.</b>Как подбираются изображения</a><a href="#k16" data-k="16"><b>16.</b>Учитываем специфику предмета</a><a href="#k17" data-k="17"><b>17.</b>Если собственные изображения уже подготовлены</a><a href="#k18" data-k="18"><b>18.</b>Если изображений нет</a></div></div><div class="kgrp" data-g="6"><button class="kgh" type="button"><span class="kn">6</span><span>Композиции слайдов</span><span class="kc">19–19</span></button><div class="kst"><a href="#k19" data-k="19"><b>19.</b>Библиотека композиций слайдов</a></div></div><div class="kgrp" data-g="7"><button class="kgh" type="button"><span class="kn">7</span><span>Порядок разработки</span><span class="kc">20–25</span></button><div class="kst"><a href="#k20" data-k="20"><b>20.</b>Анализ материалов</a><a href="#k21" data-k="21"><b>21.</b>Разработка дизайн-концепции</a><a href="#k22" data-k="22"><b>22.</b>Создание дизайн-паспорта</a><a href="#k23" data-k="23"><b>23.</b>Архитектура слайдов</a><a href="#k24" data-k="24"><b>24.</b>Создание трёх пробных слайдов</a><a href="#k25" data-k="25"><b>25.</b>Полная сборка</a></div></div><div class="kgrp" data-g="8"><button class="kgh" type="button"><span class="kn">8</span><span>Универсальный промпт</span><span class="kc">26–26</span></button><div class="kst"><a href="#k26" data-k="26"><b>26.</b>Заполните поля и скопируйте промпт</a></div></div><div class="kgrp" data-g="9"><button class="kgh" type="button"><span class="kn">9</span><span>Практическая работа</span><span class="kc">27–33</span></button><div class="kst"><a href="#k27" data-k="27"><b>27.</b>Практика 1: Подготовка</a><a href="#k28" data-k="28"><b>28.</b>Практика 2: Поиск</a><a href="#k29" data-k="29"><b>29.</b>Практика 3: Анализ</a><a href="#k30" data-k="30"><b>30.</b>Практика 4: Проверка</a><a href="#k31" data-k="31"><b>31.</b>Практика 5: Пробные слайды</a><a href="#k32" data-k="32"><b>32.</b>Практика 6: Сборка</a><a href="#k33" data-k="33"><b>33.</b>Критерии оценки</a></div></div><div class="kgrp" data-g="10"><button class="kgh" type="button"><span class="kn">10</span><span>Закрепление</span><span class="kc">34–35</span></button><div class="kst"><a href="#k34" data-k="34"><b>34.</b>Термины урока</a><a href="#k35" data-k="35"><b>35.</b>Рефлексия</a></div></div></aside><div class="kshade" id="ksh"></div><main class="kmain"><div class="pg">
+<div class="doc"><h1>Дизайн презентации: Pinterest и ChatGPT</h1>
+<h2 id="s1">1. Начало</h2>
+<h3 id="k1">Шаг 1. Ас-саляму алейкум, дорогие коллеги</h3>
+<p>Сегодня научимся находить визуальные ориентиры и вместе с ChatGPT оформлять по ним презентацию.</p>
+<p>Быть дизайнером для этого не нужно: ChatGPT предлагает решения, а вы их утверждаете.</p>
+<hr />
+<h3 id="k2">Шаг 2. Цель и результат</h3>
+<p><b>Тема:</b> поиск визуальных референсов, разработка дизайн-системы и создание презентации по готовому содержанию.</p>
+<p><b>Цель:</b> научиться находить визуальные ориентиры, анализировать их, определять подходящий стиль и создавать презентацию в ChatGPT, сохраняя исходный текст и используя тематические изображения.</p>
+<p><b>Практический результат:</b> редактируемая презентация PowerPoint с единой визуальной системой, подходящей теме и аудитории.</p>
+<hr />
+<h2 id="s2">2. Поиск референсов</h2>
+<h3 id="k3">Шаг 3. Что такое визуальный референс?</h3>
+<p>Референс (Reference) — это визуальный образец, который используется как ориентир при разработке собственного дизайна.</p>
+<p>Нам нужны не просто красивые картинки, а примеры профессионального оформления презентаций.</p>
+<p>Pinterest используется как библиотека визуальных решений. Мы ищем не готовую презентацию для копирования, а идеи, из которых можно извлечь принципы оформления.</p>
+<hr />
+<h3 id="k4">Шаг 4. Как правильно искать дизайн</h3>
+<p>Для поиска используем преимущественно английские запросы.</p>
+<p><b>Минималистичные презентации:</b></p>
+<ul>
+<li>Minimalist Presentation Design</li>
+<li>Clean Editorial Presentation</li>
+<li>Minimalist Educational Slides</li>
+</ul>
+<p><b>Премиальный стиль:</b></p>
+<ul>
+<li>Luxury Editorial Presentation</li>
+<li>Elegant Presentation Layout</li>
+<li>Premium Brand Presentation</li>
+</ul>
+<p><b>Образовательные презентации:</b></p>
+<ul>
+<li>Educational Presentation Design</li>
+<li>Learning Presentation Slides</li>
+<li>Course Presentation Layout</li>
+</ul>
+<p><b>Журнальная вёрстка:</b></p>
+<ul>
+<li>Editorial Layout Design</li>
+<li>Magazine Style Presentation</li>
+<li>Typography Grid Layout</li>
+</ul>
+<p><b>Схемы и инфографика:</b></p>
+<ul>
+<li>Presentation Infographic Layout</li>
+<li>Minimalist Diagram Design</li>
+<li>Visual Learning Slides</li>
+</ul>
+<p><b>Тематические презентации:</b></p>
+<ul>
+<li>Islamic Educational Presentation Design</li>
+<li>Islamic Minimalist Presentation</li>
+<li>Elegant Beige Presentation Design</li>
+<li>Editorial Religious Education Slides</li>
+</ul>
+<p>Если Pinterest у вас не открывается, возьмите образцы из другого источника: дальше порядок тот же.</p>
+<hr />
+<h3 id="k5">Шаг 5. Создание библиотеки референсов</h3>
+<p><b>Создайте в Pinterest отдельную доску:</b></p>
+<p>Presentation Design References.</p>
+<p><b>Сохраняйте изображения по категориям:</b></p>
+<ol>
+<li>Обложки.</li>
+<li>Текстовые слайды.</li>
+<li>Слайды со схемами.</li>
+<li>Слайды со сравнением.</li>
+<li>Таблицы.</li>
+<li>Инфографика.</li>
+<li>Итоговые слайды.</li>
+</ol>
+<p>Можно сохранять разные изображения для разных элементов. Необязательно, чтобы все они относились к одной презентации.</p>
+<hr />
+<h3 id="k6">Шаг 6. Как выбрать подходящий референс</h3>
+<p><b>При выборе обращайте внимание на:</b></p>
+<ul>
+<li>общую цветовую гамму;</li>
+<li>характер шрифтов;</li>
+<li>расположение заголовков;</li>
+<li>соотношение текста и изображений;</li>
+<li>количество свободного пространства;</li>
+<li>оформление таблиц и схем;</li>
+<li>визуальную иерархию;</li>
+<li>характер фотографий.</li>
+</ul>
+<blockquote><p><strong>Важно: красивый референс не всегда подходит для конкретной учебной темы.</strong></p></blockquote>
+<p>Например, дизайн коммерческого предложения может быть красивым, но для урока по махраджам потребуется совершенно другая система визуальной подачи.</p>
+<hr />
+<h2 id="s3">3. Анализ в ChatGPT</h2>
+<h3 id="k7">Шаг 7. Что необходимо передать ChatGPT</h3>
+<p><b>Подготовьте:</b></p>
+<ul>
+<li>3–7 изображений из Pinterest;</li>
+<li>полный текст будущей презентации;</li>
+<li>название курса или урока;</li>
+<li>информацию о целевой аудитории;</li>
+<li>дополнительные материалы, если они есть.</li>
+</ul>
+<p>Если у вас уже есть собственные изображения, фотографии, схемы, таблицы или учебные иллюстрации, прикрепите и их.</p>
+<hr />
+<h3 id="k8">Шаг 8. Что должен определить ChatGPT</h3>
+<p>На основании предоставленных материалов ChatGPT должен самостоятельно провести дизайнерский анализ.</p>
+<p><b>Цветовая система:</b></p>
+<ul>
+<li>основной цвет;</li>
+<li>дополнительный цвет;</li>
+<li>акцентный цвет;</li>
+<li>цвет фона;</li>
+<li>цвет основного текста.</li>
+</ul>
+<p><b>Шрифтовая система:</b></p>
+<ul>
+<li>шрифты и размеры уже заданы (смотрите дизайн-паспорт);</li>
+<li>ChatGPT только соблюдает их.</li>
+</ul>
+<p><b>Характер дизайна:</b></p>
+<ul>
+<li>минималистичный;</li>
+<li>журнальный (Editorial);</li>
+<li>академический;</li>
+<li>премиальный;</li>
+<li>современный образовательный;</li>
+<li>иллюстративный;</li>
+<li>другой подходящий вариант.</li>
+</ul>
+<p><b>Композиция:</b></p>
+<ul>
+<li>расположение заголовков;</li>
+<li>деление слайда на колонки;</li>
+<li>размещение изображений;</li>
+<li>отступы;</li>
+<li>свободное пространство;</li>
+<li>оформление информационных блоков.</li>
+</ul>
+<p><b>Визуальное сопровождение:</b></p>
+<ul>
+<li>какие фотографии нужны;</li>
+<li>какие схемы нужны;</li>
+<li>где нужны иллюстрации;</li>
+<li>какие изображения должны быть предоставлены автором;</li>
+<li>где допустима инфографика.</li>
+</ul>
+<hr />
+<h3 id="k9">Шаг 9. Важный принцип: дизайнерские решения принимает ChatGPT</h3>
+<p>Вам не нужно самой подбирать цвета и композиции, если вы пока не владеете дизайном.</p>
+<p>Вы даёте материалы и ставите задачу.</p>
+<p>ChatGPT анализирует их и предлагает готовое решение.</p>
+<p>При этом он должен объяснить, почему выбрал именно эту палитру, характер дизайна и визуальные материалы.</p>
+<hr />
+<h2 id="s4">4. Дизайн-паспорт</h2>
+<h3 id="k10">Шаг 10. Что такое дизайн-паспорт: палитра</h3>
+<p>Дизайн-паспорт (Design Specification) — это документ, в котором фиксируются все правила оформления презентации.</p>
+<p>Он нужен для того, чтобы каждый слайд выглядел частью одной системы.</p>
+<p><b>ChatGPT самостоятельно выбирает палитру на основании:</b></p>
+<ul>
+<li>тематики;</li>
+<li>целевой аудитории;</li>
+<li>визуальных референсов;</li>
+<li>характера образовательного материала;</li>
+<li>требуемого эмоционального восприятия.</li>
+</ul>
+<p>В дизайн-паспорте фиксируются HEX-коды всех цветов.</p>
+<hr />
+<h3 id="k11">Шаг 11. Типографика</h3>
+<p>Шрифты и размеры в нашем курсе уже заданы, выбирать их не нужно:</p>
+<ul>
+<li>русский текст — Georgia;</li>
+<li>заголовки — 48 pt;</li>
+<li>основной текст — 30–32 pt, не меньше 30 pt;</li>
+<li>подписи — не больше 20 pt;</li>
+<li>межстрочный интервал — от 1,2;</li>
+<li>арабский текст — KFGQPC Uthmanic Script HAFS.</li>
+</ul>
+<hr />
+<h3 id="k12">Шаг 12. Композиция</h3>
+<p><b>Определяются:</b></p>
+<ul>
+<li>формат слайда;</li>
+<li>размеры полей;</li>
+<li>сетка;</li>
+<li>выравнивание;</li>
+<li>расположение текста;</li>
+<li>расположение изображений;</li>
+<li>правила разделения информации;</li>
+<li>оформление заголовков и подзаголовков.</li>
+</ul>
+<hr />
+<h3 id="k13">Шаг 13. Графические элементы</h3>
+<p><b>Фиксируются правила использования:</b></p>
+<ul>
+<li>линий;</li>
+<li>рамок;</li>
+<li>плашек;</li>
+<li>карточек;</li>
+<li>геометрических элементов;</li>
+<li>иконок;</li>
+<li>нумерации;</li>
+<li>схем и диаграмм.</li>
+</ul>
+<hr />
+<h3 id="k14">Шаг 14. Фотографии и иллюстрации</h3>
+<p><b>Для всей презентации устанавливаются единые требования:</b></p>
+<ul>
+<li>характер изображений;</li>
+<li>цветовая обработка;</li>
+<li>освещение;</li>
+<li>соотношение сторон;</li>
+<li>допустимые сюжеты;</li>
+<li>расположение на слайдах.</li>
+</ul>
+<p>Все изображения должны соответствовать содержанию конкретного слайда.</p>
+<hr />
+<h2 id="s5">5. Подбор изображений</h2>
+<h3 id="k15">Шаг 15. Как подбираются изображения</h3>
+<p>Это один из важнейших этапов разработки образовательной презентации.</p>
+<p>Нельзя использовать красивые фотографии только ради украшения. Каждое изображение должно помогать раскрывать тему.</p>
+<p>ChatGPT анализирует текст каждого слайда и определяет, какое визуальное сопровождение необходимо.</p>
+<p><b>Возможные варианты:</b></p>
+<div class="tw"><table><tr><th>Тип материала</th><th>Подходящее изображение</th></tr><tr><td>Введение в тему</td><td>Тематическая фотография</td></tr><tr><td>Объяснение понятия</td><td>Иллюстрация или схема</td></tr><tr><td>Последовательность действий</td><td>Пошаговая схема</td></tr><tr><td>Сравнение</td><td>Сравнительная таблица или две иллюстрации</td></tr><tr><td>Строение органа</td><td>Анатомическая схема</td></tr><tr><td>Практическое задание</td><td>Иллюстрация с обозначениями</td></tr><tr><td>Правила и классификации</td><td>Инфографика</td></tr><tr><td>Итог урока</td><td>Схема основных выводов</td></tr></table></div>
+<hr />
+<h3 id="k16">Шаг 16. Учитываем специфику предмета</h3>
+<p>Например, если презентация посвящена таджвиду, подбор изображений должен учитывать содержание конкретного урока.</p>
+<p>Тема: Махраджи</p>
+<p><b>Необходимо использовать:</b></p>
+<ul>
+<li>анатомические иллюстрации органов речи;</li>
+<li>изображения положения языка;</li>
+<li>схемы положения губ;</li>
+<li>иллюстрации положения челюсти;</li>
+<li>схемы мест образования звуков;</li>
+<li>авторские учебные изображения преподавателя.</li>
+</ul>
+<p>Если у вас уже есть собственные иллюстрации махраджей, прикрепите их к заданию или вставьте в исходный PowerPoint.</p>
+<p>ChatGPT должен использовать именно предоставленные материалы, а не заменять их случайными изображениями из интернета.</p>
+<p>Тема: Сыфаты</p>
+<p><b>Могут потребоваться:</b></p>
+<ul>
+<li>схемы классификации характеристик букв;</li>
+<li>таблицы противоположных характеристик;</li>
+<li>иллюстрации, показывающие различия в произношении;</li>
+<li>авторские схемы преподавателя;</li>
+<li>визуальные сравнительные материалы.</li>
+</ul>
+<p>Тема: Правила таджвида</p>
+<p><b>Подходящие материалы:</b></p>
+<ul>
+<li>таблицы правил;</li>
+<li>примеры букв и слов;</li>
+<li>схемы последовательности;</li>
+<li>цветовые выделения;</li>
+<li>визуальные алгоритмы.</li>
+</ul>
+<blockquote><p><strong>Важное правило: арабские буквы, огласовки, примеры из Корана и специальные обозначения нельзя генерировать по памяти без проверки. Необходимо использовать предоставленные автором материалы или проверенные источники.</strong></p></blockquote>
+<hr />
+<h3 id="k17">Шаг 17. Если собственные изображения уже подготовлены</h3>
+<p><b>Вы можете:</b></p>
+<ol>
+<li>Прикрепить изображения непосредственно в ChatGPT.</li>
+<li>Передать готовый PowerPoint с уже вставленными иллюстрациями.</li>
+<li>Передать отдельную папку с изображениями.</li>
+</ol>
+<p>ChatGPT должен определить, на каких слайдах и в каком размере лучше разместить каждое изображение.</p>
+<p>Нельзя искажать пропорции, обрезать важные анатомические элементы или закрывать обозначения и подписи.</p>
+<hr />
+<h3 id="k18">Шаг 18. Если изображений нет</h3>
+<p>ChatGPT должен составить перечень необходимых изображений с описанием:</p>
+<ul>
+<li>что именно изображено;</li>
+<li>для какого слайда предназначено;</li>
+<li>какой формат нужен;</li>
+<li>какие элементы должны быть видны;</li>
+<li>какие элементы недопустимы.</li>
+</ul>
+<p>После этого изображения можно найти в Pinterest, подобрать в фотобанке или подготовить отдельно.</p>
+<hr />
+<h2 id="s6">6. Композиции слайдов</h2>
+<h3 id="k19">Шаг 19. Библиотека композиций слайдов</h3>
+<p>Slide Layout Library — библиотека композиций слайдов.</p>
+<p>Это набор разных типов компоновки, которые используются в одной презентации.</p>
+<p><b>Основные виды:</b></p>
+<div class="tw"><table><tr><th>Название</th><th>Назначение</th></tr><tr><td>Title Slide</td><td>Титульный слайд</td></tr><tr><td>Text Slide</td><td>Текстовый слайд</td></tr><tr><td>Split Layout</td><td>Разделение на две части</td></tr><tr><td>Image + Text</td><td>Изображение и текст</td></tr><tr><td>Process Slide</td><td>Последовательность действий</td></tr><tr><td>Comparison Slide</td><td>Сравнение</td></tr><tr><td>Table Slide</td><td>Таблица</td></tr><tr><td>Infographic Slide</td><td>Инфографика</td></tr><tr><td>Diagram Slide</td><td>Схема</td></tr><tr><td>Timeline Slide</td><td>Временная шкала</td></tr><tr><td>Conclusion Slide</td><td>Итоговый слайд</td></tr></table></div>
+<p>Не нужно использовать один шаблон на протяжении всей презентации.</p>
+<p>ChatGPT должен выбирать композицию в зависимости от содержания конкретного слайда.</p>
+<p>При этом все композиции должны соответствовать единой дизайн-системе.</p>
+<hr />
+<h2 id="s7">7. Порядок разработки</h2>
+<h3 id="k20">Шаг 20. Анализ материалов</h3>
+<p>Работа проводится в шесть этапов.</p>
+<p>ChatGPT изучает содержание, целевую аудиторию, референсы и дополнительные изображения.</p>
+<hr />
+<h3 id="k21">Шаг 21. Разработка дизайн-концепции</h3>
+<p><b>ChatGPT самостоятельно выбирает:</b></p>
+<ul>
+<li>цветовую палитру;</li>
+<li>характер дизайна;</li>
+<li>визуальное направление;</li>
+<li>типы изображений;</li>
+<li>графические решения.</li>
+</ul>
+<hr />
+<h3 id="k22">Шаг 22. Создание дизайн-паспорта</h3>
+<p>Все решения фиксируются в едином документе.</p>
+<hr />
+<h3 id="k23">Шаг 23. Архитектура слайдов</h3>
+<p><b>ChatGPT определяет:</b></p>
+<ul>
+<li>назначение каждого слайда;</li>
+<li>подходящую композицию;</li>
+<li>необходимость фотографий;</li>
+<li>необходимость схем и таблиц;</li>
+<li>места размещения авторских изображений.</li>
+</ul>
+<hr />
+<h3 id="k24">Шаг 24. Создание трёх пробных слайдов</h3>
+<p><b>Подготавливаются:</b></p>
+<ol>
+<li>Титульный слайд.</li>
+<li>Информационный слайд с большим количеством текста.</li>
+<li>Слайд со схемой, таблицей или тематической иллюстрацией.</li>
+</ol>
+<p>Проверяются читаемость, композиция и единообразие.</p>
+<hr />
+<h3 id="k25">Шаг 25. Полная сборка</h3>
+<p>После утверждения пробных слайдов создаётся вся презентация.</p>
+<p>Итоговый файл — редактируемый PowerPoint (PPTX).</p>
+<hr />
+<h2 id="s8">8. Универсальный промпт</h2>
+<h3 id="k26">Шаг 26. Заполните поля и скопируйте промпт</h3>
+<p>Это основной рабочий промпт. Он подходит для любой образовательной презентации. Прикрепите урок, образцы и свои картинки, затем отправьте текст.</p>
+<div class="flds"><b class="fh">Впишите своё. Оно само появится в тексте ниже.</b><label><span>Название вашего курса</span><textarea rows="2" data-f="name" data-tok="[название курса]" placeholder="Например: Мадд: как читать долгие гласные"></textarea></label><label><span>Тема урока</span><textarea rows="2" data-f="tema" data-tok="[тема урока]" placeholder="Например: мадд муттасыль"></textarea></label><label><span>Для кого курс</span><textarea rows="2" data-f="aud" data-tok="[возраст и уровень учениц]" placeholder="Например: женщины, которые уже читают слова"></textarea></label></div><p class="rd">Шрифты и размеры уже вписаны. Менять их не нужно.</p><div class="cpw"><button type="button" class="cpb">Скопировать</button><pre><code class="language-text">РОЛЬ
+
+Ты — профессиональный презентационный дизайнер, арт-директор и специалист по визуальной коммуникации образовательных материалов.
+
+Ты владеешь принципами типографики, композиции, редакционного дизайна, инфографики и визуальной педагогики.
+
+Твоя задача — не просто оформить предоставленный текст, а самостоятельно разработать профессиональную дизайн-концепцию презентации, соответствующую её содержанию, тематике и целевой аудитории.
+
+Я предоставляю тебе:
+
+* полный текст презентации;
+* название курса и урока;
+* информацию о целевой аудитории;
+* визуальные референсы из Pinterest, если они есть;
+* собственные фотографии, схемы, таблицы и учебные иллюстрации, если они есть;
+* дополнительные требования к оформлению.
+
+Если я не предоставила готовые дизайнерские решения, ты принимаешь их самостоятельно.
+
+1. АНАЛИЗ СОДЕРЖАНИЯ
+
+Прежде чем приступать к дизайну:
+
+1. Изучи весь текст презентации.
+2. Определи основную тему и назначение материала.
+3. Определи целевую аудиторию и её возраст.
+4. Определи образовательную задачу презентации.
+5. Выдели основные смысловые блоки.
+6. Определи, какие части материала требуют визуального объяснения.
+7. Определи, где необходимы фотографии, схемы, таблицы или инфографика.
+
+Не начинай оформление до завершения анализа.
+
+2. АНАЛИЗ ВИЗУАЛЬНЫХ РЕФЕРЕНСОВ
+
+Если я прикрепляю изображения из Pinterest, изучи их.
+
+Определи:
+
+* цветовую палитру;
+* характер типографики;
+* композиционные решения;
+* расположение заголовков;
+* сетку и отступы;
+* оформление информационных блоков;
+* характер фотографий;
+* декоративные элементы;
+* особенности визуальной иерархии.
+
+Извлеки принципы оформления, а не копируй чужую презентацию целиком.
+
+Если референсы отсутствуют, разработай визуальное направление самостоятельно на основании тематики и аудитории.
+
+3. САМОСТОЯТЕЛЬНОЕ ПРИНЯТИЕ ДИЗАЙНЕРСКИХ РЕШЕНИЙ
+
+Не перекладывай на меня выбор цвета, стиля и фотографий.
+
+Самостоятельно предложи и обоснуй:
+
+А. Цветовую палитру
+
+Определи:
+
+* основной цвет;
+* дополнительный цвет;
+* акцентный цвет;
+* фон;
+* цвет текста.
+
+Укажи HEX-коды.
+
+Б. Характер дизайна
+
+Выбери наиболее подходящее направление.
+
+Возможные варианты:
+
+* Minimalist;
+* Editorial;
+* Luxury;
+* Academic;
+* Modern Educational;
+* Classic;
+* Infographic;
+* Contemporary.
+
+Не выбирай стиль только потому, что он популярен. Учитывай содержание и возраст аудитории.
+
+В. Шрифты (уже заданы, не меняй)
+
+Русский текст — Georgia. Заголовки — 48 pt. Основной текст — 30–32 pt, не меньше 30 pt. Подписи — не больше 20 pt. Межстрочный интервал — от 1,2. Арабский текст — KFGQPC Uthmanic Script HAFS из моего файла; если его использовать нельзя, скажи об этом и предложи Amiri Quran.
+
+Г. Композиционную систему
+
+Определи:
+
+* формат слайдов;
+* сетку;
+* отступы;
+* расположение заголовков;
+* расположение текста;
+* размещение изображений;
+* правила оформления таблиц и схем.
+
+Д. Визуальный характер
+
+Определи:
+
+* какие фотографии использовать;
+* какие иллюстрации необходимы;
+* где использовать схемы;
+* где уместна инфографика;
+* где лучше оставить только текст;
+* какие декоративные элементы допустимы.
+
+Все решения должны образовывать единую визуальную систему.
+
+4. ПОДБОР ИЗОБРАЖЕНИЙ ПО ТЕМАТИКЕ
+
+Если я прикрепила список «Мои картинки», укажи в плане номер слайда для каждой. Прикреплённую картинку вставь без изменений. Если картинки нет, оставь пустую рамку с её номером.
+
+Это обязательный этап.
+
+Не используй случайные фотографии только ради украшения.
+
+Каждое изображение должно соответствовать смыслу конкретного слайда.
+
+Для каждого слайда определи:
+
+1. Нужна ли фотография.
+2. Нужна ли учебная иллюстрация.
+3. Нужна ли схема.
+4. Нужна ли таблица.
+5. Какое именно изображение подходит.
+6. Где оно должно располагаться.
+7. Какого размера оно должно быть.
+
+Учитывай специфику дисциплины.
+
+Например:
+
+Для уроков по махраджам:
+
+* анатомические схемы органов речи;
+* положение языка;
+* положение губ;
+* положение челюсти;
+* места образования звуков.
+
+Для уроков по сыфатам:
+
+* схемы классификаций;
+* сравнительные таблицы;
+* иллюстрации различий в произношении;
+* авторские учебные схемы.
+
+Для уроков по правилам таджвида:
+
+* арабские буквы;
+* примеры слов;
+* схемы правил;
+* таблицы;
+* цветовые выделения.
+
+Если я предоставляю собственные учебные изображения, используй именно их.
+
+Не заменяй авторские схемы случайными картинками.
+
+Не искажай пропорции изображений, не закрывай подписи, обозначения и важные элементы.
+
+Если изображения отсутствуют, составь точный перечень необходимых визуальных материалов и подготовь описания для их поиска или создания.
+
+5. СОХРАНЕНИЕ ИСХОДНОГО СОДЕРЖАНИЯ
+
+Это обязательное условие.
+
+* Не изменяй исходный текст.
+* Не сокращай предложения.
+* Не пересказывай содержание своими словами.
+* Не заменяй термины синонимами.
+* Не добавляй собственные объяснения.
+* Не удаляй важные элементы.
+* Не меняй последовательность смысловых частей.
+
+Если текст не помещается на одном слайде, предложи разделить его на несколько слайдов.
+
+Сохраняй все исходные формулировки и их последовательность.
+
+Не уменьшай текст до нечитаемого размера ради сохранения одного слайда.
+
+Если необходимо дополнительное согласование, сначала сообщи о проблеме.
+
+6. РАЗРАБОТКА КОМПОЗИЦИИ СЛАЙДОВ
+
+Для каждого слайда самостоятельно выбери подходящую композицию.
+
+Используй разные типы макетов:
+
+* Title Slide;
+* Text Slide;
+* Split Layout;
+* Image + Text;
+* Process Slide;
+* Comparison Slide;
+* Table Slide;
+* Infographic Slide;
+* Diagram Slide;
+* Timeline Slide;
+* Conclusion Slide.
+
+Не используй один шаблон для всех слайдов.
+
+Композиция должна соответствовать содержанию, а не подгонять содержание под заранее выбранный шаблон.
+
+7. СОЗДАНИЕ ДИЗАЙН-ПАСПОРТА
+
+До полной сборки представь мне дизайн-паспорт, в котором зафиксированы:
+
+1. Выбранная цветовая палитра с HEX-кодами.
+2. Характер дизайна и его обоснование.
+3. Шрифтовая система.
+4. Размеры всех типов текста.
+5. Формат презентации.
+6. Сетка и отступы.
+7. Композиционные правила.
+8. Характер фотографий и иллюстраций.
+9. Правила оформления таблиц и схем.
+10. Допустимые и запрещённые декоративные элементы.
+
+8. ПРОБНАЯ РАЗРАБОТКА
+
+После создания дизайн-паспорта подготовь три пробных слайда:
+
+1. Титульный слайд.
+2. Информационный слайд с большим объёмом текста.
+3. Слайд с тематической фотографией, схемой или таблицей.
+
+На пробных слайдах проверь:
+
+* соответствие теме;
+* соответствие выбранному стилю;
+* читаемость;
+* композицию;
+* цветовую систему;
+* качество изображений;
+* единообразие.
+
+Представь результат для согласования.
+
+Не переходи к полной сборке до моего утверждения.
+
+9. ФИНАЛЬНАЯ СБОРКА POWERPOINT
+
+После утверждения дизайна:
+
+* оформи все слайды;
+* сохрани содержание без изменений;
+* используй утверждённую палитру;
+* соблюдай шрифтовую систему;
+* используй тематические изображения;
+* размещай авторские иллюстрации в соответствующих местах;
+* соблюдай композиционные правила;
+* проверь читаемость;
+* проверь отсутствие наложений;
+* проверь правильность переноса текста;
+* проверь отображение арабских символов и специальных обозначений.
+
+Подготовь редактируемый файл PPTX.
+
+По возможности все текстовые блоки, фигуры, линии, таблицы и графические элементы должны оставаться редактируемыми.
+
+10. ФИНАЛЬНАЯ ПРОВЕРКА
+
+Перед передачей презентации проверь каждый слайд.
+
+Убедись, что:
+
+* исходный текст сохранён;
+* нет пропущенных фрагментов;
+* нет случайных декоративных изображений;
+* фотографии соответствуют тематике;
+* иллюстрации не искажены;
+* текст читается;
+* композиция не перегружена;
+* все слайды выглядят частью одной презентации.
+
+Если обнаружены ошибки, покажи мне список замечаний. Исправляй только после моего «да».
+
+ГЛАВНЫЙ ПРИНЦИП РАБОТЫ:
+
+Ты самостоятельно принимаешь профессиональные дизайнерские решения на основании содержания, целевой аудитории и визуальных референсов.
+
+Я предоставляю образовательный материал и необходимые исходные изображения. Ты разрабатываешь визуальную систему, подбираешь подходящие композиции и оформляешь презентацию.
+
+Дизайн должен помогать воспринимать и понимать учебный материал, а не отвлекать от него.
+
+Итог — не набор красивых слайдов, а целостная, содержательная и профессионально оформленная образовательная презентация.
+
+МОИ ДАННЫЕ
+Название курса: [название курса]
+Тема урока: [тема урока]
+Для кого: [возраст и уровень учениц]
+</code></pre></div>
+<hr />
+<h2 id="s9">9. Практическая работа</h2>
+<h3 id="k27">Шаг 27. Практика 1: Подготовка</h3>
+<p>Задание</p>
+<p>Создайте собственную презентацию, используя изученную последовательность.</p>
+<ul>
+<li>Выберите готовый учебный материал.</li>
+<li>Подготовьте полный текст.</li>
+<li>Определите целевую аудиторию.</li>
+<li>Подготовьте имеющиеся учебные изображения.</li>
+</ul>
+<hr />
+<h3 id="k28">Шаг 28. Практика 2: Поиск</h3>
+<ul>
+<li>Найдите 3–7 референсов в Pinterest.</li>
+<li>Сохраните их в свою библиотеку.</li>
+<li>Выберите изображения, которые показывают интересные дизайнерские решения.</li>
+</ul>
+<hr />
+<h3 id="k29">Шаг 29. Практика 3: Анализ</h3>
+<ul>
+<li>Передайте материалы ChatGPT.</li>
+<li>Используйте универсальный промпт.</li>
+<li>Получите дизайн-концепцию и дизайн-паспорт.</li>
+</ul>
+<hr />
+<h3 id="k30">Шаг 30. Практика 4: Проверка</h3>
+<ul>
+<li>Изучите выбранную палитру.</li>
+<li>Проверьте шрифты.</li>
+<li>Оцените характер фотографий.</li>
+<li>Проверьте соответствие дизайна учебной теме.</li>
+</ul>
+<hr />
+<h3 id="k31">Шаг 31. Практика 5: Пробные слайды</h3>
+<ul>
+<li>Подготовьте три пробных слайда.</li>
+<li>Проверьте читаемость и композицию.</li>
+<li>Утвердите визуальную систему.</li>
+</ul>
+<hr />
+<h3 id="k32">Шаг 32. Практика 6: Сборка</h3>
+<ul>
+<li>Создайте полную презентацию.</li>
+<li>Используйте авторские изображения.</li>
+<li>Проверьте все слайды.</li>
+<li>Сохраните результат в PPTX.</li>
+</ul>
+<hr />
+<h3 id="k33">Шаг 33. Критерии оценки</h3>
+<p><b>Работа считается выполненной, если:</b></p>
+<ol>
+<li>Найдены подходящие референсы.</li>
+<li>Проведён анализ визуального оформления.</li>
+<li>ChatGPT разработал дизайн-концепцию.</li>
+<li>Создан дизайн-паспорт.</li>
+<li>Подобраны тематические изображения.</li>
+<li>Авторские учебные иллюстрации использованы корректно.</li>
+<li>Подготовлены три пробных слайда.</li>
+<li>Сохранено исходное содержание.</li>
+<li>Создана единая композиционная система.</li>
+<li>Подготовлен редактируемый PowerPoint.</li>
+</ol>
+<hr />
+<h2 id="s10">10. Закрепление</h2>
+<h3 id="k34">Шаг 34. Термины урока</h3>
+<div class="tw"><table><tr><th>Слово</th><th>Что значит</th></tr><tr><td>Референс</td><td>визуальный образец, ориентир для своего дизайна</td></tr><tr><td>Дизайн-паспорт</td><td>документ со всеми правилами оформления</td></tr><tr><td>Библиотека композиций</td><td>набор разных компоновок одной презентации</td></tr><tr><td>HEX-код</td><td>точное обозначение цвета</td></tr><tr><td>Инфографика</td><td>сведения, показанные схемой или рисунком</td></tr></table></div>
+<hr />
+<h3 id="k35">Шаг 35. Рефлексия</h3>
+<p>Выберите один вопрос и ответьте себе одной фразой:</p>
+<ul>
+<li>Что я теперь замечу в чужом слайде?</li>
+<li>Какую картинку из моего урока заменить нельзя?</li>
+</ul>
+<p><em>Джазакумуллаху хайран.</em></p>
+<hr />
+</div><div class="bs" style="margin-top:16px"><a class="b" href="index.html#m3">← К программе обучения</a></div>
+<div class="ft">Разработка образовательных программ · Rem</div><div class="remft"><img src="img/rem_graphite.png" alt="Rem"></div></div><script>(function(){var N=35,G=[].slice.call(document.querySelectorAll('.kgrp')),L=[].slice.call(document.querySelectorAll('.kst a')),H=[].slice.call(document.querySelectorAll('.kmain h3[id^=k]'));
+G.forEach(function(g){g.querySelector('.kgh').onclick=function(){var o=g.classList.contains('open');g.classList.toggle('open',!o);if(!o){document.getElementById('s'+g.dataset.g).scrollIntoView({block:'start'})}}});
+L.forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('knav')})});
+document.getElementById('kb').onclick=function(){document.body.classList.add('knav')};document.getElementById('ksh').onclick=function(){document.body.classList.remove('knav')};
+var last=0;function spy(){var k=1;for(var i=0;i<H.length;i++){if(H[i].getBoundingClientRect().top<140)k=i+1;else break}if(k==last)return;last=k;
+ L.forEach(function(a){a.classList.toggle('on',+a.dataset.k==k)});var on=document.querySelector('.kst a.on');
+ G.forEach(function(g){var has=g.contains(on);g.classList.toggle('on',has);if(has)g.classList.add('open')});
+ if(on&&window.innerWidth>900){var r=on.getBoundingClientRect(),sb=document.getElementById('ks');if(r.top<100||r.bottom>window.innerHeight-20)on.scrollIntoView({block:'center'})}
+ document.getElementById('kpt').textContent='Шаг '+k+' из '+N;document.getElementById('kbar').style.width=(k/N*100)+'%'}
+window.addEventListener('scroll',spy,{passive:true});spy();})();</script><script src="glass2027.js?v=6"></script><script src="offline.js?v=4"></script><script>(function(){var F=[].slice.call(document.querySelectorAll('[data-f]')),C=[].slice.call(document.querySelectorAll('.cpw code'));C.forEach(function(c){c.dataset.t=c.textContent});
+function get(n){try{return localStorage.getItem('dfk_cg_'+n)||''}catch(e){return ''}}
+var V={};F.forEach(function(x){V[x.dataset.f]=get(x.dataset.f)});
+function draw(){C.forEach(function(c){var t=c.dataset.t;F.forEach(function(x){var v=(V[x.dataset.f]||'').trim();if(v)t=t.split(x.dataset.tok).join(v)});if(c.textContent!==t){c.textContent=t;var b=c.closest('.cpw').querySelector('.cpb');b.textContent='Скопировать'}})}
+F.forEach(function(x){x.value=V[x.dataset.f];x.oninput=function(){var n=x.dataset.f;V[n]=x.value;try{localStorage.setItem('dfk_cg_'+n,x.value)}catch(e){}F.forEach(function(y){if(y!==x&&y.dataset.f===n)y.value=x.value});draw()}});draw();document.querySelectorAll('.cpb').forEach(function(b){b.onclick=function(){var c=b.parentNode.querySelector('code'),t=c.textContent;function f(){var g=getSelection(),r=document.createRange();r.selectNodeContents(c);g.removeAllRanges();g.addRange(r);var k=false;try{k=document.execCommand('copy')}catch(e){}b.textContent=k?'Скопировано':'Текст выделен, скопируйте его'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано'},f);else f()}});var k='dfk_pn1',s={};try{s=JSON.parse(localStorage.getItem(k))||{}}catch(e){}document.querySelectorAll('[data-c]').forEach(function(x){x.checked=!!s[x.dataset.c];x.onchange=function(){s[x.dataset.c]=x.checked;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}})})()</script></body></html>
