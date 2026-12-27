@@ -28,7 +28,7 @@ Q=[('Минимализм',['Minimalist Presentation Design','Clean Editorial Pr
 ('Схемы и инфографика',['Presentation Infographic Layout','Minimalist Diagram Design','Visual Learning Slides']),
 ('Исламские и тематические',['Islamic Educational Presentation Design','Islamic Minimalist Presentation','Elegant Beige Presentation Design','Editorial Religious Education Slides'])]
 def sec(num,title,body): return f'<section><div class="lab">Шаг {num}</div><h2>{title}</h2>{body}</section>'
-def pics(*l): return '<div class="pics">'+''.join(f'<img src="img/s{i}.jpg" alt="Схема экрана ChatGPT">' for i in l)+'</div>'
+def pics(*l): return '<div class="pics">'+''.join(f'<img src="img/u10/s{i}.jpg" alt="Схема экрана ChatGPT">' for i in l)+'</div>'
 S=[sec(1,'Pinterest: найдите картинку','<p><b>Зачем это.</b> Придумывать дизайн самой не нужно. Вы находите в Pinterest один красивый образец, а нейросеть по нему оформляет ваш урок.</p><p><b>Как выбрать.</b> Копировать всё подряд не нужно. Выберите один стиль, который вам нравится, и скопируйте из него один запрос. Например, хотите исламский стиль — берите запрос из группы «Исламские и тематические».</p><p><b>Что сделать.</b> Вставьте запрос в поиск Pinterest и сохраните одну картинку. Если ничего не понравилось, попробуйте другой запрос.</p>'+''.join(f'<h3>{g}</h3>'+''.join(f'<div class="q"><span id="q{g[:3]}{k}">{q}</span><button data-cp="q{g[:3]}{k}">Скопировать</button></div>' for k,q in enumerate(l)) for g,l in Q)),
 sec(2,'Создайте проект в ChatGPT','<p>Меню → «Проекты» → «Новый проект». Нажмите на шестерёнку и выберите память «Только для проекта». Впишите название своего курса вместо слов в скобках.</p>'+pics(0,1,2,3)+cp('[название курса] | Учебные материалы и презентации')),
 sec(3,'Добавьте инструкцию проекта','<p>Три точки → «Настройки проекта» → «Инструкции». Вставьте текст и замените слова в квадратных скобках: название курса и ваших учениц.</p>'+pics(5,6)+cp(inst)),
@@ -36,7 +36,7 @@ sec(4,'Проверьте проект','<p>Откройте новый чат �
 sec(5,'Получите три пробных слайда','<p>Прикрепите картинку из Pinterest. Впишите тему и своих учениц вместо слов в скобках.</p>'+cp(prm('p1'))+'<p>Если ChatGPT сначала предложит анализ или план, отправьте:</p>'+cp('Анализ и план пока не нужны. Сразу сделай 3 пробных слайда.')),
 sec(6,'Выберите один вариант','<p>Не нравится ни один? Прикрепите другую картинку и отправьте.</p>'+cp(prm('p2'))),
 sec(7,'Сделайте паспорт дизайна','<p>Паспорт нужен, чтобы все четыре урока были в одном стиле.</p>'+cp('Я выбираю вариант № [1, 2 или 3]. Составь паспорт дизайна на одну страницу: фон, цвета с кодами, шрифт и размеры, плашки, расположение заголовка и текста. Пришли его файлом. Презентацию пока не собирай.')+'<p>Сохраните этот файл и добавьте в «Источники» проекта.</p>'),
-sec(8,'Подготовьте файлы','<p>Откройте урок 10 и нажмите «Скачать PDF», потом «Скачать шрифт». В PDF только ваш текст: одна страница — один слайд.</p><p>На бесплатном тарифе ChatGPT число загрузок в день ограничено. Если файл не загружается, продолжите завтра.</p><a class="go" href="../../urok-10.html">Открыть урок 10</a>'),
+sec(8,'Подготовьте файлы','<p>Откройте урок 10 и нажмите «Скачать PDF», потом «Скачать шрифт». В PDF только ваш текст: одна страница — один слайд.</p><p>На бесплатном тарифе ChatGPT число загрузок в день ограничено. Если файл не загружается, продолжите завтра.</p><a class="go" href="urok-10.html">Открыть урок 10</a>'),
 sec(9,'Попросите план слайдов','<p>Прикрепите PDF и отправьте. Проверьте план до сборки.</p>'+cp('Прикрепляю PDF моего урока. Составь план слайдов таблицей: номер, заголовок, что на слайде, нужна ли картинка или схема, нужно ли делить слайд. Мой текст не меняй. Презентацию пока не собирай.')),
 sec(10,'Проверьте на трёх слайдах','<p>Прикрепите шрифт. Если на трёх слайдах всё хорошо, идите дальше. Если нет, напишите, что поправить.</p>'+cp('Сделай 3 пробных слайда из моего урока по паспорту дизайна: самый длинный, с арабским текстом и с заданием. Остальные не делай, жди моего «да».')),
 sec(11,'Соберите вводный урок','<p>Прикрепите картинки, если они есть, и назовите их по номеру слайда: «Слайд 3».</p>'+cp(R1)),
@@ -51,10 +51,10 @@ button,.go{display:inline-block;border:0;border-radius:30px;background:#7F8E67;c
 .q{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f1f0ea;border-radius:14px;padding:4px 8px 4px 14px;margin:6px 0;font-size:15.5px}.q button{flex:none;margin:2px 0}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;max-width:440px;align-items:start}.pics img{width:100%;border-radius:12px}
 .drf{background:#303631;color:#fff;border-radius:14px;padding:10px 16px;font-size:14px}</style></head><body><main>
-<div class="drf">Черновик для просмотра. Ученицам пока не видно.</div><h1>Урок 10. Шаги и промпты</h1><p>Идите по порядку и нажимайте «Скопировать».</p>'''+''.join(S)+'''</main><script>
+<a class="go" href="urok-10.html">← Урок 10</a><h1>Урок 10. Шаги и промпты</h1><p>Идите по порядку и нажимайте «Скопировать».</p>'''+''.join(S)+'''</main><script>
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-cp]');if(!b)return;var el=document.getElementById(b.dataset.cp),t=el.textContent,old=b.textContent;
 function ok(){b.textContent='Скопировано ✓';setTimeout(function(){b.textContent=old},1500)}
 function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))ok()}catch(e){}}
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel();});
 </script></body></html>'''
-open('preview/urok10/shagi.html','w',encoding='utf-8').write(page); print(len(inst),len(R1))
+open('urok-10-shagi.html','w',encoding='utf-8').write(page); print(len(inst),len(R1))
