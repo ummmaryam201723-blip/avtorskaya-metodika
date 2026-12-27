@@ -58,3 +58,9 @@ function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSe
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel();});
 </script></body></html>'''
 open('urok-10-shagi.html','w',encoding='utf-8').write(page); print(len(inst),len(R1))
+# кнопка «Назад» для приложения на весь экран
+_p='/home/claude/avtorskaya-metodika/urok-10-shagi.html'
+_b='<a id="nazad" href="index.html#z10" style="position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;padding:12px 20px;border-radius:999px;background:#2F3D2E;color:#fff;font:600 17px/1.2 -apple-system,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Назад</a>\n<div style="height:80px"></div>\n<script>document.getElementById("nazad").onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.host)>-1){e.preventDefault();history.back()}}</script>\n'
+import glob
+_t=open(_p,encoding="utf-8").read()
+if 'id="nazad"' not in _t: open(_p,"w",encoding="utf-8").write(_t.replace("</body>",_b+"</body>"))

@@ -65,4 +65,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-cp
 function ok(){b.textContent='Скопировано ✓';setTimeout(function(){b.textContent=old},1500)}
 function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))ok()}catch(e){}}
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel();});
-</script></body></html>
+</script><a id="nazad" href="index.html#z10" style="position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;padding:12px 20px;border-radius:999px;background:#2F3D2E;color:#fff;font:600 17px/1.2 -apple-system,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Назад</a>
+<div style="height:80px"></div>
+<script>document.getElementById("nazad").onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.host)>-1){e.preventDefault();history.back()}}</script>
+</body></html>
