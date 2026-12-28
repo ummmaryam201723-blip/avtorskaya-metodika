@@ -8,7 +8,7 @@ function slideTexts(w,n){
   var lines=[],term={};
   [].slice.call(b.querySelectorAll(Q)).forEach(function(t){
    var pr=t.getAttribute('data-pr'),k=t.getAttribute('data-k'),id=pr?pr+'_'+k:t.getAttribute('data-id'),x=w.v(pr?n:t.getAttribute('data-n'),id);
-   if(!x||/^(p_\w\w|ind)_p$/.test(id)||/^ind_s\d/.test(id))return;
+   if(!x||/^(p_\w\w|ind)_p$/.test(id)||/^ind_s\d/.test(id)||id=='z02p')return;/* z02p — мягкое вступление: говорят словами */
    if(pr=='trm'&&/^b\d/.test(k)&&term[k.slice(1)]!==undefined){lines[term[k.slice(1)]]+=' — '+x;return}
    if(pr=='trm'&&/^a\d/.test(k))term[k.slice(1)]=lines.length;
    var h=pr&&t.parentNode.querySelector&&t.parentNode.parentNode.className=='fr'?t.parentNode.querySelector('h5'):null;

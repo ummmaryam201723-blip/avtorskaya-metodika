@@ -124,7 +124,7 @@ button.addb{background:linear-gradient(180deg,#E2B64F,#C9962E 60%,#B98524)!impor
 </div>
 
 <div class="remft"><img src="img/rem_graphite.png" alt="Rem"></div></div>
-<script src="num15.js?v=1"></script><script>
+<script src="preview/urok10/pdf.js?v=2"></script><script src="num15.js?v=1"></script><script>
 var TG='https://t.me/+zDj6L_XIXr84NDM0'; // группа учениц
 var BOT='https://t.me/dz_df2027_bot'; // бот домашних заданий
 var L=[
@@ -358,7 +358,7 @@ showMods();
 var who=document.getElementById('who');who.value=ST.get('who')||'';who.addEventListener('input',function(){ST.set('who',who.value);refresh()});
 refresh();
 
-function kit(i){var k=K[i-1];if(i<5)return k[1].replace(/^Презентация \d · /,'').toUpperCase()+'\n\n'+lessonText(k[3]).split('\n').filter(function(r){return !/: —$/.test(r)}).join('\n').replace(/\n{3,}/g,'\n\n');
+function kit(i){var k=K[i-1];if(i<5){/* только текст ученицы, без вопросов и подписей полей */var n=k[3],t=slideTexts(window,n).concat(adds(window,n).map(function(x){return x.w.trim()+((x.p||'').trim()?'\n(поставить: '+x.p.trim()+')':'')}));return t.map(function(x,j){return 'СЛАЙД '+(j+1)+'\n'+x}).join('\n\n')}
  return 'ЗАЩИТНАЯ ПРЕЗЕНТАЦИЯ\n\n'+L.filter(function(x){return x.n==14})[0].f.filter(function(f){return f[0][0]=='s'}).map(function(f){return f[1]+': '+(v(14,f[0])||'—')}).join('\n')+addsText(14)}
 
 var CRCT=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
