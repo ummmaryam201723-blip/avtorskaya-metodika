@@ -511,6 +511,10 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 <div class="news" id="ann"><div class="nfh"><h2>Объявления и статьи</h2><div class="nft"><button type="button" data-t="0">Объявления <i></i></button><button type="button" data-t="1">Статьи <i></i></button></div></div>
 <div class="nwr" tabindex="0" role="region" aria-label="Объявления и статьи">
 <!-- НОВОЕ ОБЪЯВЛЕНИЕ: добавить карточку nwc первой. В карточке видно коротко; абзацы с class="more" видны только в «Открыть целиком» -->
+<div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Урок 9 открыт</b>
+<p>Это задание на проверку четырёх написанных вами уроков.</p>
+<p class="more">Проверьте все четыре урока целиком и подготовьте чистовой вариант. Исправления внесите в задания 5, 6, 7 и 8 и отправьте их в бот ещё раз. На работу 2 дня.</p>
+<a class="olb more" href="#z9">Открыть урок 9 ›</a></div>
 <div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>Урок 8 открыт</b>
 <p>«Архитектура итогового урока» — четвёртый, завершающий урок вашего курса.</p>
 <p class="more">Наполняйте слайды смыслом, картинки пока не нужны. Почему так, читайте в статье «Почему дизайн — в конце», она в этом же ряду.</p>
@@ -784,7 +788,7 @@ function route(){var h=location.hash.replace('#','')||'home',target=null;
 window.addEventListener('hashchange',route);route();
 function slst(){document.querySelectorAll('.sl').forEach(function(x){var a=document.getElementById('z'+x.dataset.n);x.classList.remove('done','cur','lock');['done','cur','lock'].forEach(function(c){if(a.classList.contains(c))x.classList.add(c)})})}
 slst();document.querySelectorAll('.sts').forEach(function(s){s.addEventListener('change',slst)});
-var OPENL=8;/* урок 8 открыт 26.12.2026 */var OPENX=[];var ODATE={9:'после сдачи задания 8'};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
+var OPENL=9;/* урок 9 открыт 29.12.2026 */var OPENX=[];var ODATE={10:'после урока 9'};/* OPENX — отдельно открытые уроки сверх OPENL */function isOp(n){return n<=OPENL||OPENX.indexOf(n)>=0}/* номер последнего открытого урока: 0 — уроки закрыты */
 var SKL={'skelet-1':5,'skelet-2':6,'skelet-3':7,'skelet-5':14,'zapiska-obrazec-podrobnyj':14,'zapiska-shablon':14},VL={11:10,18:13,19:14};/* папка презентации → новый номер урока */
 function lnum(a){var v=a.dataset.view||'',m=v.match(/zanyatie-(\d+)/);if(m)return VL[+m[1]]||+m[1];var l=a.closest('.les');if(l)return +l.dataset.n;var h=a.getAttribute('href')||'',k=h.replace(/^.*\//,'').replace(/\.[a-z]+$/,'');return SKL[k]||0}
 document.querySelectorAll('.les').forEach(function(a){if(!isOp(+a.dataset.n)){a.classList.add('closed');var d=document.createElement('div');d.className='cmsg';d.textContent='🔒 Урок '+pad(+a.dataset.n)+' откроется '+(ODATE[+a.dataset.n]||'в день урока')+'. Следите за объявлениями в группе «Авторская методика».';var b=a.querySelector('.lbody');if(b)b.parentNode.insertBefore(d,b);else a.appendChild(d)}});
