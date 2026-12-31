@@ -7,7 +7,9 @@ function text(){
  const list=pages();[...new Set(list.map(x=>x.d))].forEach(d=>{const g=list.filter(x=>x.d==d);L.push('',ru(d)+' — отработано '+g.filter(done).length+' из '+g.length);
   g.forEach(x=>{L.push('','Стр. '+x.p+' — прочитано раз: '+x.n+(done(x)?' — отработана':''));
    if(x.n&&x.e.length)L.push('Ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', '));
-   x.e.forEach(y=>L.push('• строка '+y.line+': '+(y.what||'')+(y.note?' ('+y.note+')':'')+(y.fixed?' — исправлено':' — осталась')));
+   if(x.e.length){const f=x.e.filter(y=>y.fixed).length;L.push('Ошибок было: '+x.e.length+', отработано: '+f+', осталось: '+(x.e.length-f));
+    x.e.forEach((y,i)=>{L.push((i+1)+') Строка '+y.line+'. Ошибка: '+(y.what||'не записана'));if(y.note)L.push('    Что отрабатывала: '+y.note);L.push('    Результат: '+(y.fixed?'исправлено на '+y.fixed+'-м чтении':'ещё не исправлено'))})}
+   else if(x.clean)L.push('Ошибок не было');
    if(x.memo)L.push('Мои записи: '+x.memo)})});
  return L.join('\n')}
 // A4 pages drawn on canvas, then wrapped into a PDF as JPEG images

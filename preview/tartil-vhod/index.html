@@ -108,4 +108,4 @@ $('del').onclick=()=>{if(!arm){$('del').textContent='Нажмите ещё ра�
 $('rep').onclick=async()=>{const s=S[cur];const day=S.filter(x=>x.d==s.d).sort((m,n)=>m.p-n.p);const txt=($('nm').value?$('nm').value+'\n':'')+'Тартиль, '+ru(s.d)+': отработано '+day.filter(done).length+' из '+day.length+'\n'+day.map(x=>'\nСтр. '+x.p+': прочитано '+x.n+(x.n?', ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', '):'')+x.e.map(y=>'\n  строка '+y.line+': '+y.what+(y.note?' ('+y.note+')':'')+(y.fixed?' — исправлено':' — осталась')).join('')).join('');
  $('out').value=txt;$('out').hidden=false;$('out').select();try{await navigator.clipboard.writeText(txt);$('rep').textContent='Скопировано'}catch(e){}};
 draw();
-</script><style>#acc label{display:block;margin:8px 0}#acc input{display:block;width:100%;box-sizing:border-box}</style><script src="report.js?v=1"></script><script src="sync.js?v=1"></script></body></html>
+</script><style>#acc label{display:block;margin:8px 0}#acc input{display:block;width:100%;box-sizing:border-box}</style><script src="report.js?v=2"></script><script src="sync.js?v=1"></script></body></html>
