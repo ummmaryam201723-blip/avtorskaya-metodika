@@ -432,4 +432,16 @@ make(9,'Итоговая проверка четырёх уроков курса
 make(10,'Разработка единого дизайна',[['Pinterest',[['p1','Нашла картинки и сохранила свою подборку.'],['p2','Выбрала одну картинку-образец.']]],['Проект в ChatGPT',[['g1','Создала проект.'],['g2','Добавила инструкцию и файлы.'],['g3','Проверила, что ChatGPT видит файлы.']]],['Дизайн',[['d1','Получила три пробных слайда.'],['d2','Выбрала один дизайн.']]],['Вводный урок',[['v1','Скачала вводный урок в PDF.'],['v2','Добавила картинки по слайдам.'],['v3','Собрала презентацию.'],['v4','Проверила все слайды в Canva.'],['v5','Отправила презентацию в группу «Экзамен Институт 2027».']]]]);
 make(11,'Создание четырёх презентаций',[['Первый урок',[['a1','Скачала PDF и добавила картинки.'],['a2','Собрала презентацию в том же дизайне.'],['a3','Проверила все слайды в Canva.']]],['Комбинированный урок',[['b1','Скачала PDF и добавила картинки.'],['b2','Собрала презентацию в том же дизайне.'],['b3','Проверила все слайды в Canva.']]],['Итоговый урок',[['c1','Скачала PDF и добавила картинки.'],['c2','Собрала презентацию в том же дизайне.'],['c3','Проверила все слайды в Canva.']]],['Сдаю',[['s1','Отправила три презентации в группу «Экзамен Институт 2027».']]]])})();
 </script>
+<script>/* предзадание «Знакомство» (2 поток) */
+(function(){var first=document.getElementById('d1');if(!first)return;var K='dfk_pre',st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var d=document.createElement('details');d.id='d0';d.className=first.className.replace(/\blk\b/,'');
+var sm=first.querySelector('summary').cloneNode(false);sm.textContent='Предзадание. Знакомство (2 поток)';d.appendChild(sm);
+var b=document.createElement('div');b.className='body';var I=['Я посмотрела 3 видео «Знакомство»','Я знакома с программой курса','Я подключила бота и написала псевдоним','Я поставила значок платформы на телефон','Я знаю, как отправлять домашнее задание'];
+var h='<p><b>Зачем:</b> проверить, что всё работает, и научиться отправлять задание.</p>';
+I.forEach(function(x,i){h+='<label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" data-p="'+i+'" style="width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#6F7D59"><span>'+x+'</span></label>'});
+h+='<p>Отметьте галочки и нажмите «Отправить в бот». В боте нажмите «❓ Задать вопрос», вставьте текст и отправьте.</p><div class="bs"><button class="l" type="button">Отправить в бот</button></div><div class="ok"></div>';
+b.innerHTML=h;d.appendChild(b);first.parentNode.insertBefore(d,first);
+var all=[].slice.call(b.querySelectorAll('[data-p]'));all.forEach(function(c){c.checked=!!st[c.dataset.p];c.onchange=function(){st[c.dataset.p]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}});
+b.querySelector('button').onclick=function(){var w=document.getElementById('who'),t='Предзадание «Знакомство»\n'+(w&&w.value||'')+'\n';all.forEach(function(c,i){t+=(c.checked?'✅ ':'⬜ ')+I[i]+'\n'});(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(function(){fb(t)}):fb(t));b.querySelector('.ok').textContent='Текст скопирован. В боте: «❓ Задать вопрос», вставьте и отправьте.';setTimeout(function(){window.open(BOT,'_blank')},900)};
+if(location.hash=='#l0'){d.open=true;d.scrollIntoView()}})();</script>
 </body></html>
