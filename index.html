@@ -521,7 +521,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:14px;backgroun
 </div></section>
 <section class="ob p1"><h2>Объявления · 1 поток</h2><div class="orow">
 <!-- НОВОЕ ОБЪЯВЛЕНИЕ 1 ПОТОКА: добавить карточку nwc первой. Абзацы с class="more" видны только в «Открыть целиком» -->
-<div class="nwc"><div class="k">ОБЪЯВЛЕНИЕ</div><b>1 января открывается урок 10</b>
+<div class="nwc"><figure class="sv"><video src="video/urok10.mp4" poster="img/urok10.jpg" autoplay muted loop playsinline preload="auto"></video><button type="button" class="svb" aria-label="Звук">🔇</button></figure><p id="sub10" aria-live="off" style="min-height:2.8em;margin:4px 0 8px;text-align:center;font-size:15px;font-weight:600;line-height:1.4;color:#3E4A33">Первый поток: переходим к технической части.</p><div class="k">ОБЪЯВЛЕНИЕ</div><b>1 января открывается урок 10</b>
 <p>«Разработка единого дизайна». Уже приступаем.</p>
 <p class="more">Настроим проект в ChatGPT, выберем единый дизайн по Pinterest, сделаем три пробных слайда и паспорт дизайна. На уроке 11 по этому дизайну соберём четыре готовые презентации. Урок 10 откроется после задания урока 9 (статус «Отправлено»).</p>
 <a class="olb more" href="#z10">Открыть урок 10 ›</a></div>
@@ -877,7 +877,7 @@ function full(c){B.innerHTML='<div class="nfgt0"><span class="k">'+c.querySelect
 [].forEach.call(B.querySelectorAll('a'),function(a){a.addEventListener('click',function(){G.close()})});if(G.showModal)G.showModal();else G.setAttribute('open','');G.scrollTop=0}
 G.addEventListener('click',function(e){if(e.target===G)G.close()});
 [].forEach.call(document.querySelectorAll('#annw .nwc'),function(c){if(c.classList.contains('nwa')||!c.querySelector('.more'))return;var b=document.createElement('button');b.type='button';b.className='nfo';b.textContent='Открыть целиком';b.onclick=function(){full(c)};c.appendChild(b)})})();</script><style>.ob.p1 .nwc{flex:0 0 52%!important;min-width:215px;padding:12px!important}.ob.p1 .nwc b{font-size:15px!important}.ob.p1 .nwc p{font-size:13px!important}
-.sv{position:relative;width:65%;margin:0 auto 4px}.ob.p2 .nwc .sv video{width:100%!important;margin:0!important;display:block;aspect-ratio:16/9;border-radius:14px!important}
+.sv{position:relative;width:65%;margin:0 auto 4px}.ob .nwc .sv video{height:auto;width:100%!important;margin:0!important;display:block;aspect-ratio:16/9;border-radius:14px!important}
 .svb{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(248,245,238,.94);font-size:18px;box-shadow:0 2px 8px rgba(40,45,35,.3);cursor:pointer}</style>
-<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.svb');if(!b)return;var v=b.parentNode.querySelector('video');v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊';v.play()});</script>
+<script>(function(){var v=document.querySelector('video[src="video/urok10.mp4"]'),p=document.getElementById('sub10');if(!v||!p)return;var T=[[0,'Первый поток: переходим к технической части.'],[3,'Настраиваем ChatGPT под задачи программы.'],[5.8,'Собираем единый визуальный стиль через Pinterest.'],[8,'Оформляем презентацию авторского курса: от идеи до диплома.']];v.addEventListener('timeupdate',function(){var t=T[0][1];T.forEach(function(x){if(v.currentTime>=x[0])t=x[1]});if(p.textContent!==t)p.textContent=t})})();</script><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.svb');if(!b)return;var v=b.parentNode.querySelector('video');v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊';v.play()});</script>
 </body></html>
