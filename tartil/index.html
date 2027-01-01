@@ -56,7 +56,7 @@ table{border-collapse:separate;border-spacing:3px}td,th{border:0;border-radius:8
 <script>
 const $=i=>document.getElementById(i),K='tartil_tracker_v1';let S=[],cur=0,t=1,arm=0,mem=true;
 try{S=JSON.parse(localStorage.getItem(K))||[]}catch(e){mem=false}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(window.onsave)window.onsave()};
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
 const now=new Date();$('d').value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fit=a=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
@@ -115,4 +115,4 @@ $('del').onclick=()=>{if(!arm){$('del').textContent='Нажмите ещё ра�
 $('rep').onclick=async()=>{const s=S[cur];const day=S.filter(x=>x.d==s.d).sort((m,n)=>m.p-n.p);const txt=($('nm').value?$('nm').value+'\n':'')+'Тартиль, '+ru(s.d)+': отработано '+day.filter(done).length+' из '+day.length+'\n'+day.map(x=>'\nСтр. '+x.p+': прочитано '+x.n+(x.n?', ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', '):'')+x.e.map(y=>'\n  строка '+y.line+': '+y.what+(y.note?' ('+y.note+')':'')+(y.fixed?' — исправлено':' — осталась')).join('')).join('');
  $('out').value=txt;$('out').hidden=false;$('out').select();try{await navigator.clipboard.writeText(txt);$('rep').textContent='Скопировано'}catch(e){}};
 draw();
-</script><script src="report.js?v=4"></script></body></html>
+</script><style>#acc label{display:block;margin:8px 0}#acc input{display:block;width:100%;box-sizing:border-box}</style><script src="report.js?v=4"></script><script src="sync.js?v=1"></script></body></html>
