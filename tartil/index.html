@@ -48,7 +48,7 @@ table{border-collapse:separate;border-spacing:3px}td,th{border:0;border-radius:8
 <h2>1. Сколько раз прочитала</h2><p><small>Прочитали с записью — нажмите следующую клетку. Под галочкой — сколько ошибок осталось.</small></p><div class="tries" id="tries"></div><p><button id="ok">Ошибок нет</button></p>
 <h2>2. Мои ошибки</h2><div id="list"></div><p><button class="main" id="add">+ Добавить ошибку</button></p></section>
 <section id="sum" hidden><h2>Моя таблица</h2><div class="wrap"><table id="tb"></table></div>
-<p><button id="rep">Отчёт для преподавателя</button></p><textarea id="out" hidden readonly></textarea></section>
+<p style="display:flex;justify-content:space-between;align-items:center;gap:12px"><button id="rep">Отчёт для преподавателя</button><button id="clr" style="margin-left:auto">Очистить</button></p><textarea id="out" hidden readonly></textarea></section>
 <details id="howsend"><summary>Как отправить отчёт преподавателю</summary><ol><li>Под таблицей «Моя таблица» нажмите «Отчёт для преподавателя».</li><li>Выберите: за этот день или за всё время.</li><li>Нажмите «Отправить PDF» и выберите чат преподавателя. Если список чатов не появился, PDF сохранится в «Загрузки»: прикрепите его в сообщении.</li><li>Можно иначе: нажмите «Скопировать текст» и вставьте в сообщение преподавателю.</li></ol></details>
 <details><summary>Копия моих записей</summary><p>Сохраняйте копию, чтобы записи не потерялись при смене телефона или очистке браузера.</p>
 <div class="row"><button id="bk">Сохранить копию</button><label>Восстановить из файла<input id="rs" type="file" accept=".json,application/json"></label></div><p id="msg"></p><textarea id="bt" hidden readonly></textarea></details>
@@ -84,6 +84,7 @@ function draw(){
   const ar=el('tr'),ac=el('td');ac.colSpan=17;ac.className='addp';const inp=el('input');inp.type='number';inp.min=1;inp.max=604;inp.placeholder='№';const pb=el('button','+ страница');pb.onclick=()=>addPage(d,inp.value);ac.append(inp,pb);ar.append(ac);rows.push(ar)});
  $('tb').replaceChildren(...rows);document.querySelectorAll('textarea:not([readonly])').forEach(fit);
 }
+$('clr').onclick=()=>{if(!confirm('Очистить всю таблицу? Все страницы, отметки и ошибки удалятся. Вернуть их можно только из сохранённой копии.'))return;S=[];cur=0;$('out').hidden=true;save();draw()};
 const NK=K+'_name';try{$('nm').value=localStorage.getItem(NK)||''}catch(e){}
 $('nm').oninput=()=>{try{localStorage.setItem(NK,$('nm').value)}catch(e){}};
 $('bk').onclick=()=>{const j=JSON.stringify({name:$('nm').value,S});if(location.hostname.endsWith('github.io')){const a=el('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='tartil_kopiya.json';a.click();$('msg').textContent='Файл tartil_kopiya.json сохранён в «Загрузки».'}else{$('bt').value=j;$('bt').hidden=false;$('bt').select();$('msg').textContent='В пробной версии файл не скачивается: копия показана текстом.'}};
