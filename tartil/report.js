@@ -6,7 +6,7 @@ function text(){
  const L=['Отчёт: тартиль, отработка техники чтения'];const nm=$('nm').value.trim();if(nm)L.push('Ученица: '+nm);
  const list=pages();[...new Set(list.map(x=>x.d))].forEach(d=>{const g=list.filter(x=>x.d==d);L.push('',ru(d)+' — отработано '+g.filter(done).length+' из '+g.length);
   g.forEach(x=>{L.push('','Стр. '+x.p+' — прочитано раз: '+x.n+(done(x)?' — отработана':''));
-   if(x.n&&x.e.length)L.push('Ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', '));
+   if(x.n&&(x.e.length||x.k))L.push('Ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', '));
    if(x.e.length){const f=x.e.filter(y=>y.fixed).length;L.push('Ошибок было: '+x.e.length+', отработано: '+f+', осталось: '+(x.e.length-f));
     x.e.forEach((y,i)=>{const at=[y.line&&'строка '+y.line,y.ayat&&'аят '+y.ayat,y.word&&'слово '+y.word].filter(Boolean).join(', ');L.push((i+1)+') '+(at?at[0].toUpperCase()+at.slice(1)+'. ':'')+'Ошибка: '+(y.what||'не записана'));if(y.note)L.push('    Что отрабатывала: '+y.note);L.push('    Результат: '+(y.fixed?'исправлено на '+y.fixed+'-м чтении':'ещё не исправлено'))})}
    else if(x.clean)L.push('Ошибок не было');

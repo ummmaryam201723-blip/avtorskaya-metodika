@@ -15,9 +15,9 @@ async function token(){if(!ses)throw new Error('out');if(Date.now()>ses.exp){try
 const rest=async(p,m='GET',b,pr)=>call('/rest/v1/'+p,m,b,await token(),pr);
 async function all(p){let out=[];for(let o=0;;o+=1000){const r=await rest(p+'&limit=1000&offset='+o);out=out.concat(r);if(r.length<1000)return out}}
 const stable=v=>Array.isArray(v)?'['+v.map(stable)+']':v&&typeof v=='object'?'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>k+':'+stable(v[k]))+'}':JSON.stringify(v);
-const key=x=>x.d+'|'+x.p,canon=x=>stable([x.n,!!x.clean,x.e,x.memo||'']);
-const fromRow=r=>({d:r.day,p:r.page,n:r.readings,clean:r.clean,e:r.errors,memo:r.memo});
-const toRow=(x,uid)=>({user_id:uid,day:x.d,page:x.p,readings:x.n,clean:!!x.clean,errors:x.e,memo:(x.memo||'').slice(0,5000),updated_at:new Date().toISOString()});
+const key=x=>x.d+'|'+x.p,canon=x=>stable([x.n,!!x.clean,x.e,x.memo||'',...(hasK(x)?[x.k]:[])]),hasK=x=>!!x.k&&Object.keys(x.k).length>0;
+const fromRow=r=>{const m=r.errors.find(z=>z&&z.cnt);return{d:r.day,p:r.page,n:r.readings,clean:r.clean,e:r.errors.filter(z=>!(z&&z.cnt)),memo:r.memo,k:m?m.cnt:undefined}};
+const toRow=(x,uid)=>({user_id:uid,day:x.d,page:x.p,readings:x.n,clean:!!x.clean,errors:hasK(x)?x.e.concat({cnt:x.k,from:99,fixed:99}):x.e,memo:(x.memo||'').slice(0,5000),updated_at:new Date().toISOString()});
 async function once(){
  const uid=ses.uid,bk=K+'_base_'+uid;
  const rows=await all('tartil_pages?select=*&user_id=eq.'+uid+'&order=day,page');
@@ -64,7 +64,7 @@ $('lo').onclick=async()=>{clearTimeout(timer);if(!await sync()){say('Снача�
 $('ts').onclick=async()=>{const tl=$('tl');tl.textContent='Загружаю…';try{
  const people=await all('profiles?select=id,name&order=name'),rows=await all('tartil_pages?select=*&order=day.desc,page,user_id');
  const nodes=people.filter(u=>u.id!=ses.uid).map(u=>{const my=rows.filter(r=>r.user_id==u.id),d=el('details');d.append(el('summary',(u.name||'Без имени')+' · страниц: '+my.length));
-  my.forEach(r=>{const x=fromRow(r);d.append(el('p',ru(x.d)+' · стр. '+x.p+' · прочитано '+x.n+(done(x)?' · отработана':'')));x.e.forEach(y=>d.append(el('p','— строка '+y.line+': '+(y.what||'')+(y.note?' ('+y.note+')':'')+(y.fixed?' — исправлено':' — осталась'))));if(x.memo)d.append(el('p','Заметка: '+x.memo))});return d});
+  my.forEach(r=>{const x=fromRow(r);d.append(el('p',ru(x.d)+' · стр. '+x.p+' · прочитано '+x.n+(done(x)?' · отработана':'')));if(x.n&&(x.e.length||hasK(x)))d.append(el('p','Ошибок по разам: '+Array.from({length:x.n},(_,i)=>count(x,i+1)).join(', ')));x.e.forEach(y=>d.append(el('p','— строка '+y.line+': '+(y.what||'')+(y.note?' ('+y.note+')':'')+(y.fixed?' — исправлено':' — осталась'))));if(x.memo)d.append(el('p','Заметка: '+x.memo))});return d});
  tl.replaceChildren(...nodes);if(!nodes.length)tl.textContent='Пока нет учениц.'}catch(e){tl.textContent='Не получилось загрузить.'}};
 start();
 })();
