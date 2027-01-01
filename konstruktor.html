@@ -444,4 +444,15 @@ b.innerHTML=h;d.appendChild(b);first.parentNode.insertBefore(d,first);
 var all=[].slice.call(b.querySelectorAll('[data-p]'));all.forEach(function(c){c.checked=!!st[c.dataset.p];c.onchange=function(){st[c.dataset.p]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}});
 b.querySelector('button').onclick=function(){var w=document.getElementById('who'),t='Предзадание «Знакомство»\n'+(w&&w.value||'')+'\n';all.forEach(function(c,i){t+=(c.checked?'✅ ':'⬜ ')+I[i]+'\n'});(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(function(){fb(t)}):fb(t));b.querySelector('.ok').textContent='Текст скопирован. В боте: «❓ Задать вопрос», вставьте и отправьте.';setTimeout(function(){window.open(BOT,'_blank')},900)};
 if(location.hash=='#l0'){d.open=true;d.scrollIntoView()}})();</script>
+<script>/* задание «Порядок в папках» */
+(function(){var first=document.getElementById('d1');if(!first)return;var K='dfk_papki',st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var d=document.createElement('details');d.id='papki';d.className=first.className.replace(/\blk\b/,'');
+var sm=first.querySelector('summary').cloneNode(false);sm.textContent='Задание. Порядок в папках (Google Диск)';d.appendChild(sm);
+var I=['Я установила Google Диск','Я создала папку «Мой курс»','Я создала 4 папки модулей','Я создала подпапки уроков','Я сделала скриншот и отправила'];
+var h='<p><b>Зачем:</b> чтобы все работы лежали по порядку и вы легко находили их после курса.</p><p><a href="papki.html">Открыть инструкцию ›</a></p>';
+I.forEach(function(x,i){h+='<label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" data-f="'+i+'" style="width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#6F7D59"><span>'+x+'</span></label>'});
+h+='<p>Сделайте скриншот своих папок и отправьте в группу «Экзамен Институт 2027». Подпишите псевдонимом. Проверьте, что на скриншоте не видно вашей почты и настоящего имени.</p><div class="bs"><a href="https://t.me/+A8v4YKrSgnRmODFk" target="_blank" rel="noopener" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#6F7D59;color:#fff;font-weight:600;text-decoration:none">Отправить скриншот ›</a></div>';
+var b=document.createElement('div');b.className='body';b.innerHTML=h;d.appendChild(b);first.parentNode.insertBefore(d,first);
+[].forEach.call(b.querySelectorAll('[data-f]'),function(c){c.checked=!!st[c.dataset.f];c.onchange=function(){st[c.dataset.f]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}});
+if(location.hash=='#papki'){d.open=true;d.scrollIntoView()}})();</script>
 </body></html>
